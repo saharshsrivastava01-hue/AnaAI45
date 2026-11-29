@@ -70,5 +70,6 @@ test("creator key rotation stages the replacement key and requires dual signatur
   assert.match(script, /signPayload\(pair\.privateKey, payload\)/);
   assert.match(script, /await saveKey\(\{ \.\.\.account, pendingRotation:pending \}\)/);
   assert.match(script, /rotationAlreadyApplied/);
+  assert.match(script, /Math.abs\(Date.now\(\) - pendingTime\) > 4 \* 60 \* 1000/);
   assert.match(script, /This cannot recover a key that is already lost/);
 });

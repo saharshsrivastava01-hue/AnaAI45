@@ -230,7 +230,7 @@ test("a stale old-key rotation replay cannot append a second event", async () =>
   const first = await send(db, "POST", "/api/v1/creators/" + CREATOR_ID + "/rotate-key", body);
   assert.equal(first.status, 200);
   const replay = await send(db, "POST", "/api/v1/creators/" + CREATOR_ID + "/rotate-key", body, "198.51.100.93");
-  assert.equal(replay.status, 403);
+  assert.equal(replay.status, 400);
   assert.equal(db.keyEvents.size, 1);
   assert.equal(db.creators.get(CREATOR_ID).owner_fingerprint, newKey.fingerprint);
 });

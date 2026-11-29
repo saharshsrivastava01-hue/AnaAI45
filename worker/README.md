@@ -29,7 +29,7 @@ Existing creator rows created before this change have no owner key. The migratio
 
 - Rotation requires the current private key and the replacement private key. Both sign the same short-lived payload containing the creator ID, old and new fingerprints, replacement public key, timestamp and protocol version. The Worker verifies both signatures and the new key fingerprint before changing ownership.
 - The key update and an append-only `creator_key_events` record are committed in one D1 batch. The event stores public keys and signatures only, never private key material. Duplicate/replayed requests cannot rotate again because the old fingerprint no longer matches. A replacement fingerprint already assigned to another creator is rejected.
-- The static creator page stages the non-exportable replacement `CryptoKey` in IndexedDB before sending the request. If the network response is lost, it reconciles by looking up the new public fingerprint and can finish the local swap without generating another key.
+- The static creator page stages the non-exportable replacement `CryptoKey` in IndexedDB before sending the request. If the network response is lost, it reconciles by looking up the new public fingerprint and can finish the local swap without generating another key. If no server change occurred and the staged proof has aged beyond four minutes, the page refreshes the timestamp and obtains both signatures again before retrying.
 - Rotation is a key-change operation, not account recovery: if the current private key is already lost, this endpoint cannot help. No email/password recovery or cross-device key backup exists. Keep the current browser profile until the rotation is confirmed.
 
 ## Moderation and abuse reports

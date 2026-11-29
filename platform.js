@@ -258,6 +258,24 @@ async function rotateCreatorKey(account) {
   }
 
   if (await rotationAlreadyApplied(account, pending)) return;
+  const pendingTime = Date.parse(pending.createdAt);
+  if (!Number.isFinite(pendingTime) || Math.abs(Date.now() - pendingTime) > 4 * 60 * 1000) {
+    const createdAt = new Date().toISOString();
+    const payload = {
+      creatorId:account.creatorId,
+      oldFingerprint:account.fingerprint,
+      newFingerprint:pending.fingerprint,
+      newPublicKey:pending.publicKey,
+      createdAt,
+      version:1
+    };
+    const [oldSignature, newSignature] = await Promise.all([
+      signPayload(account.privateKey, payload),
+      signPayload(pending.privateKey, payload)
+    ]);
+    pending = { ...pending, createdAt, oldSignature, newSignature };
+    await saveKey({ ...account, pendingRotation:pending });
+  }
   try {
     await call("/api/v1/creators/" + encodeURIComponent(account.creatorId) + "/rotate-key", {
       method:"POST",
