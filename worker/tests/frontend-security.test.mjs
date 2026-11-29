@@ -61,3 +61,14 @@ test("moderation token requires an explicit exact-endpoint page-session trust pi
   assert.doesNotMatch(script, /localStorage\.(?:setItem|getItem)\([^\n]*trustedAdminEndpoint/);
   assert.doesNotMatch(script, /sessionStorage\./);
 });
+
+test("creator key rotation stages the replacement key and requires dual signatures", () => {
+  assert.match(script, /pendingRotation/);
+  assert.match(script, /\/api\/v1\/creators\//);
+  assert.match(script, /\/rotate-key/);
+  assert.match(script, /signPayload\(account\.privateKey, payload\)/);
+  assert.match(script, /signPayload\(pair\.privateKey, payload\)/);
+  assert.match(script, /await saveKey\(\{ \.\.\.account, pendingRotation:pending \}\)/);
+  assert.match(script, /rotationAlreadyApplied/);
+  assert.match(script, /This cannot recover a key that is already lost/);
+});

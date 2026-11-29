@@ -25,6 +25,13 @@ The Worker rejects expired signatures, mismatched fingerprints, forged signature
 
 Existing creator rows created before this change have no owner key. The migration leaves those records intact, but they cannot be newly approved or publish posts until a separate, operator-reviewed ownership-claim process is built. Do not attach a new key to an old handle by trusting a typed handle alone.
 
+## Creator signing-key rotation
+
+- Rotation requires the current private key and the replacement private key. Both sign the same short-lived payload containing the creator ID, old and new fingerprints, replacement public key, timestamp and protocol version. The Worker verifies both signatures and the new key fingerprint before changing ownership.
+- The key update and an append-only `creator_key_events` record are committed in one D1 batch. The event stores public keys and signatures only, never private key material. Duplicate/replayed requests cannot rotate again because the old fingerprint no longer matches. A replacement fingerprint already assigned to another creator is rejected.
+- The static creator page stages the non-exportable replacement `CryptoKey` in IndexedDB before sending the request. If the network response is lost, it reconciles by looking up the new public fingerprint and can finish the local swap without generating another key.
+- Rotation is a key-change operation, not account recovery: if the current private key is already lost, this endpoint cannot help. No email/password recovery or cross-device key backup exists. Keep the current browser profile until the rotation is confirmed.
+
 ## Moderation and abuse reports
 
 - `POST /api/v1/reports` — submit a report.
@@ -49,6 +56,7 @@ This is still a prototype moderation system: it does not yet have individual ope
 - `GET /api/v1/creators` — approved creator directory.
 - `POST /api/v1/creators` — enroll a key-backed creator profile.
 - `GET /api/v1/creators/by-key/{sha256-fingerprint}` — resolve public creator ID, handle and status for a locally stored key; this does not grant write access.
+- `POST /api/v1/creators/{id}/rotate-key` — rotate a pending or approved creator's signing key with signatures from both the currently enrolled key and the replacement key.
 - `GET /api/v1/posts` — approved public posts.
 - `POST /api/v1/posts` — submit a post signed by the enrolled creator key.
 - `POST /api/v1/ai/chat` — optional server-side model proxy; requires separately configured OpenAI API credentials and can incur provider charges.
@@ -83,9 +91,10 @@ wrangler d1 execute ultra-registry --remote --file=./migrations/0004_moderation_
 wrangler d1 execute ultra-registry --remote --file=./migrations/0005_rate_limit_retention_index.sql
 wrangler d1 execute ultra-registry --remote --file=./migrations/0006_moderation_audit_no_replace.sql
 wrangler d1 execute ultra-registry --remote --file=./migrations/0007_rejected_creator_handle_release.sql
+wrangler d1 execute ultra-registry --remote --file=./migrations/0008_creator_key_rotation_audit.sql
 ```
 
-Apply migrations 0002 and 0007 exactly once. Migration 0002 adds creator public-key/fingerprint fields and post signature audit fields without inventing ownership for existing creator rows. Migration 0007 adds `rejected_handle` and frees handles on previously rejected creator rows while preserving the original value. Both use SQLite `ALTER TABLE ... ADD COLUMN` and are **not safe to re-run**. If it was interrupted or partially applied, inspect `PRAGMA table_info(creators)` and `PRAGMA table_info(posts)` and apply only the missing column additions; do not blindly rerun the whole file. Migrations 0003–0006 use `IF NOT EXISTS` for their tables, indexes and triggers and are safe to re-run. Migration 0007 is one-time only; inspect `PRAGMA table_info(creators)` and the rejected rows if it was partially applied.
+Apply migrations 0002 and 0007 exactly once. Migration 0002 adds creator public-key/fingerprint fields and post signature audit fields without inventing ownership for existing creator rows. Migration 0007 adds `rejected_handle` and frees handles on previously rejected creator rows while preserving the original value. Both use SQLite `ALTER TABLE ... ADD COLUMN` and are **not safe to re-run**. If it was interrupted or partially applied, inspect `PRAGMA table_info(creators)` and `PRAGMA table_info(posts)` and apply only the missing column additions; do not blindly rerun the whole file. Migrations 0003–0006 and 0008 use `IF NOT EXISTS` for their tables, indexes and triggers and are safe to re-run. Migration 0007 is one-time only; inspect `PRAGMA table_info(creators)` and the rejected rows if it was partially applied.
 
 ## Worker configuration and deployment
 
@@ -109,7 +118,7 @@ From this directory:
 npm test
 ```
 
-The suite includes Worker route behavior tests with a D1 test double, signature verification, wrong-key rejection, replay rejection, rejected-handle release, legacy-account approval protection, report moderation authorization (reviewed and dismissed outcomes, invalid-status rejection and one-time resolution), strong operator-token checks, per-IP operator-auth throttling and CORS allowlist behavior. The CI workflow also runs `tests/schema_migrations.test.py` using Python's standard SQLite library to exercise the fresh schema, the ordered existing-database migrations, audit immutability triggers and rollback of an audit/status transaction when its status update fails. SQLite checks improve migration confidence but do not replace a live Cloudflare D1 integration test or external security review.
+The suite includes Worker route behavior tests with a D1 test double, dual-signature key rotation, wrong-key rejection, key-rotation replay and uniqueness rejection, rejected-handle release, legacy-account approval protection, report moderation authorization (reviewed and dismissed outcomes, invalid-status rejection and one-time resolution), strong operator-token checks, per-IP operator-auth throttling and CORS allowlist behavior. The CI workflow also runs `tests/schema_migrations.test.py` using Python's standard SQLite library to exercise the fresh schema, the ordered existing-database migrations, moderation and creator-key audit immutability triggers, plus rollback of audit/status transactions when their state update fails. SQLite checks improve migration confidence but do not replace a live Cloudflare D1 integration test or external security review.
 
 
 ### Rate-limit bucket retention

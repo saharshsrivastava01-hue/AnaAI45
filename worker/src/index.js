@@ -201,6 +201,87 @@ async function handle(request, env) {
       return response({ error: "Could not submit creator profile." }, 500, headers);
     }
   }
+  // Rotate a creator key only with signatures from both the currently enrolled key and the replacement key.
+  // The audit event and owner-key update are committed in one D1 batch.
+  const rotateMatch = path.match(/^\/api\/v1\/creators\/([a-f0-9-]{36})\/rotate-key$/i);
+  if (request.method === "POST" && rotateMatch) {
+    const creatorId = rotateMatch[1];
+    if (!validUuid(creatorId)) return response({ error: "Invalid creator ID." }, 400, headers);
+    if (!await rateLimit(request, env, "key-rotation", 3)) return response({ error: "Key rotation rate limit exceeded." }, 429, headers);
+    const parsed = await readJson(request, 8 * 1024);
+    if (!parsed.ok) return response({ error: parsed.error }, parsed.status, headers);
+    const b = parsed.value;
+    const newPublicKey = typeof b.newPublicKey === "string" ? b.newPublicKey : "";
+    const newFingerprint = typeof b.newFingerprint === "string" ? b.newFingerprint : "";
+    const createdAt = typeof b.createdAt === "string" ? b.createdAt : "";
+    const oldSignature = typeof b.oldSignature === "string" ? b.oldSignature : "";
+    const newSignature = typeof b.newSignature === "string" ? b.newSignature : "";
+    if (newPublicKey.length > 512 || !/^[a-f0-9]{64}$/.test(newFingerprint) ||
+        oldSignature.length > 256 || newSignature.length > 256 || !freshSignedTimestamp(createdAt)) {
+      return response({ error: "Invalid key-rotation fields or expired signing timestamp." }, 400, headers);
+    }
+    const creator = await env.DB.prepare(
+      "SELECT id,status,owner_public_key,owner_fingerprint,ownership_verified_at FROM creators WHERE id=?"
+    ).bind(creatorId).first();
+    if (!creator || !["pending", "approved"].includes(creator.status)) {
+      return response({ error: "Creator account is not eligible for key rotation." }, 404, headers);
+    }
+    if (!creator.owner_public_key || !creator.owner_fingerprint || !creator.ownership_verified_at) {
+      return response({ error: "This creator has no verified owner key to rotate." }, 403, headers);
+    }
+    if (newFingerprint === creator.owner_fingerprint) {
+      return response({ error: "The replacement key must differ from the current key." }, 400, headers);
+    }
+    const rotationPayload = {
+      creatorId,
+      oldFingerprint: creator.owner_fingerprint,
+      newFingerprint,
+      newPublicKey,
+      createdAt,
+      version: 1
+    };
+    const oldProofValid = await verifyDetachedSignature(
+      creator.owner_public_key, oldSignature, creator.owner_fingerprint, rotationPayload
+    );
+    if (!oldProofValid) return response({ error: "Current creator key proof is invalid." }, 403, headers);
+    const newProofValid = await verifyDetachedSignature(
+      newPublicKey, newSignature, newFingerprint, rotationPayload
+    );
+    if (!newProofValid) return response({ error: "Replacement key proof is invalid." }, 403, headers);
+
+    const eventId = crypto.randomUUID();
+    const rotatedAt = new Date().toISOString();
+    const auditSql =
+      "INSERT INTO creator_key_events(" +
+      "id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) " +
+      "SELECT ?,id,owner_fingerprint,?,owner_public_key,?,?,?,? FROM creators " +
+      "WHERE id=? AND status IN ('pending','approved') AND owner_fingerprint=? AND owner_public_key=?";
+    const audit = env.DB.prepare(auditSql).bind(
+      eventId, newFingerprint, newPublicKey, oldSignature, newSignature, rotatedAt,
+      creatorId, creator.owner_fingerprint, creator.owner_public_key
+    );
+    const updateSql =
+      "UPDATE creators SET owner_public_key=?,owner_fingerprint=?,ownership_verified_at=? " +
+      "WHERE id=? AND status IN ('pending','approved') AND owner_fingerprint=? AND owner_public_key=?";
+    const update = env.DB.prepare(updateSql).bind(
+      newPublicKey, newFingerprint, rotatedAt,
+      creatorId, creator.owner_fingerprint, creator.owner_public_key
+    );
+    try {
+      const results = await env.DB.batch([audit, update]);
+      if (!results[1]?.meta || results[1].meta.changes === 0) {
+        return response({ error: "Creator key changed concurrently or account is no longer eligible." }, 409, headers);
+      }
+      return response({ ok: true, creatorId, fingerprint: newFingerprint, rotatedAt, eventId }, 200, headers);
+    } catch (error) {
+      const message = String(error && error.message || "");
+      if (message.includes("UNIQUE") || message.includes("constraint")) {
+        return response({ error: "Replacement key is already linked to another creator." }, 409, headers);
+      }
+      throw error;
+    }
+  }
+
   // Resolve a locally stored key after a lost enrollment response. This returns public metadata only.
   const ownerMatch = path.match(/^\/api\/v1\/creators\/by-key\/([a-f0-9]{64})$/i);
   if (request.method === "GET" && ownerMatch) {

@@ -204,6 +204,78 @@ async function selectedAccount() {
   const handle = $("creatorAccount").value;
   return handle ? getKey(handle) : null;
 }
+async function finalizeCreatorKeyRotation(account, pending) {
+  const updated = {
+    ...account,
+    privateKey:pending.privateKey,
+    publicKey:pending.publicKey,
+    fingerprint:pending.fingerprint
+  };
+  delete updated.pendingRotation;
+  await saveKey(updated);
+  await refreshAccounts(account.handle);
+}
+
+async function rotationAlreadyApplied(account, pending) {
+  try {
+    const owner = await call("/api/v1/creators/by-key/" + pending.fingerprint);
+    if (owner.id === account.creatorId && owner.handle === account.handle &&
+        ["pending", "approved"].includes(owner.status)) {
+      await finalizeCreatorKeyRotation(account, pending);
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+async function rotateCreatorKey(account) {
+  if (!account.creatorId || !["pending", "approved"].includes(account.status)) {
+    throw Error("Only a pending or approved creator account can rotate its signing key.");
+  }
+  let pending = account.pendingRotation;
+  if (!pending) {
+    const pair = await crypto.subtle.generateKey({ name:"ECDSA", namedCurve:"P-256" }, false, ["sign", "verify"]);
+    const publicBytes = new Uint8Array(await crypto.subtle.exportKey("spki", pair.publicKey));
+    const publicKey = toBase64(publicBytes);
+    const fingerprint = toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", publicBytes)));
+    const createdAt = new Date().toISOString();
+    const payload = {
+      creatorId:account.creatorId,
+      oldFingerprint:account.fingerprint,
+      newFingerprint:fingerprint,
+      newPublicKey:publicKey,
+      createdAt,
+      version:1
+    };
+    const [oldSignature, newSignature] = await Promise.all([
+      signPayload(account.privateKey, payload),
+      signPayload(pair.privateKey, payload)
+    ]);
+    pending = { privateKey:pair.privateKey, publicKey, fingerprint, createdAt, oldSignature, newSignature };
+    // Persist the non-exportable replacement key before the network request. If the
+    // response is lost, the same proof can be retried or reconciled by fingerprint.
+    await saveKey({ ...account, pendingRotation:pending });
+  }
+
+  if (await rotationAlreadyApplied(account, pending)) return;
+  try {
+    await call("/api/v1/creators/" + encodeURIComponent(account.creatorId) + "/rotate-key", {
+      method:"POST",
+      body:JSON.stringify({
+        newPublicKey:pending.publicKey,
+        newFingerprint:pending.fingerprint,
+        createdAt:pending.createdAt,
+        oldSignature:pending.oldSignature,
+        newSignature:pending.newSignature
+      })
+    });
+  } catch (error) {
+    if (await rotationAlreadyApplied(account, pending)) return;
+    throw error;
+  }
+  await finalizeCreatorKeyRotation(account, pending);
+}
+
 async function updateAccountStatus() {
   const target = $("accountStatus");
   target.replaceChildren();
@@ -232,9 +304,33 @@ async function updateAccountStatus() {
       }
     });
     target.append(remove);
+    return;
+  }
+  if (account.creatorId && ["pending", "approved"].includes(account.status)) {
+    const button = actionButton(
+      account.pendingRotation ? "Resume pending key rotation" : "Rotate signing key",
+      "btn alt"
+    );
+    button.addEventListener("click", async () => {
+      if (!account.pendingRotation && !window.confirm(
+        "Rotate the signing key for @" + account.handle + "? The server will stop accepting the old key after success. Both the current key and replacement key are required. This cannot recover a key that is already lost."
+      )) return;
+      button.disabled = true;
+      try {
+        await rotateCreatorKey(account);
+        await updateAccountStatus();
+        msg("profileStatus", "Creator signing key rotated. The previous key can no longer authorize new posts.", true);
+      } catch (error) {
+        button.disabled = false;
+        msg("profileStatus", error.message, false);
+      }
+    });
+    target.append(button);
+    if (account.pendingRotation) {
+      target.append(element("p", "small", "A replacement key is saved locally and awaiting server confirmation. Keep this browser profile intact and resume the rotation if the last request did not finish."));
+    }
   }
 }
-
 async function submitCreatorProfile() {
   if (!window.crypto || !crypto.subtle || !window.indexedDB) throw Error("Secure browser cryptography and IndexedDB are required. Open this page over HTTPS.");
   const handle = $("handle").value.trim().toLowerCase();

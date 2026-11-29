@@ -26,6 +26,27 @@ def test_fresh_schema():
     assert "idx_rate_limits_window_started" in indexes
     assert {"author_fingerprint", "author_signature"} <= columns(db, "posts")
     assert {"id", "target_type", "target_id", "action", "from_status", "to_status", "actor_type", "created_at"} <= columns(db, "moderation_events")
+    assert {"id", "creator_id", "old_fingerprint", "new_fingerprint", "old_public_key", "new_public_key", "old_signature", "new_signature", "created_at"} <= columns(db, "creator_key_events")
+    db.execute("INSERT INTO creators(id,handle,display_name,created_at) VALUES('fresh-creator','freshcreator','Fresh','2026-01-01')")
+    db.execute(
+        "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+        ("fresh-key-event", "fresh-creator", "old", "new", "old-public", "new-public", "old-signature", "new-signature", "2026-01-01T00:00:00Z"),
+    )
+    expect_integrity_error(
+        lambda: db.execute("UPDATE creator_key_events SET new_fingerprint='tampered' WHERE id='fresh-key-event'"),
+        "Fresh schema must reject creator-key audit updates",
+    )
+    expect_integrity_error(
+        lambda: db.execute("DELETE FROM creator_key_events WHERE id='fresh-key-event'"),
+        "Fresh schema must reject creator-key audit deletes",
+    )
+    expect_integrity_error(
+        lambda: db.execute(
+            "INSERT OR REPLACE INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+            ("fresh-key-event", "fresh-creator", "old", "changed", "old-public", "changed-public", "old-signature", "changed-signature", "2026-01-02T00:00:00Z"),
+        ),
+        "Fresh schema must reject creator-key audit replacement",
+    )
     db.execute(
         "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,created_at) VALUES(?,?,?,?,?,?,?)",
         ("fresh-event", "report", "report-1", "reviewed", "pending", "reviewed", "2026-01-01T00:00:00Z"),
@@ -108,6 +129,8 @@ def test_existing_database_migrations():
     db.executescript(migration_6)
     migration_7 = (MIGRATIONS / "0007_rejected_creator_handle_release.sql").read_text(encoding="utf-8")
     db.executescript(migration_7)
+    migration_8 = (MIGRATIONS / "0008_creator_key_rotation_audit.sql").read_text(encoding="utf-8")
+    db.executescript(migration_8)
     indexes = {row[1] for row in db.execute("PRAGMA index_list(rate_limits)")}
     assert "idx_rate_limits_window_started" in indexes
     plan = db.execute(
@@ -118,6 +141,20 @@ def test_existing_database_migrations():
 
     assert {"owner_public_key", "owner_fingerprint", "ownership_verified_at"} <= columns(db, "creators")
     assert {"author_fingerprint", "author_signature"} <= columns(db, "posts")
+    assert {"id", "creator_id", "old_fingerprint", "new_fingerprint", "old_public_key", "new_public_key", "old_signature", "new_signature", "created_at"} <= columns(db, "creator_key_events")
+    db.execute(
+        "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+        ("migrated-key-event", "legacy-creator", "old", "new", "old-public", "new-public", "old-signature", "new-signature", "2026-01-01T00:00:00Z"),
+    )
+    expect_integrity_error(
+        lambda: db.execute("UPDATE creator_key_events SET new_fingerprint='tampered' WHERE id='migrated-key-event'"),
+        "Migrated database must reject creator-key audit updates",
+    )
+    expect_integrity_error(
+        lambda: db.execute("DELETE FROM creator_key_events WHERE id='migrated-key-event'"),
+        "Migrated database must reject creator-key audit deletes",
+    )
+    db.executescript(migration_8)
     assert db.execute("SELECT status FROM creators WHERE id='legacy-creator'").fetchone()[0] == "pending"
     assert db.execute("SELECT status FROM posts WHERE id='legacy-post'").fetchone()[0] == "pending"
     assert db.execute("SELECT owner_fingerprint FROM creators WHERE id='legacy-creator'").fetchone()[0] is None
@@ -195,4 +232,4 @@ def test_existing_database_migrations():
 if __name__ == "__main__":
     test_fresh_schema()
     test_existing_database_migrations()
-    print("SQLite schema, migrations, audit triggers and moderation rollback checks passed.")
+    print("SQLite schema, migrations, moderation and creator-key audit checks passed.")
