@@ -73,3 +73,8 @@ test("creator key rotation stages the replacement key and requires dual signatur
   assert.match(script, /Math.abs\(Date.now\(\) - pendingTime\) > 4 \* 60 \* 1000/);
   assert.match(script, /This cannot recover a key that is already lost/);
 });
+
+test("rotation reconciliation handles an account rejected after the server-side key swap", () => {
+  const reconcile = script.slice(script.indexOf("async function rotationAlreadyApplied"), script.indexOf("async function rotateCreatorKey"));
+  assert.match(reconcile, /\["pending", "approved", "rejected"\]/);
+});

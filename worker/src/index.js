@@ -232,6 +232,12 @@ async function handle(request, env) {
     if (newFingerprint === creator.owner_fingerprint) {
       return response({ error: "The replacement key must differ from the current key." }, 400, headers);
     }
+    const historicalKey = await env.DB.prepare(
+      "SELECT id FROM creator_key_events WHERE old_fingerprint=? OR new_fingerprint=? LIMIT 1"
+    ).bind(newFingerprint, newFingerprint).first();
+    if (historicalKey) {
+      return response({ error: "A previously used creator key cannot be reactivated." }, 409, headers);
+    }
     const rotationPayload = {
       creatorId,
       oldFingerprint: creator.owner_fingerprint,

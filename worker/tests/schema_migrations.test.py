@@ -154,6 +154,13 @@ def test_existing_database_migrations():
         lambda: db.execute("DELETE FROM creator_key_events WHERE id='migrated-key-event'"),
         "Migrated database must reject creator-key audit deletes",
     )
+    expect_integrity_error(
+        lambda: db.execute(
+            "INSERT OR REPLACE INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+            ("migrated-key-event", "legacy-creator", "old", "changed", "old-public", "changed-public", "old-signature", "changed-signature", "2026-01-02T00:00:00Z"),
+        ),
+        "Migrated database must reject creator-key audit replacement",
+    )
     db.executescript(migration_8)
     assert db.execute("SELECT status FROM creators WHERE id='legacy-creator'").fetchone()[0] == "pending"
     assert db.execute("SELECT status FROM posts WHERE id='legacy-post'").fetchone()[0] == "pending"
@@ -226,6 +233,43 @@ def test_existing_database_migrations():
 
     assert db.execute("SELECT status FROM abuse_reports WHERE id='report-atomic'").fetchone()[0] == "pending"
     assert db.execute("SELECT COUNT(*) FROM moderation_events WHERE id='event-atomic'").fetchone()[0] == 0
+
+    # Exercise the creator-key audit + owner-key update as one rollback-safe transaction.
+    db.execute(
+        "UPDATE creators SET owner_public_key='old-public',owner_fingerprint='old-fp',ownership_verified_at='2026-01-01' WHERE id='legacy-creator'"
+    )
+    db.commit()
+    db.executescript("""
+        CREATE TRIGGER fail_creator_key_update
+        BEFORE UPDATE OF owner_public_key ON creators
+        WHEN NEW.owner_public_key='new-public'
+        BEGIN
+            SELECT RAISE(ABORT, 'simulated creator-key update failure');
+        END;
+    """)
+    db.commit()
+    try:
+        db.execute("BEGIN")
+        db.execute(
+            """
+            INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at)
+            SELECT ?,id,owner_fingerprint,?,owner_public_key,?,?,?,?
+            FROM creators
+            WHERE id=? AND status IN ('pending','approved')
+              AND owner_fingerprint=? AND owner_public_key=?
+            """,
+            ("rotation-atomic", "new-fp", "new-public", "old-signature", "new-signature",
+             "2026-01-01T00:00:02Z", "legacy-creator", "old-fp", "old-public"),
+        )
+        db.execute(
+            "UPDATE creators SET owner_public_key='new-public',owner_fingerprint='new-fp',ownership_verified_at='2026-01-01T00:00:02Z' WHERE id='legacy-creator' AND owner_fingerprint='old-fp' AND owner_public_key='old-public'"
+        )
+        db.commit()
+        raise AssertionError("Simulated creator-key update failure should abort the transaction")
+    except sqlite3.IntegrityError:
+        db.rollback()
+    assert db.execute("SELECT owner_fingerprint FROM creators WHERE id='legacy-creator'").fetchone()[0] == "old-fp"
+    assert db.execute("SELECT COUNT(*) FROM creator_key_events WHERE id='rotation-atomic'").fetchone()[0] == 0
     db.close()
 
 

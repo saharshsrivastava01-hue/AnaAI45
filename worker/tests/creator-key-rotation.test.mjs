@@ -65,6 +65,13 @@ class FakeStatement {
       this.db.rates.set(bucket, row);
       return { hits:row.hits };
     }
+    if (this.sql.includes("FROM creator_key_events") && this.sql.includes("old_fingerprint")) {
+      const [oldFingerprint, newFingerprint] = v;
+      const event = [...this.db.keyEvents.values()].find(row =>
+        row.old_fingerprint === oldFingerprint || row.new_fingerprint === newFingerprint
+      );
+      return event ? { id:event.id } : null;
+    }
     if (this.sql.includes("FROM creators WHERE id=?")) {
       const row = this.db.creators.get(v[0]);
       return row ? { ...row } : null;
@@ -233,4 +240,20 @@ test("a stale old-key rotation replay cannot append a second event", async () =>
   assert.equal(replay.status, 400);
   assert.equal(db.keyEvents.size, 1);
   assert.equal(db.creators.get(CREATOR_ID).owner_fingerprint, newKey.fingerprint);
+});
+
+test("a retired creator key cannot be reactivated in a later rotation", async () => {
+  const { db, oldKey } = await setupCreator();
+  const middleKey = await makeKey();
+  const firstBody = await rotationBody(CREATOR_ID, oldKey, middleKey);
+  const first = await send(db, "POST", "/api/v1/creators/" + CREATOR_ID + "/rotate-key", firstBody);
+  assert.equal(first.status, 200);
+
+  const finalKey = await makeKey();
+  const secondBody = await rotationBody(CREATOR_ID, middleKey, oldKey);
+  const reactivation = await send(db, "POST", "/api/v1/creators/" + CREATOR_ID + "/rotate-key", secondBody, "198.51.100.94");
+  assert.equal(reactivation.status, 409);
+  assert.equal(db.creators.get(CREATOR_ID).owner_fingerprint, middleKey.fingerprint);
+  assert.equal(db.keyEvents.size, 1);
+  assert.notEqual(finalKey.fingerprint, oldKey.fingerprint);
 });

@@ -220,7 +220,7 @@ async function rotationAlreadyApplied(account, pending) {
   try {
     const owner = await call("/api/v1/creators/by-key/" + pending.fingerprint);
     if (owner.id === account.creatorId && owner.handle === account.handle &&
-        ["pending", "approved"].includes(owner.status)) {
+        ["pending", "approved", "rejected"].includes(owner.status)) {
       await finalizeCreatorKeyRotation(account, pending);
       return true;
     }
