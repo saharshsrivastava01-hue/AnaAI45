@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHERIX | Voice Command</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#101a2d;--line:#223653;--cyan:#62e7ff;--mint:#8fffd0;--muted:#91a6c3;--white:#edf6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12334c 0,transparent 40%),var(--bg);color:var(--white);font:15px Inter,system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.brand{letter-spacing:.2em;color:var(--cyan);font-weight:800}.status{border:1px solid #35516c;padding:8px 12px;border-radius:99px;color:#ffd58b;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);margin:30px 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);max-width:720px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}.stat,.panel{background:linear-gradient(145deg,#14233a,#0b1324);border:1px solid var(--line);border-radius:18px;padding:18px}.stat small{color:var(--muted)}.num{font-size:30px;font-weight:750;margin-top:6px}
+.panel{margin-top:16px}.panel h2{margin:0 0 12px;font-size:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{background:#081222;border:1px solid var(--line);border-radius:10px;color:var(--white);padding:11px;min-width:190px}
+button,.call{border:1px solid #37617c;background:#102b40;color:var(--cyan);padding:10px 14px;border-radius:10px;font-weight:650;text-decoration:none;cursor:pointer}
+button.primary{background:linear-gradient(90deg,#0c7896,#176a6b);color:white;border:0}button:disabled{opacity:.4;cursor:not-allowed}
+.notice{border-left:3px solid #ffc96e;background:#261f18;padding:12px 14px;color:#f5d8a5;border-radius:8px;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.pill{padding:4px 8px;border-radius:99px;background:#192c43;color:#9cc5e8;font-size:11px}.actions{display:flex;gap:7px;flex-wrap:wrap}.muted{color:var(--muted)}.script{white-space:pre-wrap;background:#081222;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.65}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}table{display:block;overflow:auto}}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">AETHERIX / VOICE COMMAND</div><div class="status">● SIP NOT CONNECTED · OUTBOUND CALLS DISABLED</div></div>
+<h1>Retailer voice operations</h1><p class="sub">A private sales-assist console for the Ahmedabad retailer outreach sprint. Prepare calls, track outcomes and launch a manual call from your own phone. No calls are placed automatically by this prototype.</p>
+<div class="grid">
+<div class="stat"><small>Prospects loaded</small><div class="num" id="total">17</div></div>
+<div class="stat"><small>Calls placed by this app</small><div class="num">0</div></div>
+<div class="stat"><small>Qualified leads</small><div class="num" id="qualified">0</div></div>
+<div class="stat"><small>Revenue recorded</small><div class="num">₹0</div></div>
+</div>
+<div class="notice"><b>Outbound safety:</b> No bulk dialling, robocalls or unsolicited AI calls. Use the manual call link only where you have a lawful basis to contact the business. Identify yourself honestly, ask if they can speak, and stop immediately if they decline. An actual AI calling integration requires a configured SIP provider, backend credentials, compliance checks and explicit activation.</div>
+<section class="panel"><h2>Prospect queue</h2><div class="toolbar"><input id="search" placeholder="Search retailer or area"><select id="filter"><option value="all">All statuses</option><option>Not contacted</option><option>Interested</option><option>Callback</option><option>Declined</option><option>Qualified</option></select><button id="export">Export CSV</button></div>
+<table><thead><tr><th>Retailer</th><th>Area</th><th>Phone</th><th>Status</th><th>Manual action</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="panel"><h2>AI caller script · draft only</h2><div class="script">Hello, this is the AETHERIX sales assistant, an AI calling on behalf of Saharsh. Is this a suitable time for a brief business enquiry?
+
+We help local retailers present their products and contact details through a simple mobile-friendly website. The proposed introductory package is ₹2,999, subject to an agreed scope. It can include a business profile, product/service sections and a WhatsApp enquiry button.
+
+Would you be interested in receiving details, or should I close this enquiry?</div><p class="muted">Do not claim guaranteed sales, existing customers, or an affiliation the business has not confirmed. Do not collect payment or sensitive information during an introductory call.</p></section>
+<section class="panel"><h2>Connection checklist</h2><ol class="muted"><li>Configure a supported SIP/telephony provider and verified caller ID.</li><li>Connect a secured backend; keep API keys in server-side secrets, never in this page.</li><li>Configure an OpenAI realtime voice agent with clear AI disclosure and human handoff.</li><li>Confirm applicable Indian telecom, privacy, consent and do-not-call requirements with the provider/legal adviser.</li><li>Test with your own number first. Require a human to start each outreach batch and maintain an opt-out list.</li></ol><p class="muted">This is a front-end prototype. It contains no SIP credentials, OpenAI API key, call endpoint, recording, or automated dialler.</p></section>
+</main>
+<script>
+const leads=[
+['Aevlon Kitchen Gallery','Chandlodiya','+919712345723'],['Pure Home + Living','Vastrapur','+917940029696'],['Nilkamal Homes','Bodakdev','+919898915391'],['DeoDap TRP Mall','Bopal','+919081444293'],['DeoDap','Nikol','+919081444295'],['MRB Home Decor Mall','Lapkaman','+919737012222'],["King's Collection",'Maninagar','+919904038438'],['Vrundavan Home Decor','Navrangpura','+919558725537'],['Ratios Home Decor','Prahlad Nagar','+919512781185'],['Jay Ambe Wallpapers & Home Decor','Satellite','+917990908255'],['New Krishna Traders','Memco Circle','+919722131719'],['P Kumar Metals','Odhav GIDC','+919427330510'],['Ambica Kitchenware','Vastrapur','+919712107101'],['Manpasand Plastic & Crockery','Naroda Road','+919428244753'],['Shri Ram Ghar Sansar Sales','Memnagar','+919978810948'],['Gayatri Selection','Maninagar','+919016853532'],['Hamdubhai Mominbhai Trading Co','Teen Darwaja','+919898253558']
+].map((x,i)=>({id:i,name:x[0],area:x[1],phone:x[2],status:'Not contacted'}));
+const rows=document.getElementById('rows'),search=document.getElementById('search'),filter=document.getElementById('filter');
+function render(){rows.innerHTML='';leads.filter(x=>(x.name+' '+x.area).toLowerCase().includes(search.value.toLowerCase())&&(filter.value==='all'||x.status===filter.value)).forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td><b></b><br><span class="muted"></span></td><td></td><td></td><td><select aria-label="Status"></select></td><td><div class="actions"><a class="call">Call manually</a><button class="copy">Copy number</button></div></td>';tr.querySelector('b').textContent=x.name;tr.querySelectorAll('td')[0].querySelector('span').textContent='Ahmedabad prospect';tr.querySelectorAll('td')[1].textContent=x.area;tr.querySelectorAll('td')[2].textContent=x.phone;const s=tr.querySelector('select');['Not contacted','Interested','Callback','Declined','Qualified'].forEach(v=>{const o=document.createElement('option');o.textContent=v;o.selected=v===x.status;s.append(o)});s.onchange=()=>{x.status=s.value;document.getElementById('qualified').textContent=leads.filter(a=>a.status==='Qualified').length;render()};const a=tr.querySelector('a');a.href='tel:'+x.phone;a.title='Opens your phone dialler; you must review and place the call';tr.querySelector('.copy').onclick=()=>navigator.clipboard?.writeText(x.phone);rows.append(tr)});document.getElementById('qualified').textContent=leads.filter(x=>x.status==='Qualified').length}
+search.oninput=render;filter.onchange=render;document.getElementById('export').onclick=()=>{const csv=['Retailer,Area,Phone,Status',...leads.map(x=>[x.name,x.area,x.phone,x.status].map(v=>'"'+v.replaceAll('"','""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aetherix-retailer-queue.csv';a.click();URL.revokeObjectURL(a.href)};render();
+</script></body></html>
