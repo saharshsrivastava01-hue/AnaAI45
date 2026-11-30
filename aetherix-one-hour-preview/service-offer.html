@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHERIX | Simple websites for growing businesses</title>
+<meta name="description" content="Mobile-friendly one-page websites for local businesses, retailers and independent brands.">
+<style>
+:root{--ink:#17221e;--muted:#66736c;--paper:#f6f7f3;--green:#173d32;--lime:#d5f078;--line:#dce2d9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:850;letter-spacing:.16em}.tag{font-size:12px;color:var(--muted)}
+.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800;color:#537064}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 22px}.lead{font-size:19px;color:var(--muted);max-width:620px}
+.panel{background:var(--green);color:white;border-radius:24px;padding:30px;box-shadow:0 22px 60px #173d3218}.panel h2{font-size:22px;margin:0 0 12px}.price{font-size:42px;font-weight:850;letter-spacing:-.04em}.panel p{color:#d4e0d8}.pill{display:inline-block;background:var(--lime);color:var(--green);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800}
+.btn{border:0;border-radius:99px;background:var(--green);color:white;padding:14px 22px;font-weight:750;cursor:pointer;font-size:15px}.btn.alt{background:var(--lime);color:var(--green)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+section{padding:54px 0;border-top:1px solid var(--line)}h2.section{font-size:32px;letter-spacing:-.035em;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:white;border-radius:18px;padding:22px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}.steps{counter-reset:step}.step{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}.num{font-weight:900;color:#688579}
+.note{font-size:13px;color:var(--muted);padding:16px 0 36px}.foot{background:#e9eee7;padding:28px 0;margin-top:28px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0}.grid{grid-template-columns:1fr}.panel{max-width:500px}h1{font-size:48px}}
+</style></head>
+<body><div class="wrap">
+<nav class="nav"><div class="brand">AETHERIX</div><div class="tag">WEB PRESENCE · SMALL BUSINESS</div></nav>
+<main>
+<div class="hero"><div><div class="eyebrow">A clearer first impression online</div><h1>Your business deserves a better website.</h1><p class="lead">A clean, mobile-friendly one-page website that tells customers what you sell, why they should trust you, and how to contact you.</p><div class="actions"><button class="btn alt" onclick="copyBrief()">Copy enquiry brief</button><a class="btn" href="#package" style="text-decoration:none">See starter package</a></div></div>
+<aside class="panel" id="package"><span class="pill">STARTER OFFER</span><h2>One-page business website</h2><div class="price">₹2,999</div><p>Proposed introductory price. Final quote depends on content and requirements.</p><ul><li>Mobile-first responsive layout</li><li>About, services/products and contact sections</li><li>Call-to-action and enquiry button</li><li>One revision round</li></ul><p><strong>Delivery target:</strong> 2 working days after content and scope are confirmed.</p></aside></div>
+<section><h2 class="section">What you get</h2><div class="grid"><article class="card"><h3>Look professional</h3><p>Consistent typography, clear sections and a layout designed for phones.</p></article><article class="card"><h3>Explain your offer</h3><p>Present products, services, opening hours, location and key details in one place.</p></article><article class="card"><h3>Make contact easy</h3><p>Prominent call and enquiry actions so visitors know what to do next.</p></article></div></section>
+<section><h2 class="section">A simple process</h2><div class="steps"><div class="step"><span class="num">01</span><div><strong>Share your business details</strong><div class="tag">Logo, photos, services/products and contact information.</div></div></div><div class="step"><span class="num">02</span><div><strong>Confirm scope and quote</strong><div class="tag">Hosting, domain, integrations and extra pages are quoted separately.</div></div></div><div class="step"><span class="num">03</span><div><strong>Review the preview</strong><div class="tag">One revision round, then handover after approval and agreed payment.</div></div></div></div></section>
+<p class="note">This is a sample service page, not a claim of completed client projects. The price and delivery estimate are indicative and must be confirmed in writing. Domain, hosting, paid tools, copywriting, photography, payment gateways and ongoing maintenance are excluded unless separately agreed. No work begins until scope and payment terms are approved.</p>
+</main></div><footer class="foot"><div class="wrap"><strong>AETHERIX</strong><div class="tag">Practical digital storefronts for growing businesses.</div></div></footer>
+<script>
+function copyBrief(){const t="Hello, I’m interested in a simple mobile-friendly website for my business. Business name: ____. Products/services: ____. Preferred contact details: ____. Please share the scope, timeline and final quote.";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("Enquiry brief copied."),()=>prompt("Copy this enquiry brief:",t));}else{prompt("Copy this enquiry brief:",t);}}
+</script></body></html>
