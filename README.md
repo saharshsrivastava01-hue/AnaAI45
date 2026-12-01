@@ -59,17 +59,17 @@ The shared API is **source code only until deployed**. To activate it, create a 
 This is not yet a complete login/account system. Profile/post submissions are rate-limited and moderated, but a production launch still needs authenticated creator ownership, stronger anti-abuse controls, privacy/terms pages, backup and security review.
 
 
-The creator platform now includes a token-protected moderation queue at `GET /api/v1/moderation/queue`; the operator UI in `platform.html` can approve or reject pending creator profiles and posts. Reports are listed for review but are not automatically resolved.
+The creator platform includes a token-protected moderation queue at `GET /api/v1/moderation/queue`; the operator UI can approve/reject creator profiles and posts, and mark abuse reports reviewed or dismissed. Dismissals and rejections require a short reason recorded in the moderation audit log.
 
 
-## Security status update (27 Nov 2026)
-- Abuse reports can be marked `reviewed` or `dismissed` only by the operator; successful moderation transitions are recorded with the status change in a D1 batch and exposed in the private moderation queue.
+## Security status update (1 Dec 2026)
+- Abuse reports can be marked `reviewed` or `dismissed` only by the operator. Dismissals and creator/post rejections require a non-empty reason (maximum 500 characters), stored in the append-only moderation audit record with the status transition in the same D1 batch.
 - New creator handles are bound to ECDSA P-256 public keys after a fresh signed enrollment proof. Posts must be signed by the key bound to the approved creator ID; handle-only publishing is not accepted.
 - Legacy creator rows remain unowned. They cannot be approved for publishing until a separate reviewed ownership-claim process exists; no typed-handle claim is trusted.
 - Rejecting a pending creator claim preserves its original handle for audit/review and releases that handle for a new key-backed claim. The rejected key remains linked to the rejected record and cannot publish.
 - The operator console uses one shared bearer secret with request throttling and an explicit page-session Worker-endpoint trust confirmation. This is not individual moderator authentication or MFA.
-- For a new D1 database, apply `worker/schema.sql`. For an existing database, apply migrations `0002`–`0007` in order; migration `0002` is one-time only and must not be blindly rerun.
-- Run `cd worker && npm test` and `python3 tests/schema_migrations.test.py`. CI uses a D1 test double plus SQLite migration checks; these are not live Cloudflare D1 or browser end-to-end tests.
+- For a new D1 database, apply `worker/schema.sql`. For an existing database, apply migrations `0002`–`0009` in order. Migrations `0002`, `0007` and `0009` are one-time only; inspect `PRAGMA table_info(...)` before retrying a partially applied migration. See `worker/README.md` for exact commands and recovery guidance.
+- Run `cd worker && npm test` and `python3 tests/schema_migrations.test.py`. CI runs the Node behavior/security suite plus SQLite fresh-schema and ordered-migration checks. These do not replace live Cloudflare D1 integration or browser end-to-end testing.
 - These are committed source changes only. No Worker deployment, D1 migration, Pages configuration or production setting is changed by this PR.
 
 
