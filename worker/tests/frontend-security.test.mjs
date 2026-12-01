@@ -80,11 +80,11 @@ test("rotation reconciliation handles an account rejected after the server-side 
 });
 
 test("moderation dismissal and rejection collect bounded reasons and display audit notes as text", () => {
-  assert.match(script, /function promptModerationNote\\(status\\)/);
-  assert.match(script, /status === "dismissed" \\|\\| status === "rejected"/);
-  assert.match(script, /note\\.length > 500/);
-  assert.match(script, /JSON\\.stringify\\(\\{ status, note \\}\\)/);
-  assert.match(script, /event\\.moderator_note/);
-  assert.match(script, /textContent/);
-  assert.match(html, /Dismissals and rejections require a short audit reason/);
+  assert.ok(script.includes("function promptModerationNote(status)"));
+  assert.ok(script.includes('status === "dismissed" || status === "rejected"'));
+  assert.ok(script.includes("note.length > 500"));
+  assert.ok(script.includes("JSON.stringify({ status, note })"));
+  assert.ok(script.includes("event.moderator_note"));
+  assert.ok(script.includes("textContent"));
+  assert.ok(html.includes("Dismissals and rejections require a short audit reason"));
 });
