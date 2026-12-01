@@ -1,8 +1,11 @@
-name: Deploy ULTRA to GitHub Pages
+name: Deploy Portfolio to GitHub Pages
 
 on:
   push:
     branches: [main]
+    paths:
+      - "portfolio/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,10 +25,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload static site
+        with:
+          enablement: true
+      - name: Upload portfolio
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: portfolio
   deploy:
     environment:
       name: github-pages
