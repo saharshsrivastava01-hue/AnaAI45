@@ -1,25 +1,21 @@
-# Saharsh Srivastava — Portfolio
+# Saharsh Srivastava — Web Development Portfolio
 
-A responsive portfolio homepage with three interactive self-initiated web concepts.
+A static portfolio containing three responsive, self-initiated demonstration websites.
 
-## Files
-- `index.html` — portfolio homepage
-- `style.css` — responsive visual system
-- `projects/cafe.html` — café/restaurant website concept
-- `projects/store.html` — interactive e-commerce storefront UI concept
-- `projects/agency.html` — agency lead-generation landing page concept
+## Projects
+- **Juniper Café** — local business landing page, menu, visit details and client-side booking enquiry validation.
+- **Northstar Goods** — storefront UI with search, category filtering, sorting and a local demo cart counter.
+- **Orbit Digital** — agency landing page, service sections, process steps and client-side enquiry validation.
 
 ## Run locally
-Open `index.html` in a browser. No build tools or package installation are required.
+Open `index.html` in a modern browser. No build step or package installation is required.
 
-## Publish with GitHub Pages
-1. Open the repository Settings → Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Select the default branch and folder `/portfolio` if GitHub offers that folder option. If the UI only offers root, move the portfolio files to the repository root or configure a workflow.
-4. Save and wait for the Pages deployment to finish.
+## Technologies
+HTML5, CSS3 and vanilla JavaScript. Layouts are responsive and use semantic page sections and accessible form labels/status messages.
 
-## Important portfolio transparency
-These are self-initiated demonstration concepts, not client commissions, commercial deployments, or live stores. Product names/prices and fictional brand names are illustrative. The demo contact form does not submit or store data. The existing repository's AI work is separate from these web portfolio concepts.
+## Important scope notes
+These are fictional portfolio demonstrations, not real businesses, paid client engagements, production booking systems or payment-enabled stores. Forms do not send data to a backend; the cart does not process orders or payments. Replace placeholder business details and imagery before any real commercial use.
 
-## Profile
-Saharsh Srivastava — B.Tech ECE (AI and Cybernetics), VIT Bhopal (2020–2024); Web Designer Trainee, Amar Infotech (2024–2025). Skills: HTML, CSS, JavaScript, React, WordPress/Elementor, Figma.
+## Owner
+Saharsh Srivastava · saharshsrivastava01@gmail.com  
+[LinkedIn](https://linkedin.com/in/saharsh-srivastava-3a454a388/) · [GitHub](https://github.com/saharshsrivastava01-hue/AnaAI45)
