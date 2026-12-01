@@ -36,8 +36,9 @@ Existing creator rows created before this change have no owner key. The migratio
 
 - `POST /api/v1/reports` — submit a report.
 - `GET /api/v1/moderation/queue` — operator-only pending creator, post and report queue.
-- `POST /api/v1/moderation/reports/{id}` — set a pending report to `reviewed` or `dismissed`.
-- Each successful report, creator or post status transition is recorded in `moderation_events` in the same D1 batch as the status update. The private queue returns the 50 most recent events.
+- `POST /api/v1/moderation/reports/{id}` — set a pending report to `reviewed` or `dismissed`. Dismissal requires a non-empty moderator reason.
+- `POST /api/v1/moderation/creators/{id}` and `POST /api/v1/moderation/posts/{id}` — approve or reject pending submissions. Rejection requires a non-empty moderator reason.
+- Every decision accepts an optional `note` of at most 500 characters; it is trimmed, validated server-side and stored in the append-only `moderation_events.moderator_note` field. The private queue returns the 50 most recent events including these notes. Existing audit rows are preserved with an empty note after migration 0009.
 - Database triggers reject `UPDATE`, `DELETE`, `INSERT OR REPLACE`, and duplicate-ID UPSERT attempts against existing audit rows. The extra insert guard matters because SQLite `REPLACE` can bypass delete triggers when recursive triggers are disabled. This protects against ordinary SQL replacement; a database administrator can still drop the triggers or alter the database, so this is not tamper-proof or independently immutable storage.
 - The current audit actor label is `shared-admin-token`. It records that the shared operator credential was used; it does **not** identify an individual moderator. Individual operator accounts and MFA remain future work.
 - `POST /api/v1/moderation/creators/{id}` — approve or reject a pending profile. Approval requires verified owner-key fields. Rejection preserves the submitted handle in `rejected_handle` and moves the unique internal handle to a non-user-claimable tombstone, freeing the original handle for a new claim; the rejected key remains attached to its rejected record.
@@ -92,9 +93,10 @@ wrangler d1 execute ultra-registry --remote --file=./migrations/0005_rate_limit_
 wrangler d1 execute ultra-registry --remote --file=./migrations/0006_moderation_audit_no_replace.sql
 wrangler d1 execute ultra-registry --remote --file=./migrations/0007_rejected_creator_handle_release.sql
 wrangler d1 execute ultra-registry --remote --file=./migrations/0008_creator_key_rotation_audit.sql
+wrangler d1 execute ultra-registry --remote --file=./migrations/0009_moderation_decision_notes.sql
 ```
 
-Apply migrations 0002 and 0007 exactly once. Migration 0002 adds creator public-key/fingerprint fields and post signature audit fields without inventing ownership for existing creator rows. Migration 0007 adds `rejected_handle` and frees handles on previously rejected creator rows while preserving the original value. Both use SQLite `ALTER TABLE ... ADD COLUMN` and are **not safe to re-run**. If it was interrupted or partially applied, inspect `PRAGMA table_info(creators)` and `PRAGMA table_info(posts)` and apply only the missing column additions; do not blindly rerun the whole file. Migrations 0003–0006 and 0008 use `IF NOT EXISTS` for their tables, indexes and triggers and are safe to re-run. Migration 0007 is one-time only; inspect `PRAGMA table_info(creators)` and the rejected rows if it was partially applied.
+Apply migrations 0002, 0007 and 0009 exactly once. Migration 0002 adds creator public-key/fingerprint fields and post signature audit fields without inventing ownership for existing creator rows. Migration 0007 adds `rejected_handle` and frees handles on previously rejected creator rows while preserving the original value. Migration 0009 adds the bounded `moderator_note` column while preserving prior audit events with an empty-string default. These migrations use SQLite `ALTER TABLE ... ADD COLUMN` and are **not safe to re-run**. Before applying or retrying any of them, inspect `PRAGMA table_info(creators)`, `PRAGMA table_info(posts)` or `PRAGMA table_info(moderation_events)` as appropriate, then apply only missing additions if a migration was interrupted; do not blindly rerun the complete file. Migrations 0003–0006 and 0008 use `IF NOT EXISTS` for their tables, indexes and triggers and are safe to re-run.
 
 ## Worker configuration and deployment
 
@@ -118,7 +120,7 @@ From this directory:
 npm test
 ```
 
-The suite includes Worker route behavior tests with a D1 test double, dual-signature key rotation, wrong-key rejection, key-rotation replay and uniqueness rejection, rejected-handle release, legacy-account approval protection, report moderation authorization (reviewed and dismissed outcomes, invalid-status rejection and one-time resolution), strong operator-token checks, per-IP operator-auth throttling and CORS allowlist behavior. The CI workflow also runs `tests/schema_migrations.test.py` using Python's standard SQLite library to exercise the fresh schema, the ordered existing-database migrations, moderation and creator-key audit immutability triggers, plus rollback of audit/status transactions when their state update fails. SQLite checks improve migration confidence but do not replace a live Cloudflare D1 integration test or external security review.
+The suite includes Worker route behavior tests with a D1 test double, dual-signature key rotation, wrong-key rejection, key-rotation replay and uniqueness rejection, rejected-handle release, legacy-account approval protection, report moderation authorization (reviewed and dismissed outcomes, required dismissal/rejection reasons, bounded audit notes, invalid-status rejection and one-time resolution), strong operator-token checks, per-IP operator-auth throttling and CORS allowlist behavior. The CI workflow also runs `tests/schema_migrations.test.py` using Python's standard SQLite library to exercise the fresh schema, the ordered existing-database migrations, moderation and creator-key audit immutability triggers, plus rollback of audit/status transactions when their state update fails. SQLite checks improve migration confidence but do not replace a live Cloudflare D1 integration test or external security review.
 
 
 ### Rate-limit bucket retention

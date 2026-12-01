@@ -353,7 +353,7 @@ async function handle(request, env) {
     const creators=await env.DB.prepare("SELECT id,handle,display_name,bio,website,created_at,ownership_verified_at,owner_fingerprint FROM creators WHERE status='pending' ORDER BY created_at ASC LIMIT 100").all();
     const posts=await env.DB.prepare("SELECT p.id,p.title,p.body,p.category,p.created_at,c.handle FROM posts p JOIN creators c ON c.id=p.creator_id WHERE p.status='pending' ORDER BY p.created_at ASC LIMIT 100").all();
     const reports=await env.DB.prepare("SELECT id,label,reason,details,created_at FROM abuse_reports WHERE status='pending' ORDER BY created_at ASC LIMIT 100").all();
-    const events=await env.DB.prepare("SELECT id,target_type,target_id,action,from_status,to_status,actor_type,created_at FROM moderation_events ORDER BY created_at DESC LIMIT 50").all();
+    const events=await env.DB.prepare("SELECT id,target_type,target_id,action,from_status,to_status,actor_type,moderator_note,created_at FROM moderation_events ORDER BY created_at DESC LIMIT 50").all();
     return response({creators:creators.results||[],posts:posts.results||[],reports:reports.results||[],events:events.results||[]},200,headers);
   }
 
@@ -367,13 +367,17 @@ async function handle(request, env) {
     if (!parsed.ok) return response({ error: parsed.error }, parsed.status, headers);
     const b = parsed.value;
     if (!["reviewed", "dismissed"].includes(b.status)) return response({ error: "Status must be reviewed or dismissed." }, 400, headers);
+    if (b.note !== undefined && typeof b.note !== "string") return response({ error: "Moderation note must be text." }, 400, headers);
+    const note = typeof b.note === "string" ? b.note.trim() : "";
+    if (note.length > 500) return response({ error: "Moderation note must be 500 characters or fewer." }, 400, headers);
+    if (b.status === "dismissed" && !note) return response({ error: "A reason is required when dismissing an abuse report." }, 400, headers);
     const eventId = crypto.randomUUID();
     const now = new Date().toISOString();
     const audit = env.DB.prepare(`
-      INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,actor_type,created_at)
-      SELECT ?, 'report', id, ?, 'pending', ?, 'shared-admin-token', ?
+      INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,actor_type,moderator_note,created_at)
+      SELECT ?, 'report', id, ?, 'pending', ?, 'shared-admin-token', ?, ?
       FROM abuse_reports WHERE id=? AND status='pending'
-    `).bind(eventId, b.status, b.status, now, reportModeration[1]);
+    `).bind(eventId, b.status, b.status, note, now, reportModeration[1]);
     const update = env.DB.prepare("UPDATE abuse_reports SET status=? WHERE id=? AND status='pending'").bind(b.status, reportModeration[1]);
     const results = await env.DB.batch([audit, update]);
     if (!results[1]?.meta || results[1].meta.changes === 0) return response({ error: "Pending report not found." }, 404, headers);
@@ -389,6 +393,10 @@ async function handle(request, env) {
     const b = parsed.value;
     const status = b.status;
     if (!["approved", "rejected"].includes(status)) return response({ error: "Status must be approved or rejected." }, 400, headers);
+    if (b.note !== undefined && typeof b.note !== "string") return response({ error: "Moderation note must be text." }, 400, headers);
+    const note = typeof b.note === "string" ? b.note.trim() : "";
+    if (note.length > 500) return response({ error: "Moderation note must be 500 characters or fewer." }, 400, headers);
+    if (status === "rejected" && !note) return response({ error: "A reason is required when rejecting a creator or post." }, 400, headers);
     const table = moderation[1] === "creators" ? "creators" : "posts";
     const targetType = table === "creators" ? "creator" : "post";
     const targetId = moderation[2];
@@ -398,10 +406,10 @@ async function handle(request, env) {
       ? " AND owner_public_key IS NOT NULL AND owner_fingerprint IS NOT NULL AND ownership_verified_at IS NOT NULL"
       : "";
     const audit = env.DB.prepare(`
-      INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,actor_type,created_at)
-      SELECT ?, ?, id, ?, 'pending', ?, 'shared-admin-token', ?
+      INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,actor_type,moderator_note,created_at)
+      SELECT ?, ?, id, ?, 'pending', ?, 'shared-admin-token', ?, ?
       FROM ${table} WHERE id=? AND status='pending'${ownerGuard}
-    `).bind(eventId, targetType, status, status, now, targetId);
+    `).bind(eventId, targetType, status, status, note, now, targetId);
     const update = table === "creators" && status === "approved"
       ? env.DB.prepare("UPDATE creators SET status=? WHERE id=? AND status='pending' AND owner_public_key IS NOT NULL AND owner_fingerprint IS NOT NULL AND ownership_verified_at IS NOT NULL").bind(status, targetId)
       : table === "creators" && status === "rejected"

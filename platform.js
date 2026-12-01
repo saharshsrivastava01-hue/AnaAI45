@@ -454,11 +454,26 @@ async function connect() {
   } catch (e) { msg("connection", e.message, false); }
 }
 
-async function moderate(path, status) {
+function promptModerationNote(status) {
+  const required = status === "dismissed" || status === "rejected";
+  const value = window.prompt(
+    required
+      ? "Enter the reason for this dismissal/rejection (required, max 500 characters):"
+      : "Optional moderation note (max 500 characters):",
+    ""
+  );
+  if (value === null) return null;
+  const note = value.trim();
+  if (note.length > 500) throw Error("Moderation note must be 500 characters or fewer.");
+  if (required && !note) throw Error("A reason is required for dismissal or rejection.");
+  return note;
+}
+
+async function moderate(path, status, note = "") {
   requireTrustedAdminEndpoint();
   const token = $("adminToken").value;
   if (!token) throw Error("Enter the operator token.");
-  return call(path, { method:"POST", headers:{ authorization:"Bearer " + token }, body:JSON.stringify({ status }) });
+  return call(path, { method:"POST", headers:{ authorization:"Bearer " + token }, body:JSON.stringify({ status, note }) });
 }
 
 function moderationButton(label, kind, id, status, className = "btn") {
@@ -515,10 +530,13 @@ async function loadQueue() {
       for (const event of d.events) {
         const date = new Date(event.created_at);
         const dateText = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+        const noteText = typeof event.moderator_note === "string" && event.moderator_note
+          ? " · Note: " + event.moderator_note
+          : "";
         section.append(element("p", "small",
           event.target_type + " " + event.target_id + " · " +
           event.from_status + " → " + event.to_status + " · " +
-          event.actor_type + " · " + dateText
+          event.actor_type + " · " + dateText + noteText
         ));
       }
       container.append(section);
@@ -531,7 +549,9 @@ async function loadQueue() {
       button.addEventListener("click", async () => {
         button.disabled = true;
         try {
-          await moderate("/api/v1/moderation/" + button.dataset.kind + "/" + button.dataset.id, button.dataset.status);
+          const note = promptModerationNote(button.dataset.status);
+          if (note === null) { button.disabled = false; return; }
+          await moderate("/api/v1/moderation/" + button.dataset.kind + "/" + button.dataset.id, button.dataset.status, note);
           await loadQueue();
           await Promise.all([loadCreators(), loadFeed()]);
         } catch (e) {
@@ -545,7 +565,9 @@ async function loadQueue() {
       button.addEventListener("click", async () => {
         button.disabled = true;
         try {
-          await moderate("/api/v1/moderation/reports/" + button.dataset.reportId, button.dataset.reportStatus);
+          const note = promptModerationNote(button.dataset.reportStatus);
+          if (note === null) { button.disabled = false; return; }
+          await moderate("/api/v1/moderation/reports/" + button.dataset.reportId, button.dataset.reportStatus, note);
           await loadQueue();
         } catch (e) {
           button.disabled = false;

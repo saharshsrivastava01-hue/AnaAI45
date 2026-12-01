@@ -64,13 +64,13 @@ class FakeStatement {
   async run() {
     const v = this.values;
     if (this.sql.trimStart().startsWith("INSERT INTO moderation_events")) {
-      let eventId, targetType, action, toStatus, createdAt, targetId, row, requiresOwner = false;
+      let eventId, targetType, action, toStatus, note, createdAt, targetId, row, requiresOwner = false;
       if (this.sql.includes("FROM abuse_reports")) {
-        [eventId, action, toStatus, createdAt, targetId] = v;
+        [eventId, action, toStatus, note, createdAt, targetId] = v;
         targetType = "report";
         row = this.db.reports.get(targetId);
       } else {
-        [eventId, targetType, action, toStatus, createdAt, targetId] = v;
+        [eventId, targetType, action, toStatus, note, createdAt, targetId] = v;
         const map = targetType === "creator" ? this.db.creators : this.db.posts;
         row = map.get(targetId);
         requiresOwner = this.sql.includes("owner_public_key IS NOT NULL");
@@ -80,7 +80,7 @@ class FakeStatement {
       }
       this.db.moderationEvents.set(eventId, {
         id:eventId,target_type:targetType,target_id:targetId,action,from_status:"pending",
-        to_status:toStatus,actor_type:"shared-admin-token",created_at:createdAt
+        to_status:toStatus,actor_type:"shared-admin-token",moderator_note:note,created_at:createdAt
       });
       return { meta:{ changes:1 } };
     }
@@ -257,12 +257,17 @@ test("post publishing requires a signature from the creator's enrolled key", asy
 test("rejecting a creator releases the handle while preserving the rejected key record", async () => {
   const rejected = await enroll("releasedhandle", "", "198.51.100.70");
   assert.equal(rejected.response.status, 201);
-  const decision = await request("POST", "/api/v1/moderation/creators/" + rejected.data.id, { status:"rejected" }, TEST_ADMIN_TOKEN, "198.51.100.71");
+  const missingReason = await request("POST", "/api/v1/moderation/creators/" + rejected.data.id, { status:"rejected", note:"" }, TEST_ADMIN_TOKEN, "198.51.100.71");
+  assert.equal(missingReason.status, 400);
+  assert.equal(db.creators.get(rejected.data.id).status, "pending");
+  const decision = await request("POST", "/api/v1/moderation/creators/" + rejected.data.id, { status:"rejected", note:"Handle claim conflicts with an existing verified identity." }, TEST_ADMIN_TOKEN, "198.51.100.74");
   assert.equal(decision.status, 200);
   const stored = db.creators.get(rejected.data.id);
   assert.equal(stored.status, "rejected");
   assert.equal(stored.rejected_handle, "releasedhandle");
   assert.equal(stored.handle, "rejected-" + rejected.data.id);
+  const rejectionEvent = [...db.moderationEvents.values()].find(row => row.target_id === rejected.data.id);
+  assert.equal(rejectionEvent?.moderator_note, "Handle claim conflicts with an existing verified identity.");
   const lookup = await request("GET", "/api/v1/creators/by-key/" + rejected.fingerprint, undefined, undefined, "198.51.100.72");
   const lookupData = await lookup.json();
   assert.equal(lookup.status, 200);
@@ -272,6 +277,30 @@ test("rejecting a creator releases the handle while preserving the rejected key 
   assert.equal(newOwner.response.status, 201);
   assert.notEqual(newOwner.fingerprint, rejected.fingerprint);
   assert.equal(db.creators.get(newOwner.data.id).handle, "releasedhandle");
+});
+
+test("post rejection requires and records a moderation reason", async () => {
+  const creator = await enroll("postrejectowner", "", "198.51.100.80");
+  assert.equal(creator.response.status, 201);
+  const approval = await request("POST", "/api/v1/moderation/creators/" + creator.data.id, { status:"approved" }, TEST_ADMIN_TOKEN, "198.51.100.81");
+  assert.equal(approval.status, 200);
+  const post = {
+    creatorId:creator.data.id, id:crypto.randomUUID(), title:"Rejected post",
+    body:"Needs a reason when rejected.", category:"General",
+    createdAt:new Date().toISOString(), version:1, fingerprint:creator.fingerprint
+  };
+  const signature = await sign(creator.pair.privateKey, post);
+  const submitted = await request("POST", "/api/v1/posts", { ...post, signature }, undefined, "198.51.100.82");
+  assert.equal(submitted.status, 201);
+  const missing = await request("POST", "/api/v1/moderation/posts/" + post.id, { status:"rejected" }, TEST_ADMIN_TOKEN, "198.51.100.83");
+  assert.equal(missing.status, 400);
+  assert.equal(db.posts.get(post.id).status, "pending");
+  const decision = await request("POST", "/api/v1/moderation/posts/" + post.id, {
+    status:"rejected", note:"The submission contains an unsupported impersonation claim."
+  }, TEST_ADMIN_TOKEN, "198.51.100.84");
+  assert.equal(decision.status, 200);
+  const event = [...db.moderationEvents.values()].find(row => row.target_id === post.id);
+  assert.equal(event?.moderator_note, "The submission contains an unsupported impersonation claim.");
 });
 
 test("legacy creators without an enrolled owner key cannot publish or be approved", async () => {
@@ -302,7 +331,7 @@ test("abuse reports can only be resolved by an operator and only once", async ()
   assert.equal(event.target_type, "report");
   assert.equal(event.action, "reviewed");
   assert.equal(event.actor_type, "shared-admin-token");
-  const repeated = await request("POST", "/api/v1/moderation/reports/" + report.id, { status:"dismissed" }, TEST_ADMIN_TOKEN);
+  const repeated = await request("POST", "/api/v1/moderation/reports/" + report.id, { status:"dismissed", note:"Duplicate resolution attempt" }, TEST_ADMIN_TOKEN);
   assert.equal(repeated.status, 404);
   assert.equal(db.moderationEvents.size, eventsBefore + 1);
   const queue = await request("GET", "/api/v1/moderation/queue", undefined, TEST_ADMIN_TOKEN);
@@ -336,12 +365,23 @@ test("abuse reports support dismissal and reject invalid transitions", async () 
   assert.equal(report.status, "pending");
   assert.equal(db.moderationEvents.size, eventsBefore);
 
+  const missingNote = await request(
+    "POST",
+    "/api/v1/moderation/reports/" + report.id,
+    { status:"dismissed", note:"   " },
+    TEST_ADMIN_TOKEN,
+    "198.51.100.63"
+  );
+  assert.equal(missingNote.status, 400);
+  assert.equal(report.status, "pending");
+  assert.equal(db.moderationEvents.size, eventsBefore);
+
   const dismissed = await request(
     "POST",
     "/api/v1/moderation/reports/" + report.id,
-    { status:"dismissed" },
+    { status:"dismissed", note:"Reviewed the evidence; it does not show a policy breach." },
     TEST_ADMIN_TOKEN,
-    "198.51.100.63"
+    "198.51.100.65"
   );
   assert.equal(dismissed.status, 200);
   assert.equal(report.status, "dismissed");
@@ -351,6 +391,7 @@ test("abuse reports support dismissal and reject invalid transitions", async () 
   assert.equal(event?.action, "dismissed");
   assert.equal(event?.from_status, "pending");
   assert.equal(event?.to_status, "dismissed");
+  assert.equal(event?.moderator_note, "Reviewed the evidence; it does not show a policy breach.");
 
   const repeated = await request(
     "POST",

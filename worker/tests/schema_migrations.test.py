@@ -25,7 +25,7 @@ def test_fresh_schema():
     indexes = {row[1] for row in db.execute("PRAGMA index_list(rate_limits)")}
     assert "idx_rate_limits_window_started" in indexes
     assert {"author_fingerprint", "author_signature"} <= columns(db, "posts")
-    assert {"id", "target_type", "target_id", "action", "from_status", "to_status", "actor_type", "created_at"} <= columns(db, "moderation_events")
+    assert {"id", "target_type", "target_id", "action", "from_status", "to_status", "actor_type", "moderator_note", "created_at"} <= columns(db, "moderation_events")
     assert {"id", "creator_id", "old_fingerprint", "new_fingerprint", "old_public_key", "new_public_key", "old_signature", "new_signature", "created_at"} <= columns(db, "creator_key_events")
     db.execute("INSERT INTO creators(id,handle,display_name,created_at) VALUES('fresh-creator','freshcreator','Fresh','2026-01-01')")
     db.execute(
@@ -48,8 +48,16 @@ def test_fresh_schema():
         "Fresh schema must reject creator-key audit replacement",
     )
     db.execute(
-        "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,created_at) VALUES(?,?,?,?,?,?,?)",
-        ("fresh-event", "report", "report-1", "reviewed", "pending", "reviewed", "2026-01-01T00:00:00Z"),
+        "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,moderator_note,created_at) VALUES(?,?,?,?,?,?,?,?)",
+        ("fresh-event", "report", "report-1", "reviewed", "pending", "reviewed", "Reviewed evidence", "2026-01-01T00:00:00Z"),
+    )
+    assert db.execute("SELECT moderator_note FROM moderation_events WHERE id='fresh-event'").fetchone()[0] == "Reviewed evidence"
+    expect_integrity_error(
+        lambda: db.execute(
+            "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,moderator_note,created_at) VALUES(?,?,?,?,?,?,?,?)",
+            ("oversized-note", "report", "report-1", "dismissed", "pending", "dismissed", "x" * 501, "2026-01-01T00:00:01Z"),
+        ),
+        "Fresh schema must reject moderation notes longer than 500 characters",
     )
     expect_integrity_error(
         lambda: db.execute("UPDATE moderation_events SET action='changed' WHERE id='fresh-event'"),
@@ -131,6 +139,15 @@ def test_existing_database_migrations():
     db.executescript(migration_7)
     migration_8 = (MIGRATIONS / "0008_creator_key_rotation_audit.sql").read_text(encoding="utf-8")
     db.executescript(migration_8)
+    # Simulate an audit row written before migration 0009; its new note defaults to empty.
+    db.execute(
+        "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,created_at) VALUES(?,?,?,?,?,?,?)",
+        ("pre-note-event", "report", "report-atomic", "reviewed", "pending", "reviewed", "2026-01-01T00:00:00Z"),
+    )
+    migration_9 = (MIGRATIONS / "0009_moderation_decision_notes.sql").read_text(encoding="utf-8")
+    db.executescript(migration_9)
+    assert {"moderator_note"} <= columns(db, "moderation_events")
+    assert db.execute("SELECT moderator_note FROM moderation_events WHERE id='pre-note-event'").fetchone()[0] == ""
     indexes = {row[1] for row in db.execute("PRAGMA index_list(rate_limits)")}
     assert "idx_rate_limits_window_started" in indexes
     plan = db.execute(
@@ -204,6 +221,14 @@ def test_existing_database_migrations():
         "Migrated database must reject UPSERT replacement of an existing audit ID",
     )
     assert db.execute("SELECT action FROM moderation_events WHERE id='migration-event'").fetchone()[0] == "reviewed"
+    assert db.execute("SELECT moderator_note FROM moderation_events WHERE id='migration-event'").fetchone()[0] == ""
+    expect_integrity_error(
+        lambda: db.execute(
+            "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,moderator_note,created_at) VALUES(?,?,?,?,?,?,?,?)",
+            ("migrated-oversized-note", "report", "report-atomic", "dismissed", "pending", "dismissed", "x" * 501, "2026-01-01T00:00:02Z"),
+        ),
+        "Migrated database must reject moderation notes longer than 500 characters",
+    )
 
     # Exercise the same audit-then-status transaction pattern used by the Worker.
     db.commit()

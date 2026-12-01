@@ -78,3 +78,13 @@ test("rotation reconciliation handles an account rejected after the server-side 
   const reconcile = script.slice(script.indexOf("async function rotationAlreadyApplied"), script.indexOf("async function rotateCreatorKey"));
   assert.match(reconcile, /\["pending", "approved", "rejected"\]/);
 });
+
+test("moderation dismissal and rejection collect bounded reasons and display audit notes as text", () => {
+  assert.match(script, /function promptModerationNote\\(status\\)/);
+  assert.match(script, /status === "dismissed" \\|\\| status === "rejected"/);
+  assert.match(script, /note\\.length > 500/);
+  assert.match(script, /JSON\\.stringify\\(\\{ status, note \\}\\)/);
+  assert.match(script, /event\\.moderator_note/);
+  assert.match(script, /textContent/);
+  assert.match(html, /Dismissals and rejections require a short audit reason/);
+});
