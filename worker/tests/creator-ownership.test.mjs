@@ -405,6 +405,69 @@ test("abuse reports support dismissal and reject invalid transitions", async () 
   assert.equal(db.moderationEvents.size, eventsBefore + 1);
 });
 
+test("creator and post moderation decisions are terminal and cannot be reversed", async () => {
+  const creator = await enroll("terminalmoderation", "", "198.51.100.91");
+  assert.equal(creator.response.status, 201);
+  const creatorApproval = await request(
+    "POST",
+    "/api/v1/moderation/creators/" + creator.data.id,
+    { status:"approved" },
+    TEST_ADMIN_TOKEN,
+    "198.51.100.92"
+  );
+  assert.equal(creatorApproval.status, 200);
+  const creatorEvents = db.moderationEvents.size;
+  const creatorReversal = await request(
+    "POST",
+    "/api/v1/moderation/creators/" + creator.data.id,
+    { status:"rejected", note:"Attempted reversal" },
+    TEST_ADMIN_TOKEN,
+    "198.51.100.93"
+  );
+  assert.equal(creatorReversal.status, 409);
+  assert.equal(db.creators.get(creator.data.id).status, "approved");
+  assert.equal(db.moderationEvents.size, creatorEvents);
+
+  const post = {
+    creatorId:creator.data.id,
+    id:crypto.randomUUID(),
+    title:"Terminal moderation",
+    body:"A final decision must not be silently reversed.",
+    category:"General",
+    createdAt:new Date().toISOString(),
+    version:1,
+    fingerprint:creator.fingerprint
+  };
+  const signature = await sign(creator.pair.privateKey, post);
+  const submitted = await request(
+    "POST",
+    "/api/v1/posts",
+    { ...post, signature },
+    undefined,
+    "198.51.100.94"
+  );
+  assert.equal(submitted.status, 201);
+  const postApproval = await request(
+    "POST",
+    "/api/v1/moderation/posts/" + post.id,
+    { status:"approved" },
+    TEST_ADMIN_TOKEN,
+    "198.51.100.95"
+  );
+  assert.equal(postApproval.status, 200);
+  const postEvents = db.moderationEvents.size;
+  const postReversal = await request(
+    "POST",
+    "/api/v1/moderation/posts/" + post.id,
+    { status:"rejected", note:"Attempted reversal" },
+    TEST_ADMIN_TOKEN,
+    "198.51.100.96"
+  );
+  assert.equal(postReversal.status, 409);
+  assert.equal(db.posts.get(post.id).status, "approved");
+  assert.equal(db.moderationEvents.size, postEvents);
+});
+
 test("oversized and malformed JSON bodies are rejected before database writes", async () => {
   const before = db.reports.size;
   const oversized = await rawRequest(
