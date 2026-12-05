@@ -74,8 +74,14 @@ class FakeStatement {
         const map = targetType === "creator" ? this.db.creators : this.db.posts;
         row = map.get(targetId);
         requiresOwner = this.sql.includes("owner_public_key IS NOT NULL");
+        requiresCurrentPostKey = targetType === "post" && this.sql.includes("author_fingerprint");
       }
-      if (!row || row.status !== "pending" || (requiresOwner && (!row.owner_public_key || !row.owner_fingerprint || !row.ownership_verified_at))) {
+      const postCreator = requiresCurrentPostKey ? this.db.creators.get(row?.creator_id) : null;
+      if (!row || row.status !== "pending" ||
+          (requiresOwner && (!row.owner_public_key || !row.owner_fingerprint || !row.ownership_verified_at)) ||
+          (requiresCurrentPostKey && (!postCreator || postCreator.status !== "approved" ||
+            !postCreator.owner_public_key || !postCreator.ownership_verified_at ||
+            postCreator.owner_fingerprint !== row.author_fingerprint))) {
         return { meta:{ changes:0 } };
       }
       this.db.moderationEvents.set(eventId, {
