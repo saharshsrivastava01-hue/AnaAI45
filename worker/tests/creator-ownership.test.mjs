@@ -73,7 +73,7 @@ class FakeStatement {
         [eventId, targetType, action, toStatus, note, createdAt, targetId] = v;
         const map = targetType === "creator" ? this.db.creators : this.db.posts;
         row = map.get(targetId);
-        requiresOwner = this.sql.includes("owner_public_key IS NOT NULL");
+        requiresOwner = targetType === "creator" && this.sql.includes("owner_public_key IS NOT NULL");
         requiresCurrentPostKey = targetType === "post" && this.sql.includes("author_fingerprint");
       }
       const postCreator = requiresCurrentPostKey ? this.db.creators.get(row?.creator_id) : null;
