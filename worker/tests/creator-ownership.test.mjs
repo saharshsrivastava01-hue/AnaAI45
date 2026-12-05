@@ -481,6 +481,45 @@ test("creator and post moderation decisions are terminal and cannot be reversed"
   assert.equal(db.moderationEvents.size, postEvents);
 });
 
+test("pending posts signed by a retired creator key cannot be approved after key rotation", async () => {
+  const creator = await enroll("retiredpostkey", "", "198.51.100.101");
+  assert.equal(creator.response.status, 201);
+  const approvedCreator = await request(
+    "POST", "/api/v1/moderation/creators/" + creator.data.id,
+    { status:"approved" }, TEST_ADMIN_TOKEN, "198.51.100.102"
+  );
+  assert.equal(approvedCreator.status, 200);
+
+  const post = {
+    creatorId:creator.data.id, id:crypto.randomUUID(), title:"Queued before rotation",
+    body:"This pending post was signed by the previous key.", category:"General",
+    createdAt:new Date().toISOString(), version:1, fingerprint:creator.fingerprint
+  };
+  const signature = await sign(creator.pair.privateKey, post);
+  const submitted = await request(
+    "POST", "/api/v1/posts", { ...post, signature }, undefined, "198.51.100.103"
+  );
+  assert.equal(submitted.status, 201);
+  assert.equal(db.posts.get(post.id).status, "pending");
+
+  // Model a successful, already-verified dual-signature key rotation. The
+  // queued post retains its original author fingerprint for audit purposes.
+  const replacement = await makeKeyPair();
+  const currentCreator = db.creators.get(creator.data.id);
+  currentCreator.owner_public_key = replacement.publicKey;
+  currentCreator.owner_fingerprint = replacement.fingerprint;
+  currentCreator.ownership_verified_at = new Date().toISOString();
+
+  const eventsBefore = db.moderationEvents.size;
+  const approval = await request(
+    "POST", "/api/v1/moderation/posts/" + post.id,
+    { status:"approved" }, TEST_ADMIN_TOKEN, "198.51.100.104"
+  );
+  assert.equal(approval.status, 409);
+  assert.equal(db.posts.get(post.id).status, "pending");
+  assert.equal(db.moderationEvents.size, eventsBefore);
+});
+
 test("oversized and malformed JSON bodies are rejected before database writes", async () => {
   const before = db.reports.size;
   const oversized = await rawRequest(
