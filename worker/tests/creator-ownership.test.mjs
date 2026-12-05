@@ -134,6 +134,13 @@ class FakeStatement {
       const [status,id] = v;
       const row = this.db.posts.get(id);
       if (!row || row.status !== "pending") return { meta:{ changes:0 } };
+      if (this.sql.includes("author_fingerprint")) {
+        const creator = this.db.creators.get(row.creator_id);
+        if (!creator || creator.status !== "approved" || !creator.owner_public_key ||
+            !creator.ownership_verified_at || creator.owner_fingerprint !== row.author_fingerprint) {
+          return { meta:{ changes:0 } };
+        }
+      }
       row.status = status;
       return { meta:{ changes:1 } };
     }
