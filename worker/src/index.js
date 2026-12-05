@@ -418,6 +418,8 @@ async function handle(request, env) {
       ? env.DB.prepare("UPDATE creators SET status=? WHERE id=? AND status='pending' AND owner_public_key IS NOT NULL AND owner_fingerprint IS NOT NULL AND ownership_verified_at IS NOT NULL").bind(status, targetId)
       : table === "creators" && status === "rejected"
       ? env.DB.prepare("UPDATE creators SET status=?, rejected_handle=handle, handle='rejected-' || id WHERE id=? AND status='pending'").bind(status, targetId)
+      : table === "posts" && status === "approved"
+      ? env.DB.prepare("UPDATE posts SET status=? WHERE id=? AND status='pending' AND EXISTS (SELECT 1 FROM creators c WHERE c.id=posts.creator_id AND c.status='approved' AND c.owner_public_key IS NOT NULL AND c.owner_fingerprint=posts.author_fingerprint AND c.ownership_verified_at IS NOT NULL)").bind(status, targetId)
       : env.DB.prepare("UPDATE " + table + " SET status=? WHERE id=? AND status='pending'").bind(status, targetId);
     const results = await env.DB.batch([audit, update]);
     if (!results[1]?.meta || results[1].meta.changes === 0) return response({ error: table === "creators" && status === "approved" ? "Pending creator not found or verified owner proof is missing." : "Pending submission not found." }, 409, headers);
