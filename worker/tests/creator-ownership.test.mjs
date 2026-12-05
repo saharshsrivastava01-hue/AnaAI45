@@ -64,7 +64,7 @@ class FakeStatement {
   async run() {
     const v = this.values;
     if (this.sql.trimStart().startsWith("INSERT INTO moderation_events")) {
-      let eventId, targetType, action, toStatus, note, createdAt, targetId, row, requiresOwner = false;
+      let eventId, targetType, action, toStatus, note, createdAt, targetId, row, requiresOwner = false, requiresCurrentPostKey = false;
       if (this.sql.includes("FROM abuse_reports")) {
         [eventId, action, toStatus, note, createdAt, targetId] = v;
         targetType = "report";
