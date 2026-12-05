@@ -402,8 +402,12 @@ async function handle(request, env) {
     const targetId = moderation[2];
     const eventId = crypto.randomUUID();
     const now = new Date().toISOString();
+    // A post signed by a key that has since been rotated out must not be
+    // approved later. Bind approval to the creator's current, approved key.
     const ownerGuard = table === "creators" && status === "approved"
       ? " AND owner_public_key IS NOT NULL AND owner_fingerprint IS NOT NULL AND ownership_verified_at IS NOT NULL"
+      : table === "posts" && status === "approved"
+      ? " AND EXISTS (SELECT 1 FROM creators c WHERE c.id=posts.creator_id AND c.status='approved' AND c.owner_public_key IS NOT NULL AND c.owner_fingerprint=posts.author_fingerprint AND c.ownership_verified_at IS NOT NULL)"
       : "";
     const audit = env.DB.prepare(`
       INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,actor_type,moderator_note,created_at)
