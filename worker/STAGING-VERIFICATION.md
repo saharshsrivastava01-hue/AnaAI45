@@ -44,7 +44,7 @@ If this is a genuinely empty staging database, use `worker/schema.sql` once:
 npx wrangler d1 execute ultra-registry-staging --remote --file=./schema.sql
 ```
 
-If the staging database intentionally represents an older installation, inspect every relevant table and apply the existing-database migrations in order, exactly as documented in `README.md`. Migrations 0002, 0007 and 0009 use one-time `ALTER TABLE ... ADD COLUMN` operations; inspect the relevant `PRAGMA table_info(...)` output before retrying any interrupted migration. Do not blindly rerun those files.
+If the staging database intentionally represents an older installation, inspect every relevant table and apply the existing-database migrations in order, exactly as documented in `README.md`. Migrations 0002, 0007 and 0009 use one-time `ALTER TABLE ... ADD COLUMN` operations; inspect the relevant `PRAGMA table_info(...)` output before retrying any interrupted migration. Migration 0010 adds an idempotent trigger that prevents a previously used creator key fingerprint from being reactivated, including under concurrent rotation requests. Do not blindly rerun those files.
 
 ## 3. Verify schema and append-only protections
 
@@ -57,7 +57,7 @@ npx wrangler d1 execute ultra-registry-staging --remote --command "PRAGMA table_
 npx wrangler d1 execute ultra-registry-staging --remote --command "PRAGMA table_info(moderation_events);"
 ```
 
-Confirm the schema contains the creator owner-key fields, post author-signature fields, creator key-event history, moderation decision-note column, and expected append-only triggers. `foreign_key_check` should return no rows.
+Confirm the schema contains the creator owner-key fields, post author-signature fields, creator key-event history, moderation decision-note column, the historical-key non-reuse trigger from migration 0010, and expected append-only triggers. `foreign_key_check` should return no rows.
 
 Do not test destructive trigger behavior against production. For staging, use disposable synthetic audit rows and verify that ordinary `UPDATE`, `DELETE`, duplicate-ID `INSERT OR REPLACE`, and duplicate-ID UPSERT attempts fail while the original row remains unchanged.
 
@@ -70,7 +70,7 @@ Only after a staging Worker is separately configured and deployed with explicit 
 3. **Signed publishing:** approve one test creator, submit a correctly signed post, and confirm it remains pending until moderation approval.
 4. **Impersonation rejection:** submit a post for creator B signed by creator A's key, and submit a modified payload with an old signature. Both must be rejected without inserting a post.
 5. **Replay resistance:** resubmit an already-used post ID and an expired signed timestamp. Both must be rejected.
-6. **Key rotation:** rotate a test creator using both old-key and replacement-key signatures. Confirm the audit event and owner-key update both commit. Verify that old-key posts and historical-key reactivation are rejected.
+6. **Key rotation:** rotate a test creator using both old-key and replacement-key signatures. Confirm the audit event and owner-key update both commit. Verify that old-key posts and historical-key reactivation are rejected. Attempt two concurrent rotations that propose the same replacement fingerprint for separate synthetic creators; the database must allow at most one history insertion and reject the other.
 7. **Interrupted rotation:** simulate a lost HTTP response only in a controlled test browser, then verify fingerprint reconciliation updates local status from the Worker response.
 8. **Abuse reports:** submit a synthetic report; verify unauthorized resolution fails, review succeeds once, dismissal requires a reason, invalid status and empty/oversized notes fail, and repeated resolution creates no second event.
 9. **Terminal moderation:** approve a creator and a post, then attempt ordinary rejection. Both attempts must fail and must not create additional audit events.
