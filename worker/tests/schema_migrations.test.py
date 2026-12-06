@@ -47,6 +47,18 @@ def test_fresh_schema():
         ),
         "Fresh schema must reject creator-key audit replacement",
     )
+    for reused in ("old", "new"):
+        expect_integrity_error(
+            lambda reused=reused: db.execute(
+                "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                ("reuse-" + reused, "fresh-creator", "current", reused, "current-public", "reused-public", "old-signature", "new-signature", "2026-01-02T00:00:00Z"),
+            ),
+            "Fresh schema must reject reactivation of a historical creator key fingerprint",
+        )
+    db.execute(
+        "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+        ("fresh-key-event-2", "fresh-creator", "new", "newer", "new-public", "newer-public", "old-signature", "new-signature", "2026-01-03T00:00:00Z"),
+    )
     db.execute(
         "INSERT INTO moderation_events(id,target_type,target_id,action,from_status,to_status,moderator_note,created_at) VALUES(?,?,?,?,?,?,?,?)",
         ("fresh-event", "report", "report-1", "reviewed", "pending", "reviewed", "Reviewed evidence", "2026-01-01T00:00:00Z"),
@@ -179,7 +191,21 @@ def test_existing_database_migrations():
         "Migrated database must reject creator-key audit replacement",
     )
     db.executescript(migration_8)
+    migration_10 = (MIGRATIONS / "0010_creator_key_fingerprint_no_reuse.sql").read_text(encoding="utf-8")
+    db.executescript(migration_10)
     assert db.execute("SELECT status FROM creators WHERE id='legacy-creator'").fetchone()[0] == "pending"
+    for reused in ("old", "new"):
+        expect_integrity_error(
+            lambda reused=reused: db.execute(
+                "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                ("migration-reuse-" + reused, "legacy-creator", "current", reused, "current-public", "reused-public", "old-signature", "new-signature", "2026-01-03T00:00:00Z"),
+            ),
+            "Migrated database must reject reactivation of a historical creator key fingerprint",
+        )
+    db.execute(
+        "INSERT INTO creator_key_events(id,creator_id,old_fingerprint,new_fingerprint,old_public_key,new_public_key,old_signature,new_signature,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+        ("migration-key-event-2", "legacy-creator", "new", "newer", "new-public", "newer-public", "old-signature", "new-signature", "2026-01-03T00:00:00Z"),
+    )
     assert db.execute("SELECT status FROM posts WHERE id='legacy-post'").fetchone()[0] == "pending"
     assert db.execute("SELECT owner_fingerprint FROM creators WHERE id='legacy-creator'").fetchone()[0] is None
     rejected = db.execute("SELECT handle,rejected_handle,status FROM creators WHERE id='rejected-creator'").fetchone()
