@@ -142,3 +142,17 @@ WHEN EXISTS (SELECT 1 FROM creator_key_events WHERE id = NEW.id)
 BEGIN
   SELECT RAISE(ABORT, 'creator_key_events is append-only');
 END;
+
+-- Database-level guard against reactivating any key fingerprint found in rotation history.
+-- This closes the race left by an application-level preflight SELECT during concurrent rotations.
+CREATE TRIGGER IF NOT EXISTS creator_key_events_no_reused_new_fingerprint
+BEFORE INSERT ON creator_key_events
+WHEN NEW.old_fingerprint = NEW.new_fingerprint
+  OR EXISTS (
+    SELECT 1 FROM creator_key_events
+    WHERE old_fingerprint = NEW.new_fingerprint
+       OR new_fingerprint = NEW.new_fingerprint
+  )
+BEGIN
+  SELECT RAISE(ABORT, 'creator signing key fingerprint has already been used');
+END;
