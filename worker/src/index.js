@@ -341,8 +341,19 @@ async function handle(request, env) {
     const parsed = await readJson(request);
     if (!parsed.ok) return response({ error: parsed.error }, parsed.status, headers);
     const b = parsed.value;
-    const label=String(b.label||"").trim().slice(0,80), reason=String(b.reason||"").trim().slice(0,60), details=String(b.details||"").trim().slice(0,1000);
+    // Reject malformed and oversized report fields instead of coercing arbitrary JSON
+    // values or silently truncating the reporter's evidence.
+    if (typeof b.label !== "string" || typeof b.reason !== "string" ||
+        (b.details !== undefined && typeof b.details !== "string")) {
+      return response({ error:"Label and reason must be text; details must be text when supplied." },400,headers);
+    }
+    const label = b.label.trim();
+    const reason = b.reason.trim();
+    const details = typeof b.details === "string" ? b.details.trim() : "";
     if (!label || !reason) return response({ error:"Label and reason are required." },400,headers);
+    if (label.length > 80 || reason.length > 60 || details.length > 1000) {
+      return response({ error:"Report label, reason or details exceeds its character limit (80, 60 and 1000 respectively)." },400,headers);
+    }
     await env.DB.prepare("INSERT INTO abuse_reports(id,label,reason,details,created_at,status) VALUES(?,?,?,?,?,'pending')").bind(crypto.randomUUID(),label,reason,details,new Date().toISOString()).run();
     return response({ok:true,message:"Report received for operator review."},201,headers);
   }
