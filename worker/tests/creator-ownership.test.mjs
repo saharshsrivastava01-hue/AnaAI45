@@ -327,6 +327,30 @@ test("legacy creators without an enrolled owner key cannot publish or be approve
   assert.equal(db.creators.get(id).status, "pending");
 });
 
+test("abuse report submission rejects non-text and oversized fields without truncation", async () => {
+  const before = db.reports.size;
+  const invalid = [
+    { label:{ value:"spam" }, reason:"Spam" },
+    { label:"spam", reason:["Spam"] },
+    { label:"spam", reason:"Spam", details:{ evidence:"link" } },
+    { label:"x".repeat(81), reason:"Spam" },
+    { label:"spam", reason:"x".repeat(61) },
+    { label:"spam", reason:"Spam", details:"x".repeat(1001) }
+  ];
+  for (const payload of invalid) {
+    const response = await request("POST", "/api/v1/reports", payload, undefined, "198.51.100.110");
+    assert.equal(response.status, 400);
+  }
+  assert.equal(db.reports.size, before);
+  const valid = await request("POST", "/api/v1/reports", {
+    label:"  valid-report  ", reason:"  Spam  ", details:"  Supporting details  "
+  }, undefined, "198.51.100.111");
+  assert.equal(valid.status, 201);
+  const stored = [...db.reports.values()].find(row => row.label === "valid-report");
+  assert.equal(stored.reason, "Spam");
+  assert.equal(stored.details, "Supporting details");
+});
+
 test("abuse reports can only be resolved by an operator and only once", async () => {
   const eventsBefore = db.moderationEvents.size;
   const created = await request("POST", "/api/v1/reports", { label:"spam-account", reason:"Spam", details:"Repeated spam" });
