@@ -34,7 +34,7 @@ Existing creator rows created before this change have no owner key. The migratio
 
 ## Moderation and abuse reports
 
-- `POST /api/v1/reports` — submit a report.
+- `POST /api/v1/reports` — submit a report. The `label` and `reason` fields must be strings (trimmed, maximum 80 and 60 characters); optional `details` must be a string of at most 1,000 characters. Invalid types and oversized values are rejected rather than coerced or silently truncated.
 - `GET /api/v1/moderation/queue` — operator-only pending creator, post and report queue.
 - `POST /api/v1/moderation/reports/{id}` — set a pending report to `reviewed` or `dismissed`. Dismissal requires a non-empty moderator reason.
 - `POST /api/v1/moderation/creators/{id}` and `POST /api/v1/moderation/posts/{id}` — approve or reject pending submissions. Rejection requires a non-empty moderator reason.
