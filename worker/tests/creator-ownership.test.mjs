@@ -337,8 +337,11 @@ test("abuse report submission rejects non-text and oversized fields without trun
     { label:"spam", reason:"x".repeat(61) },
     { label:"spam", reason:"Spam", details:"x".repeat(1001) }
   ];
-  for (const payload of invalid) {
-    const response = await request("POST", "/api/v1/reports", payload, undefined, "198.51.100.110");
+  for (const [index, payload] of invalid.entries()) {
+    // Keep each malformed-input case in its own IP bucket so this test
+    // verifies field validation rather than exhausting the report rate limit.
+    const ip = "198.51.100." + (120 + index);
+    const response = await request("POST", "/api/v1/reports", payload, undefined, ip);
     assert.equal(response.status, 400);
   }
   assert.equal(db.reports.size, before);
