@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="Juniper Salon — a fictional salon website demonstration by Infocomm Studio.">
+  <title>Juniper Salon — Your time, beautifully spent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-strip">FICTIONAL DEMO WEBSITE · CREATED BY INFOCOMM STUDIO</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Juniper Salon home"><span class="brand-mark">J</span><span>juniper<span class="brand-dot">.</span><small>HAIR · BEAUTY · YOU</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#story">Our studio</a><a href="#reviews">Kind words</a><a class="nav-book" href="#enquire">Enquire now <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A LITTLE SPACE TO FEEL LIKE YOU</p>
+        <h1>Your time,<br><em>beautifully</em> spent.</h1>
+        <p class="hero-intro">Thoughtful hair and beauty care in a warm, unhurried space. Come as you are; leave feeling refreshed.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#enquire">Plan your visit <span>↗</span></a><a class="text-link" href="#services">Explore services <span>↓</span></a></div>
+        <div class="hero-note"><span class="note-stars">★★★★★</span><span>Good hair days begin with a conversation.</span></div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Abstract warm editorial salon-inspired artwork">
+        <div class="visual-card"><div class="sun-disc"></div><div class="plant plant-one"></div><div class="plant plant-two"></div><div class="visual-caption">THE JUNIPER FEELING <span>01 / 03</span></div></div>
+        <div class="side-note">SLOW DOWN · RESET · GLOW</div>
+      </div>
+    </section>
+
+    <section class="intro section-wrap" id="story">
+      <div class="section-label">01 / THE STUDIO</div>
+      <div><h2>Beauty is personal.<br><em>Your care should be, too.</em></h2><p>We believe the best appointments start by listening. This sample studio experience is designed around honest advice, considered details and a little time just for you.</p><a class="under-link" href="#enquire">Tell us what you're looking for <span>↗</span></a></div>
+      <div class="intro-stamp">A PLACE<br>TO PAUSE<span>✳</span></div>
+    </section>
+
+    <section class="services section-wrap" id="services">
+      <div class="section-top"><div><div class="section-label">02 / THE MENU</div><h2>A little care goes<br><em>a long way.</em></h2></div><p>Sample service menu for demonstration. A real salon should confirm its own treatments, prices and availability before publishing.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-number">01</div><div class="service-icon">✳</div><h3>Cut & styling</h3><p>Everyday shape, fresh layers and occasion-ready finishes.</p><div class="service-meta"><span>FROM</span><strong>₹799</strong></div></article>
+        <article class="service-card featured"><div class="service-number">02</div><div class="service-icon">◌</div><h3>Colour studio</h3><p>Personalised colour consultations and thoughtful refreshes.</p><div class="service-meta"><span>FROM</span><strong>₹1,999</strong></div></article>
+        <article class="service-card"><div class="service-number">03</div><div class="service-icon">⌁</div><h3>Hair rituals</h3><p>A nourishing care session for a softer, calmer finish.</p><div class="service-meta"><span>FROM</span><strong>₹999</strong></div></article>
+        <article class="service-card"><div class="service-number">04</div><div class="service-icon">✧</div><h3>Occasion edit</h3><p>Polished styling for celebrations and special moments.</p><div class="service-meta"><span>FROM</span><strong>₹1,499</strong></div></article>
+      </div>
+      <p class="fine-print">All services and prices above are illustrative demo content, not a live offer.</p>
+    </section>
+
+    <section class="quote-band"><span class="quote-mark">“</span><blockquote>A good appointment should feel like a deep breath in the middle of a busy day.</blockquote><span class="quote-credit">THE JUNIPER STUDIO PHILOSOPHY</span></section>
+
+    <section class="reviews section-wrap" id="reviews"><div class="section-label">03 / KIND WORDS</div><div class="reviews-head"><h2>Little notes<br><em>that mean a lot.</em></h2><p>Placeholder testimonials for layout demonstration. Replace with genuine, permissioned customer reviews before launch.</p></div><div class="review-grid"><article><div class="review-stars">★★★★★</div><p>“The team really listened and helped me feel comfortable with a new look.”</p><small>DEMO REVIEW · CUSTOMER NAME WITHHELD</small></article><article><div class="review-stars">★★★★★</div><p>“A lovely, calm experience from the first conversation to the final finish.”</p><small>DEMO REVIEW · CUSTOMER NAME WITHHELD</small></article></div></section>
+
+    <section class="enquire" id="enquire"><div class="enquire-copy"><div class="section-label">04 / YOUR NEXT STEP</div><h2>Let's start<br><em>with a hello.</em></h2><p>Tell us a little about what you have in mind. Your WhatsApp app will open with a draft message for you to review and send.</p><div class="contact-note"><span>✳</span><div><strong>A real conversation, no pressure.</strong><small>No appointment is confirmed by submitting this form.</small></div></div></div>
+      <form id="enquiryForm" class="enquiry-form">
+        <label for="customerName">Your name</label><input id="customerName" name="name" autocomplete="name" placeholder="How should we address you?" required maxlength="70">
+        <label for="customerPhone">Your phone (optional)</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number" maxlength="20">
+        <label for="serviceChoice">What are you interested in?</label><select id="serviceChoice" name="service"><option value="I'd like a consultation">A consultation</option><option>Cut & styling</option><option>Colour studio</option><option>Hair rituals</option><option>Occasion edit</option><option>Something else</option></select>
+        <label for="customerMessage">Anything you'd like us to know?</label><textarea id="customerMessage" name="message" rows="3" maxlength="500" placeholder="Share your preferred day or what you have in mind..."></textarea>
+        <button class="button button-dark form-submit" type="submit">Prepare WhatsApp message <span>↗</span></button>
+        <p class="form-status" id="formStatus" role="status">Demo only. Your details are not stored by this page.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">J</span><span>juniper<span class="brand-dot">.</span><small>HAIR · BEAUTY · YOU</small></span></a><p>Fictional salon website demonstration by Infocomm Studio.</p><div class="footer-bottom"><span>© <span id="year"></span> JUNIPER SALON · DEMO CONCEPT</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+
+  <button class="assistant-launcher" id="assistantLauncher" aria-label="Open Juniper AI demo assistant"><span>✳</span><span>Ask Juniper</span></button>
+  <section class="assistant-panel" id="assistantPanel" aria-label="Salon enquiry assistant" hidden>
+    <div class="assistant-head"><div><span class="assistant-orb">✳</span><span><strong>Juniper assistant</strong><small>Ask about our sample services</small></span></div><button id="assistantClose" aria-label="Close assistant">×</button></div>
+    <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="chat-bubble assistant-bubble">Hi there! I'm the Juniper demo assistant. I can explain the sample services or help you prepare an enquiry. What would you like to know?</div></div>
+    <div class="assistant-chips"><button data-prompt="What services do you offer?">Services</button><button data-prompt="How do I enquire?">How to enquire</button><button data-prompt="Are these prices confirmed?">Pricing</button></div>
+    <form id="assistantForm" class="assistant-input"><input id="assistantInput" aria-label="Your message" placeholder="Type your question..." maxlength="500" autocomplete="off" required><button aria-label="Send message" type="submit">↑</button></form>
+    <p class="assistant-disclaimer" id="assistantMode">Local demo assistant · no messages are stored.</p>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

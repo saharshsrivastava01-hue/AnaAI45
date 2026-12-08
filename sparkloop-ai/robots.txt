@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://sparkloop-ai-production.onrender.com/sitemap.xml
