@@ -168,7 +168,94 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:700px){.shell{width:calc(100% - 30px)}.nav{height:65px}.navlinks{display:none}.logo{font-size:17px}.logo small{display:none}.iconbtn{padding:0 9px;min-height:38px;font-size:10px}.hero{grid-template-columns:1fr;margin-top:15px;min-height:unset}.hero-copy{padding:43px 7% 18px}.hero h1{font-size:56px}.hero-art{min-height:300px}.hero-orbit{width:220px}.floating-card.one{left:5%;top:15%}.floating-card.two{right:4%;bottom:12%}.promise{gap:9px 17px;margin:-35px auto 48px}.sectionhead{display:block}.sectionhead .btn{margin-top:13px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .searchwrap{grid-column:1/-1}.toolbar .allfilter{display:block}.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.productart{height:145px}.productemoji{font-size:51px}.productbody{padding:11px}.product h3{font-size:13px}.productdesc{font-size:9px;min-height:43px}.productactions{gap:5px}.productactions button{font-size:8px;padding:9px 4px}.editorial{padding:48px 0}.steps{grid-template-columns:1fr}.step{min-height:unset}.sharebox{display:block;padding:30px 7%}.sharebox .btn{margin-top:18px}.footertop{display:block}.footerlinks{margin-top:18px}.modalbody{grid-template-columns:1fr}.modalart{min-height:170px}.formsection{padding:55px 0}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.formbox{padding:15px}}
 @media(max-width:390px){.productgrid{grid-template-columns:1fr 1fr}.productart{height:125px}.hero h1{font-size:49px}.floating-card{min-width:122px;padding:9px 11px}.floating-card b{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* AETHERIX Market Intelligence + Growth Lab */
+.market-section{padding:72px 0;background:#f0f3eb}
+.market-head{max-width:760px}
+.market-head p{color:#69756b;font-size:12px;line-height:1.85}
+.market-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:27px 0}
+.market-kpi{background:#fff;border:1px solid #e0e7dc;padding:20px}
+.market-kpi small{display:block;color:#7a8873;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
+.market-kpi strong{display:block;font-size:clamp(24px,3vw,37px);letter-spacing:-.06em;line-height:1.12;margin:10px 0 7px}
+.market-kpi span{color:#738071;font-size:10px;line-height:1.7}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.intel-card,.tool-card{background:#fff;border:1px solid #e0e7dc;padding:23px}
+.intel-card h3,.tool-card h3{font-size:19px;letter-spacing:-.04em;margin:0 0 8px}
+.intel-card p,.tool-card p{font-size:11px;color:#6b786c;line-height:1.8}
+.source-link{font-size:10px;color:#48653f;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+.market-calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.market-calc label,.tool-field label{display:block;font-size:10px;color:#586657;font-weight:850}
+.market-calc input,.market-calc select,.tool-field input,.tool-field select,.tool-field textarea{width:100%;border:1px solid #dfe5dc;background:#fff;padding:11px;font-size:11px;margin-top:5px;color:#17231a}
+.calc-output{background:#17291e;color:#fff;padding:18px;margin-top:14px}
+.calc-output small{color:#c8d3c4;font-size:9px;text-transform:uppercase;letter-spacing:.15em}
+.calc-output strong{display:block;font-size:28px;letter-spacing:-.05em;margin:7px 0}
+.calc-output span{color:#c8d3c4;font-size:10px;line-height:1.65}
+.market-footnote{font-size:9px!important;color:#859183!important;border-top:1px solid #e7ece5;padding-top:12px;margin-top:15px}
+.source-row{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}
+.progress-bars{display:grid;gap:13px;margin-top:14px}
+.progress-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:10px;color:#69766a}
+.progress-row b{color:#203b29}
+.progress-track{grid-column:1/-1;height:7px;background:#edf1e9;border-radius:8px;overflow:hidden}
+.progress-track i{height:100%;display:block;background:#9ab76c;border-radius:8px}
+.growth-section{padding:74px 0}
+.growth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.tool-card{min-width:0}
+.tool-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tool-field{min-width:0}
+.tool-field.wide{grid-column:1/-1}
+.tool-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5ee;border:1px solid #e0e7dc;padding:14px;font:10px/1.8 ui-monospace,Consolas,monospace;color:#2b3e2c;min-height:100px;margin-top:12px;display:none}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tool-actions button{border:1px solid #183121;padding:10px 13px;background:#183121;color:#fff;font-size:10px;font-weight:850}
+.tool-actions button.secondary{background:#fff;color:#183121}
+.sim-results{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}
+.sim-metric{background:#f1f5ed;padding:12px}
+.sim-metric small{display:block;color:#74816f;font-size:9px;text-transform:uppercase;letter-spacing:.12em}
+.sim-metric b{display:block;font-size:19px;letter-spacing:-.04em;margin-top:4px}
+.compare-section{padding:66px 0;background:#e9eee5}
+.compare-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:18px 0}
+.compare-list{display:flex;gap:8px;flex-wrap:wrap}
+.compare-chip{background:#fff;border:1px solid #dbe3d6;padding:7px 10px;font-size:10px}
+.compare-table-wrap{overflow:auto;background:#fff;border:1px solid #dfe6db}
+.compare-table{width:100%;border-collapse:collapse;min-width:560px;font-size:11px}
+.compare-table th,.compare-table td{text-align:left;padding:13px;border-bottom:1px solid #edf0e9;vertical-align:top}
+.compare-table th{background:#f4f6f0;color:#40533f}
+.compare-empty{padding:23px;color:#718071;font-size:11px;background:#fff;border:1px solid #dfe6db}
+.finder-banner{background:#17291e;color:#fff;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:20px}
+.finder-banner h3{margin:0;font-size:22px;letter-spacing:-.04em}
+.finder-banner p{margin:6px 0 0;color:#c7d4c4;font-size:10px}
+.finder-controls{display:flex;gap:7px;flex-wrap:wrap}
+.finder-controls select{padding:10px;background:#fff;color:#17231a;border:0;font-size:10px}
+.finder-results{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.finder-result{background:#fff;border:1px solid #e0e7dc;padding:13px}
+.finder-result b{display:block;font-size:11px}
+.finder-result small{color:#758175;font-size:9px}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d6dfd2;border:1px solid #d6dfd2;margin-top:22px}
+.roadmap article{background:#f0f3eb;padding:19px}
+.roadmap small{font-size:9px;letter-spacing:.14em;color:#84956c;font-weight:900}
+.roadmap b{display:block;margin:8px 0;font-size:12px}
+.roadmap p{font-size:10px;color:#6d796d;line-height:1.8;margin:0}
+.faq-section{padding:68px 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.faq-grid details{background:#fff;border:1px solid #e1e7de;padding:14px}
+.faq-grid summary{cursor:pointer;font-size:11px;font-weight:850}
+.faq-grid details p{font-size:10px;color:#68766a;line-height:1.8;margin-bottom:0}
+.market-sources{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:#758273;margin-top:16px}
+@media(max-width:800px){.market-grid,.growth-grid{grid-template-columns:1fr}.market-kpis{grid-template-columns:1fr 1fr}.finder-banner{grid-template-columns:1fr}.finder-results{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.market-section,.growth-section,.faq-section{padding:48px 0}.market-kpis{grid-template-columns:1fr}.market-calc,.tool-fields,.faq-grid{grid-template-columns:1fr}.tool-field.wide{grid-column:auto}.roadmap{grid-template-columns:1fr}.finder-results{grid-template-columns:1fr}.compare-bar{display:block}.compare-bar .tool-actions{margin-top:10px}.market-kpi{padding:16px}.intel-card,.tool-card{padding:16px}}
+
 </style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Store",
+ "name":"AETHERIX Market",
+ "url":"https://aetherix-market.onrender.com/",
+ "description":"A considered home and kitchen catalogue with product discovery and order enquiries.",
+ "currenciesAccepted":"INR",
+ "priceRange":"Indicative catalogue prices",
+ "areaServed":"India"
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to products</a>
@@ -176,7 +263,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="header">
   <div class="shell nav">
     <a class="logo" href="#" aria-label="AETHERIX Market home">AETHERIX<span>.</span><small>MARKET / EVERYDAY FINDS</small></a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#shop">Shop the edit</a><a href="#approach">Our approach</a><a href="#order">Order enquiry</a></nav>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#market-intel">Market intel</a><a href="#growth-lab">Growth lab</a><a href="#approach">Our approach</a><a href="#order">Order</a></nav>
     <div class="navactions">
       <button class="iconbtn" id="wishlistJump" type="button" aria-label="Show saved favourites">♡ <span class="wishcount">0</span></button>
       <button class="iconbtn" id="openCart" type="button">Bag <span class="count" id="cartCount">0</span></button>
@@ -263,6 +350,149 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <button class="btn lime" id="shareCollection" type="button">Share the collection ↗</button>
   </div>
 </section>
+
+<section class="market-section" id="market-intel">
+  <div class="shell">
+    <div class="market-head">
+      <div class="label">Market intelligence / India 2026</div>
+      <h2 class="section-title">Build around real demand, not guesses.</h2>
+      <p>Public market benchmarks indicate meaningful growth in home, kitchen and digitally discovered household categories. The figures below are industry-level context, not AETHERIX sales, confirmed demand, or a promise of market share.</p>
+    </div>
+    <div class="market-kpis">
+      <article class="market-kpi"><small>India home & household</small><strong>US$260B</strong><span>Deloitte outlook for the overall home and household market by 2030.</span></article>
+      <article class="market-kpi"><small>Kitchen & bath solutions</small><strong>US$18B → 28B</strong><span>Deloitte estimate: 2025 to 2030. Indicative compound annual growth is about 9.2%.</span></article>
+      <article class="market-kpi"><small>Online home improvement</small><strong>US$1B → 3–3.2B</strong><span>Redseer estimate today to FY31 projection; report cites 20–25% annual growth.</span></article>
+    </div>
+    <div class="market-grid">
+      <article class="intel-card">
+        <div class="label">Market-share scenario</div>
+        <h3>What would a tiny share represent?</h3>
+        <p>Select the kitchen-and-bath market benchmark and test a hypothetical share. This is a sensitivity calculator, not a sales forecast or a claim that AETHERIX can reach that share.</p>
+        <div class="market-calc">
+          <div><label for="marketYear">Reference market</label><select id="marketYear"><option value="18">2025 · US$18B</option><option value="28" selected>2030 · US$28B</option></select></div>
+          <div><label for="sharePercent">Illustrative market share (%)</label><input id="sharePercent" type="number" min="0" max="1" step="0.0001" value="0.001"></div>
+        </div>
+        <div class="calc-output"><small>Implied annual gross merchandise value at that share</small><strong id="marketShareOutput">US$280,000</strong><span id="marketShareExplain">0.001% of a US$28B industry benchmark. Not company revenue, profit or an achievable forecast.</span></div>
+        <p class="market-footnote">The kitchen-and-bath market and AETHERIX's narrower storage concepts are not identical categories. The scenario deliberately overstates the addressable base if used without further segmentation.</p>
+      </article>
+      <article class="intel-card">
+        <div class="label">Digital discovery signals</div>
+        <h3>Where attention is moving</h3>
+        <p>Recent India research suggests product discovery is social and mobile-led. Use this as a reason to design strong product pages and shareable creative—not as a guarantee of inexpensive customers.</p>
+        <div class="progress-bars">
+          <div class="progress-row"><span>Home shoppers discovering on social media</span><b>~80%</b><div class="progress-track"><i style="width:80%"></i></div></div>
+          <div class="progress-row"><span>Digital ad spend from mobile platforms</span><b>78%</b><div class="progress-track"><i style="width:78%"></i></div></div>
+          <div class="progress-row"><span>India online shoppers in 2025</span><b>290–300M</b><div class="progress-track"><i style="width:85%"></i></div></div>
+        </div>
+        <div class="source-row"><a class="source-link" href="https://www.deloitte.com/in/en/about/press-room/indias-home-and-household-market-to-reach-us-260-billion-by-2030-deloitte-report.html" target="_blank" rel="noopener">Deloitte · 29 Sep 2026 ↗</a><a class="source-link" href="https://www.ipsos.com/en-in/state-digital-marketing-india-2025-26" target="_blank" rel="noopener">Ipsos · 2025–26 ↗</a><a class="source-link" href="https://www.ibef.org/industry/ecommerce-presentation" target="_blank" rel="noopener">IBEF · Aug 2026 ↗</a></div>
+      </article>
+    </div>
+    <div class="market-grid" style="margin-top:14px">
+      <article class="intel-card">
+        <div class="label">Bottom-up store calculator</div>
+        <h3>Model your own monthly demand</h3>
+        <p>Change the assumptions to estimate orders, gross sales and contribution after marketing spend. Your actual results depend on traffic quality, products, pricing, trust, fulfilment and returns.</p>
+        <div class="market-calc">
+          <div><label for="monthlyVisits">Monthly qualified visits</label><input id="monthlyVisits" type="number" min="0" max="10000000" value="1000"></div>
+          <div><label for="conversionRate">Conversion rate (%)</label><input id="conversionRate" type="number" min="0" max="100" step="0.1" value="1"></div>
+          <div><label for="averageOrder">Average order value (₹)</label><input id="averageOrder" type="number" min="0" max="10000000" value="799"></div>
+          <div><label for="grossMargin">Gross margin (%)</label><input id="grossMargin" type="number" min="0" max="100" value="30"></div>
+          <div class="wide"><label for="marketingCost">Monthly marketing spend (₹)</label><input id="marketingCost" type="number" min="0" max="100000000" value="0"></div>
+        </div>
+        <div class="sim-results">
+          <div class="sim-metric"><small>Estimated orders / month</small><b id="simOrders">10</b></div>
+          <div class="sim-metric"><small>Estimated sales (GMV)</small><b id="simRevenue">₹7,990</b></div>
+          <div class="sim-metric"><small>Gross profit before ads</small><b id="simGross">₹2,397</b></div>
+          <div class="sim-metric"><small>After marketing spend</small><b id="simAfterAds">₹2,397</b></div>
+        </div>
+        <p class="market-footnote">Illustrative arithmetic only. Excludes fulfilment, payment fees, taxes, discounts, returns, support, overheads and working capital. A negative result means the assumptions do not cover marketing costs.</p>
+      </article>
+      <article class="intel-card">
+        <div class="label">Demand interpretation</div>
+        <h3>Where AETHERIX should focus first</h3>
+        <p>Redseer's 2026 home-category research recommends building depth in contestable niches before broadening the assortment. For a zero-inventory-start model, test buyer interest before making purchasing commitments.</p>
+        <div class="progress-bars">
+          <div class="progress-row"><span>Stage 1 · Validate problem + price</span><b>Now</b><div class="progress-track"><i style="width:100%"></i></div></div>
+          <div class="progress-row"><span>Stage 2 · Verify supplier and sample</span><b>Next</b><div class="progress-track"><i style="width:65%"></i></div></div>
+          <div class="progress-row"><span>Stage 3 · Fulfilment and repeat purchase</span><b>Later</b><div class="progress-track"><i style="width:25%"></i></div></div>
+        </div>
+        <p class="market-footnote">AETHERIX's current sample catalogue is not a confirmed assortment. Validate supplier quality, delivered cost, compliance, MOQ and returns before listing an item as available.</p>
+        <a class="source-link" href="https://redseer.com/reports/digital-disruption-in-home-category-whitespace-to-market-leadership/" target="_blank" rel="noopener">Read Redseer home-category report · 24 Sep 2026 ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="compare-section" id="compare">
+  <div class="shell">
+    <div class="label">Decision tools / Compare</div>
+    <h2 class="section-title">Compare before you shortlist.</h2>
+    <p style="color:#6b786c;font-size:12px;max-width:620px">Select up to three product concepts in the catalogue to compare their category, use, preview price and listing notes side by side.</p>
+    <div class="compare-bar"><div class="compare-list" id="compareChips"><span class="compare-chip">No products selected</span></div><div class="tool-actions"><button type="button" class="secondary" id="clearCompare">Clear comparison</button></div></div>
+    <div id="compareOutput" class="compare-empty">Choose “Compare” on a product card to build your comparison.</div>
+  </div>
+</section>
+
+<section class="growth-section" id="growth-lab">
+  <div class="shell">
+    <div class="label">AETHERIX Growth Lab / Marketing tools</div>
+    <h2 class="section-title">Turn product ideas into testable campaigns.</h2>
+    <p style="font-size:12px;color:#6c796d;max-width:700px">These tools prepare campaign assets locally. They do not publish ads, access social accounts, track visitors or spend money.</p>
+    <div class="growth-grid">
+      <article class="tool-card">
+        <div class="label">Creative workbench</div>
+        <h3>Generate a short-form content brief</h3>
+        <p>Prepare a reel concept, caption and creator brief around a specific customer problem. Edit all copy before posting.</p>
+        <div class="tool-fields">
+          <div class="tool-field"><label for="campaignProduct">Product / collection</label><input id="campaignProduct" value="Kitchen and pantry organisers" maxlength="100"></div>
+          <div class="tool-field"><label for="campaignAudience">Audience</label><select id="campaignAudience"><option>Urban renters and first-home owners</option><option>Busy families</option><option>Home organisation enthusiasts</option><option>Retailers and resellers</option></select></div>
+          <div class="tool-field"><label for="campaignChannel">Channel</label><select id="campaignChannel"><option>Instagram Reel</option><option>YouTube Short</option><option>Pinterest Pin</option><option>WhatsApp product message</option><option>Creator collaboration</option></select></div>
+          <div class="tool-field"><label for="campaignGoal">Campaign goal</label><select id="campaignGoal"><option>Product discovery</option><option>Product enquiry</option><option>Save and share</option><option>Wholesale lead</option></select></div>
+          <div class="tool-field wide"><label for="campaignAngle">Customer problem / proof point</label><textarea id="campaignAngle" rows="2" maxlength="240" placeholder="Example: make a small pantry easier to organise without claiming unverified product results."></textarea></div>
+        </div>
+        <div class="tool-actions"><button type="button" id="generateCampaign">Create campaign brief</button><button type="button" class="secondary" id="copyCampaign">Copy output</button></div>
+        <div class="tool-output" id="campaignOutput" aria-live="polite"></div>
+      </article>
+      <article class="tool-card">
+        <div class="label">Campaign measurement</div>
+        <h3>Create a shareable UTM link</h3>
+        <p>Tag campaign links so web analytics can distinguish sources when a privacy-respecting analytics service is configured later.</p>
+        <div class="tool-fields">
+          <div class="tool-field wide"><label for="utmUrl">Destination URL</label><input id="utmUrl" type="url" value="https://aetherix-market.onrender.com/"></div>
+          <div class="tool-field"><label for="utmSource">Source</label><input id="utmSource" value="instagram"></div>
+          <div class="tool-field"><label for="utmMedium">Medium</label><input id="utmMedium" value="social"></div>
+          <div class="tool-field"><label for="utmCampaign">Campaign</label><input id="utmCampaign" value="market_launch"></div>
+          <div class="tool-field"><label for="utmContent">Creative ID (optional)</label><input id="utmContent" value="reel_01"></div>
+        </div>
+        <div class="tool-actions"><button type="button" id="buildUtm">Build tagged link</button><button type="button" class="secondary" id="copyUtm">Copy link</button></div>
+        <div class="tool-output" id="utmOutput" aria-live="polite"></div>
+      </article>
+    </div>
+    <div class="finder-banner">
+      <div><h3>Find a product by the problem you want to solve.</h3><p>A lightweight guided finder matches your choice to catalogue categories. It is a rules-based prototype, not an AI model.</p></div>
+      <div class="finder-controls"><select id="finderRoom" aria-label="Choose a room"><option value="Kitchen">Kitchen / pantry</option><option value="Storage">Living / utility storage</option><option value="Bathroom">Bathroom</option><option value="Closet">Closet / wardrobe</option></select><select id="finderNeed" aria-label="Choose your need"><option value="compact">Save space</option><option value="daily">Daily access</option><option value="tidy">Reduce clutter</option></select><button class="btn lime" type="button" id="runFinder">Find ideas ↗</button></div>
+    </div>
+    <div class="finder-results" id="finderResults"></div>
+  </div>
+</section>
+
+<section class="shell faq-section" id="faq">
+  <div class="label">Clear answers / Trust</div>
+  <h2 class="section-title">Before you enquire.</h2>
+  <div class="faq-grid">
+    <details><summary>Are the products currently in stock?</summary><p>No. The current catalogue contains illustrative product concepts. Supplier identity, actual stock, specification, MOQ and availability must be verified before an item is offered for sale.</p></details>
+    <details><summary>Are the prices final?</summary><p>No. They are preview values used for catalogue and calculator testing. A final quotation must confirm product cost, taxes, shipping, packaging and other applicable charges.</p></details>
+    <details><summary>Can I pay online?</summary><p>Not on this prototype. No payment gateway is connected and no card or UPI payment is collected through this page.</p></details>
+    <details><summary>Does the website send my enquiry?</summary><p>No. The enquiry tool generates text locally in your browser for you to copy or download. It is not automatically transmitted or stored by AETHERIX.</p></details>
+  </div>
+  <div class="roadmap" aria-label="AETHERIX product development roadmap">
+    <article><small>FOUNDATION / 2024–25 DESIGN PRINCIPLES</small><b>Mobile-first, accessible storefront</b><p>Fast responsive layouts, readable product information, keyboard support, clear calls to action and shareable product pages.</p></article>
+    <article><small>DISCOVERY / 2025–26 COMMERCE PATTERNS</small><b>Social-led product discovery</b><p>Creator-ready briefs, product sharing, saved items, category browsing and transparent product detail before enquiry.</p></article>
+    <article><small>INTELLIGENCE / AETHERIX NEXT MILESTONES</small><b>Decision support with privacy by design</b><p>Market sizing scenarios, unit-economics calculator, product comparison and guided recommendations. Real AI, payments and multi-user data are separate future integrations.</p></article>
+  </div>
+  <p class="market-sources">Research notes: market benchmarks are linked above. The AETHERIX roadmap is our own product plan, not a list of ChatGPT losses or missed OpenAI milestones.</p>
+</section>
+
 </main>
 <footer class="footer">
   <div class="shell">
@@ -377,5 +607,136 @@ if(location.hash.startsWith("#product-")){const id=location.hash.slice(9);if(pro
 renderProducts();renderCart();updateCounts();
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmtINR=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const fmtUSD=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const ping=(msg)=>{const t=$("toast");if(t){t.textContent=msg;t.classList.add("show");clearTimeout(ping.timer);ping.timer=setTimeout(()=>t.classList.remove("show"),2200)}};
+const calcShare=()=>{
+ const market=Number($("marketYear").value),share=Number($("sharePercent").value);
+ const valid=Number.isFinite(share)?Math.max(0,Math.min(1,share)):0;
+ $("marketShareOutput").textContent=fmtUSD(market*1000000000*valid/100);
+ $("marketShareExplain").textContent=valid+"% of a US$"+market+"B industry benchmark. Not company revenue, profit or an achievable forecast.";
+};
+const calcStore=()=>{
+ const visits=Math.max(0,Number($("monthlyVisits").value)||0);
+ const rate=Math.max(0,Math.min(100,Number($("conversionRate").value)||0))/100;
+ const aov=Math.max(0,Number($("averageOrder").value)||0);
+ const margin=Math.max(0,Math.min(100,Number($("grossMargin").value)||0))/100;
+ const spend=Math.max(0,Number($("marketingCost").value)||0);
+ const orders=visits*rate,gmv=orders*aov,gross=gmv*margin,net=gross-spend;
+ $("simOrders").textContent=orders.toLocaleString("en-IN",{maximumFractionDigits:1});
+ $("simRevenue").textContent=fmtINR(gmv);
+ $("simGross").textContent=fmtINR(gross);
+ $("simAfterAds").textContent=fmtINR(net);
+ $("simAfterAds").style.color=net<0?"#a44943":"#203b29";
+};
+["marketYear","sharePercent"].forEach(id=>$(id).addEventListener("input",calcShare));
+["monthlyVisits","conversionRate","averageOrder","grossMargin","marketingCost"].forEach(id=>$(id).addEventListener("input",calcStore));
+calcShare();calcStore();
+
+function productCards(){return Array.from(document.querySelectorAll("#productGrid .product"))}
+const comparisons=[];
+function getProductInfo(card){
+ return {id:card.id.replace("product-",""),name:card.querySelector("h3")?.textContent.trim()||"Product",category:card.querySelector(".productcat")?.textContent.trim()||"—",description:card.querySelector(".productdesc")?.textContent.trim()||"—",price:card.querySelector(".productprice")?.textContent.trim()||"—",tag:card.querySelector(".producttag")?.textContent.trim()||"—"};
+}
+function syncCompareButtons(){
+ productCards().forEach(card=>{
+  const actions=card.querySelector(".productactions");
+  if(!actions||actions.querySelector("[data-compare-id]"))return;
+  const id=card.id.replace("product-","");
+  const b=document.createElement("button");
+  b.type="button";b.dataset.compareId=id;b.textContent=comparisons.includes(id)?"Comparing ✓":"Compare";
+  b.style.cssText="flex:1;border:1px solid #6d8064;padding:9px 6px;font-size:9px;font-weight:850;background:#f0f4eb;color:#203b29";
+  actions.appendChild(b);
+ });
+}
+function renderCompare(){
+ const chosen=comparisons.map(id=>productCards().find(c=>c.id==="product-"+id)).filter(Boolean).map(getProductInfo);
+ $("compareChips").innerHTML=chosen.length?chosen.map(p=>'<span class="compare-chip">'+p.name+'</span>').join(""):'<span class="compare-chip">No products selected</span>';
+ if(!chosen.length){$("compareOutput").className="compare-empty";$("compareOutput").textContent="Choose “Compare” on a product card to build your comparison.";return}
+ $("compareOutput").className="compare-table-wrap";
+ const rows=[["Product",p=>p.name],["Category / use",p=>p.category],["Preview price",p=>p.price],["Listing tag",p=>p.tag],["Description",p=>p.description]];
+ $("compareOutput").innerHTML='<table class="compare-table"><thead><tr><th>Compare details</th>'+chosen.map(p=>'<th>'+p.name+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th>'+chosen.map(p=>'<td>'+r[1](p)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+ document.querySelectorAll("[data-compare-id]").forEach(b=>{b.textContent=comparisons.includes(b.dataset.compareId)?"Comparing ✓":"Compare"});
+}
+$("productGrid").addEventListener("click",e=>{
+ const b=e.target.closest("[data-compare-id]");if(!b)return;
+ const id=b.dataset.compareId;
+ if(comparisons.includes(id)){comparisons.splice(comparisons.indexOf(id),1)}
+ else if(comparisons.length>=3){ping("Compare up to three products at a time.");return}
+ else comparisons.push(id);
+ renderCompare();
+});
+$("clearCompare").addEventListener("click",()=>{comparisons.splice(0,comparisons.length);renderCompare()});
+const mo=new MutationObserver(syncCompareButtons);
+const grid=$("productGrid");if(grid){mo.observe(grid,{childList:true,subtree:true});syncCompareButtons()}
+
+$("generateCampaign").addEventListener("click",()=>{
+ const product=$("campaignProduct").value.trim()||"AETHERIX everyday organisers";
+ const audience=$("campaignAudience").value,channel=$("campaignChannel").value,goal=$("campaignGoal").value;
+ const issue=$("campaignAngle").value.trim()||"Show one real everyday organisation problem without making unverified product claims.";
+ const isRetail=$("campaignAudience").value.includes("Retailers");
+ const hook="A small change to the way you organise "+product+" can make everyday routines feel easier.";
+ const brief=[
+ "AETHERIX CREATIVE BRIEF",
+ "Channel: "+channel,
+ "Audience: "+audience,
+ "Goal: "+goal,
+ "",
+ "HOOK (first 2 seconds):",
+ "“"+hook+"”",
+ "",
+ "STORYBOARD / SHORT VIDEO:",
+ "1. Problem: show a relatable cluttered shelf, drawer or counter.",
+ "2. Context: describe the space constraint or repeated daily friction.",
+ "3. Product discovery: introduce "+product+" as a concept; show dimensions and materials only after supplier verification.",
+ "4. Proof: use genuine, filmed product footage and verified specifications. Do not invent test results, testimonials or stock status.",
+ "5. CTA: "+(goal==="Wholesale lead"?"Request a wholesale specification and MOQ.":goal==="Save and share"?"Save this idea and share it with someone who loves an organised home.":goal==="Product enquiry"?"Ask for verified availability and a written quote.":"Explore the AETHERIX collection and compare the options."),
+ "",
+ "CAPTION DRAFT:",
+ hook+" "+issue+" See the details, compare your options and ask us to confirm specifications and availability before you buy.",
+ "",
+ "CREATOR / ASSET CHECKLIST:",
+ "- Film vertical 9:16; add accurate captions and a clear opening frame.",
+ "- Show real size and use context; do not digitally exaggerate product capacity.",
+ "- Disclose gifted or paid creator relationships where required.",
+ "- Use a trackable campaign link and measure saves, qualified enquiries and confirmed sales.",
+ "- "+(isRetail?"Include MOQ, case-pack and landed-cost questions in the wholesale lead form.":"Keep the call to action simple and the product details transparent."),
+ "",
+ "MEASUREMENT:",
+ "Track reach, 3-second views, completion rate, saves, shares, link clicks, qualified enquiries and confirmed orders. Compare cost per qualified enquiry, not views alone."
+ ].join("\n");
+ $("campaignOutput").textContent=brief;$("campaignOutput").style.display="block";
+});
+$("copyCampaign").addEventListener("click",async()=>{const t=$("campaignOutput").textContent;if(!t){ping("Generate a brief first.");return}try{await navigator.clipboard.writeText(t);ping("Campaign brief copied.")}catch(e){ping("Clipboard unavailable; select the generated text.")}});
+
+let builtUtm="";
+$("buildUtm").addEventListener("click",()=>{
+ try{
+  const url=new URL($("utmUrl").value);
+  const params={utm_source:$("utmSource").value.trim(),utm_medium:$("utmMedium").value.trim(),utm_campaign:$("utmCampaign").value.trim(),utm_content:$("utmContent").value.trim()};
+  Object.entries(params).forEach(([k,v])=>{if(v)url.searchParams.set(k,v)});
+  builtUtm=url.toString();$("utmOutput").textContent=builtUtm;$("utmOutput").style.display="block";
+ }catch(e){ping("Enter a valid destination URL including https://")}
+});
+$("copyUtm").addEventListener("click",async()=>{if(!builtUtm){ping("Build a tagged link first.");return}try{await navigator.clipboard.writeText(builtUtm);ping("Campaign URL copied.")}catch(e){ping("Clipboard unavailable; select the link.")}});
+
+function runFinder(){
+ const room=$("finderRoom").value,need=$("finderNeed").value;
+ const cards=productCards().map(getProductInfo);
+ const candidates=cards.filter(p=>p.category.toLowerCase().startsWith(room.toLowerCase()));
+ const pick=candidates.slice(0,3);
+ $("finderResults").innerHTML=pick.length?pick.map(p=>'<article class="finder-result"><b>'+p.name+'</b><small>'+p.category+'</small><p style="font-size:9px;color:#6a786b;line-height:1.7">'+p.description+'</p><a class="source-link" href="#product-'+p.id+'">View in catalogue ↗</a></article>').join(""):'<div class="finder-result">No matching products in this concept catalogue.</div>';
+}
+$("runFinder").addEventListener("click",runFinder);
+runFinder();
+
+})();
+</script>
+
 </body>
 </html>
