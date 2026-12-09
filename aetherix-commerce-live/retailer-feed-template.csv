@@ -1,0 +1,2 @@
+sku,title,description,price,currency,stock,product_url,image_url,category,retailer,country,shipping_days,affiliate_url
+AX-DEMO-001,"Sample product","Replace with authorised supplier description",19.99,USD,5,https://retailer.example/product,,,,US,5,https://affiliate.example/link
