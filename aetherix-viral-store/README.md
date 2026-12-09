@@ -53,3 +53,10 @@ Official references:
 - https://support.google.com/adsense/answer/9274019
 - https://support.google.com/adsense/answer/12171612
 - https://support.google.com/adsense/answer/13554116
+
+
+### Hosting/domain eligibility warning
+
+The current public address `aetherix-market.onrender.com` is a Render-hosted subdomain. Google's AdSense URL guidance says standard sign-up URLs must be standard domains; subdomains are only allowed for supported host-partner sites (for example, Blogger). Do not assume the Render subdomain will be accepted for AdSense registration. To monetize this exact storefront, use a domain you control and verify that domain with AdSense. A no-purchase alternative is to publish original content on a supported host partner such as Blogger and apply to monetize that hosted content; ads on that blog do not automatically appear on the Render storefront.
+
+Official URL guidance: https://support.google.com/adsense/answer/2784438
