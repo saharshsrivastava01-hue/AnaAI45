@@ -56,18 +56,21 @@ The shared API is **source code only until deployed**. To activate it, create a 
 - Moderation endpoints require the Worker secret `ADMIN_TOKEN`. Configure it with `wrangler secret put ADMIN_TOKEN`.
 - Apply the updated `worker/schema.sql` to an existing D1 database to create the community tables.
 
-This is not yet a complete login/account system. Profile/post submissions are rate-limited and moderated, but a production launch still needs authenticated creator ownership, stronger anti-abuse controls, privacy/terms pages, backup and security review.
+Creator publishing now uses cryptographic proof of control: new handles are bound to ECDSA P-256 keys and posts require signatures from the approved creator's current key. This is not a password/email login or proof of real-world identity. Private keys are browser-local and currently have no recovery flow. Production launch still requires individual moderator identities/MFA, stronger anti-abuse controls, privacy/terms pages, backups, live Cloudflare D1 and browser end-to-end testing, and independent security review.
 
 
-The creator platform now includes a token-protected moderation queue at `GET /api/v1/moderation/queue`; the operator UI in `platform.html` can approve or reject pending creator profiles and posts. Reports are listed for review but are not automatically resolved.
+The creator platform includes a token-protected moderation queue at `GET /api/v1/moderation/queue`; the operator UI can approve/reject creator profiles and posts, and mark abuse reports reviewed or dismissed. Dismissals and rejections require a short reason recorded in the moderation audit log.
 
 
-## Security status update
-- Operator moderation now supports marking abuse reports as reviewed or dismissed.
-- The duplicate moderation-queue route was removed and bearer-token parsing was corrected.
-- Creator post publishing is deliberately disabled until cryptographic creator ownership and post authorisation are implemented. This closes the current handle-impersonation path rather than pretending a handle is an authenticated account.
-- Run `node --test worker/tests/security.test.mjs` with Node.js 18+; GitHub Actions runs these static regression checks on pushes and pull requests.
-- These source changes are not deployed or integration-tested against a live Cloudflare Worker/D1 database. The static tests check security invariants, not production behavior.
+## Security status update (1 Dec 2026)
+- Abuse reports can be marked `reviewed` or `dismissed` only by the operator. Dismissals and creator/post rejections require a non-empty reason (maximum 500 characters), stored in the append-only moderation audit record with the status transition in the same D1 batch.
+- New creator handles are bound to ECDSA P-256 public keys after a fresh signed enrollment proof. Posts must be signed by the key bound to the approved creator ID; handle-only publishing is not accepted.
+- Legacy creator rows remain unowned. They cannot be approved for publishing until a separate reviewed ownership-claim process exists; no typed-handle claim is trusted.
+- Rejecting a pending creator claim preserves its original handle for audit/review and releases that handle for a new key-backed claim. The rejected key remains linked to the rejected record and cannot publish.
+- The operator console uses one shared bearer secret with request throttling and an explicit page-session Worker-endpoint trust confirmation. This is not individual moderator authentication or MFA.
+- For a new D1 database, apply `worker/schema.sql`. For an existing database, apply migrations `0002`–`0010` in order. Migrations `0002`, `0007` and `0009` are one-time only and must not be blindly rerun; inspect the relevant `PRAGMA table_info(...)` before retrying a partially applied migration. Migrations `0003`–`0006`, `0008` and `0010` use `IF NOT EXISTS` and are safe to rerun. Migration `0010` adds a database trigger preventing reuse of any historical creator signing-key fingerprint, including concurrent rotation races. See `worker/README.md` for exact commands and recovery guidance.
+- Run `cd worker && npm test` and `python3 tests/schema_migrations.test.py`. CI runs the Node behavior/security suite plus SQLite fresh-schema and ordered-migration checks. These do not replace live Cloudflare D1 integration or browser end-to-end testing.
+- These are committed source changes only. No Worker deployment, D1 migration, Pages configuration or production setting is changed by this PR.
 
 
 ## ULTRA AI assistant (new)
