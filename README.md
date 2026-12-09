@@ -56,7 +56,7 @@ The shared API is **source code only until deployed**. To activate it, create a 
 - Moderation endpoints require the Worker secret `ADMIN_TOKEN`. Configure it with `wrangler secret put ADMIN_TOKEN`.
 - Apply the updated `worker/schema.sql` to an existing D1 database to create the community tables.
 
-This is not yet a complete login/account system. Profile/post submissions are rate-limited and moderated, but a production launch still needs authenticated creator ownership, stronger anti-abuse controls, privacy/terms pages, backup and security review.
+Creator publishing now uses cryptographic proof of control: new handles are bound to ECDSA P-256 keys and posts require signatures from the approved creator's current key. This is not a password/email login or proof of real-world identity. Private keys are browser-local and currently have no recovery flow. Production launch still requires individual moderator identities/MFA, stronger anti-abuse controls, privacy/terms pages, backups, live Cloudflare D1 and browser end-to-end testing, and independent security review.
 
 
 The creator platform includes a token-protected moderation queue at `GET /api/v1/moderation/queue`; the operator UI can approve/reject creator profiles and posts, and mark abuse reports reviewed or dismissed. Dismissals and rejections require a short reason recorded in the moderation audit log.
