@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://aetherix-storefront.onrender.com/</loc></url>
-<url><loc>https://aetherix-storefront.onrender.com/shop.html</loc></url>
-<url><loc>https://aetherix-storefront.onrender.com/wholesale-store.html</loc></url>
-<url><loc>https://aetherix-storefront.onrender.com/policies.html</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/store-v2.html</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/retailer-partners.html</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/catalog-manager.html</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/policies.html</loc></url>
+<url><loc>https://aetherix-commerce-v2.onrender.com/shop.html</loc></url>
 </urlset>
