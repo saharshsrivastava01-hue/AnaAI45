@@ -91,7 +91,7 @@ function runAutoPrompt(){
  const matches=rules.filter(r=>r.words.some(w=>q.includes(w)));
  cat=matches.length===1?matches[0].cat:"All";
  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
- $("search").value=q.split(/\\s+/).filter(w=>w.length>3&&!["with","for","need","want","from","that","this","the","and","make"].includes(w)).join(" ");
+ const terms=q.split(/\\s+/).filter(w=>w.length>2&&!["with","for","need","want","from","that","this","the","and","make","looking","please"].includes(w));\n const hit=terms.find(w=>catalog.some(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(w.replace(/s$/,""))));\n $("search").value=hit||"";
  render();
  if(!$("products").children.length || $("products").textContent.includes("No matching")){
    $("search").value="";
