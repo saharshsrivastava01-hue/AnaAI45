@@ -173,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .market-section{padding:72px 0;background:#f0f3eb}
 .market-head{max-width:760px}
 .market-head p{color:#69756b;font-size:12px;line-height:1.85}
-.market-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:27px 0}
+.market-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:27px 0}
 .market-kpi{background:#fff;border:1px solid #e0e7dc;padding:20px}
 .market-kpi small{display:block;color:#7a8873;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
 .market-kpi strong{display:block;font-size:clamp(24px,3vw,37px);letter-spacing:-.06em;line-height:1.12;margin:10px 0 7px}
@@ -240,6 +240,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .faq-grid summary{cursor:pointer;font-size:11px;font-weight:850}
 .faq-grid details p{font-size:10px;color:#68766a;line-height:1.8;margin-bottom:0}
 .market-sources{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:#758273;margin-top:16px}
+@media(max-width:1000px){.market-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.market-grid,.growth-grid{grid-template-columns:1fr}.market-kpis{grid-template-columns:1fr 1fr}.finder-banner{grid-template-columns:1fr}.finder-results{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.market-section,.growth-section,.faq-section{padding:48px 0}.market-kpis{grid-template-columns:1fr}.market-calc,.tool-fields,.faq-grid{grid-template-columns:1fr}.tool-field.wide{grid-column:auto}.roadmap{grid-template-columns:1fr}.finder-results{grid-template-columns:1fr}.compare-bar{display:block}.compare-bar .tool-actions{margin-top:10px}.market-kpi{padding:16px}.intel-card,.tool-card{padding:16px}}
 
@@ -362,6 +363,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <article class="market-kpi"><small>India home & household</small><strong>US$260B</strong><span>Deloitte outlook for the overall home and household market by 2030.</span></article>
       <article class="market-kpi"><small>Kitchen & bath solutions</small><strong>US$18B → 28B</strong><span>Deloitte estimate: 2025 to 2030. Indicative compound annual growth is about 9.2%.</span></article>
       <article class="market-kpi"><small>Online home improvement</small><strong>US$1B → 3–3.2B</strong><span>Redseer estimate today to FY31 projection; report cites 20–25% annual growth.</span></article>
+      <article class="market-kpi"><small>India digital advertising</small><strong>₹49,000 → 56,400 Cr</strong><span>FY2025 actual estimate to FY2026 projection from Ipsos; the advertising industry, not a suggested AETHERIX budget.</span></article>
     </div>
     <div class="market-grid">
       <article class="intel-card">
