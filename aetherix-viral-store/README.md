@@ -24,3 +24,32 @@ This directory is published as a Render Static Site. No purchased domain or buil
 
 ## Local preview
 Open `index.html` in a modern browser. Cart and favourites are saved in that browser's local storage.
+
+
+## Google AdSense preparation
+
+AdSense is NOT active yet. No publisher account or publisher ID has been created, so the site does not load Google's ad script and does not display ads.
+
+Files:
+- `adsense-config.js` — safe loader; remains inert until a valid `ca-pub-XXXXXXXXXXXXXXXX` publisher ID is entered.
+- `privacy.html` — current browser-storage and future advertising privacy disclosure; the operator must review/update it for actual jurisdictions, services, legal entity and support contact.
+- `about.html`, `contact.html`, `guides.html` — supporting project transparency and original shopping guides.
+
+Activation steps:
+1. The owner creates an AdSense account and completes Google's identity/payment setup.
+2. In AdSense, add `https://aetherix-market.onrender.com` as a site.
+3. Enter the exact publisher ID in `adsense-config.js` (do not expose passwords or verification codes).
+4. Deploy the change so Google can verify site ownership using the AdSense script.
+5. In AdSense, complete any required tasks, configure an appropriate consent message/CMP for relevant regions, and request site review.
+6. Wait until the AdSense site status is `Ready`; only then enable Auto ads in AdSense. Google controls review and ad serving.
+7. Copy the exact ads.txt record provided by AdSense into `aetherix-viral-store/ads.txt` (the published site's root). Do not use a guessed publisher ID.
+8. Verify that AdSense reports the site and ads.txt correctly.
+
+Google's review can take a few days or, in some cases, 2–4 weeks. A valid account and source code do not guarantee approval. Before applying, the operator should add real verified products, accurate business identity and contact details, complete site policies, and enough original, useful content. The current catalogue is a prototype with illustrative product concepts and prices, and may not yet satisfy Google's content-quality review.
+
+Official references:
+- https://support.google.com/adsense/answer/9724
+- https://support.google.com/adsense/answer/7584263
+- https://support.google.com/adsense/answer/9274019
+- https://support.google.com/adsense/answer/12171612
+- https://support.google.com/adsense/answer/13554116
