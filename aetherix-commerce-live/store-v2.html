@@ -45,7 +45,7 @@
 <div class="prompt-hint" id="promptHint">Describe the item, room, activity or problem. This on-device demo converts your words into catalogue filters; it does not send your prompt to an AI service.</div>
 </div>
 <div class="ax-publisher-slot" aria-label="Advertisement placement">Advertisement placement · publisher approval and ad IDs required</div>
-<div class="meta"><span id="resultCount">8 sample products</span><span>Demo prices · Not a live offer</span></div><div class="grid" id="products"></div>
+<div class="meta"><span id="resultCount">24 sample products</span><span>Demo prices · Not a live offer</span></div><div class="grid" id="products"></div>
 </section>
 <section class="sourcing" id="sourcing"><div class="wrap sourcingGrid"><div><div class="kicker">The AETHERIX standard</div><h2>Good products.<br>Clear provenance.</h2><p>We are preparing a partner-led catalogue. Products will only become purchasable after retailer permission, feed validation, stock and price checks, shipping terms, returns, and applicable market requirements are confirmed.</p><a class="btn" href="/retailer-partners.html">Retailer & supplier programme ↗</a></div><div class="steps"><div class="step"><b>01 · Verify the partner</b><p>Confirm retailer identity, reseller or affiliate permission, territories and commercial terms.</p></div><div class="step"><b>02 · Validate the catalogue</b><p>Import authorised product feeds and check product identifiers, images, price, stock and destination.</p></div><div class="step"><b>03 · Activate fulfilment</b><p>Enable checkout only after payment, tax, shipping, refunds, customer support and order handling are tested.</p></div></div></div></section>
 </main>
@@ -54,14 +54,30 @@
 <div class="modal" id="modal"><div class="modalbox"><button class="close" id="modalClose" style="float:right">Close</button><div class="kicker">Product details · Sample listing</div><h2 id="modalTitle"></h2><p id="modalText"></p><div class="notice">Illustrative product only. Retailer, stock, price and delivery have not been verified.</div></div></div>
 <script>
 const catalog=[
-{id:"AX001",name:"Arc Aluminium Laptop Stand",cat:"Workspace",price:2499,emoji:"💻",tag:"Workspace",desc:"A clean, adjustable stand concept for a more considered desk."},
-{id:"AX002",name:"Modular Desk Organiser",cat:"Organisation",price:899,emoji:"🗂️",tag:"Organisation",desc:"A modular organiser concept for everyday desk essentials."},
+{id:"AX001",name:"Arc Aluminium Laptop Stand",cat:"Workspace",price:2499,emoji:"💻",tag:"Workspace",desc:"Adjustable stand concept for a more comfortable desk setup."},
+{id:"AX002",name:"Modular Desk Organiser",cat:"Organisation",price:899,emoji:"🗂️",tag:"Organisation",desc:"Modular organiser concept for everyday desk essentials."},
 {id:"AX003",name:"Felt Desk Mat",cat:"Workspace",price:1199,emoji:"🟫",tag:"Workspace",desc:"A soft surface concept to bring visual calm to a workspace."},
-{id:"AX004",name:"Cable Management Kit",cat:"Organisation",price:499,emoji:"🔌",tag:"Organisation",desc:"A simple cable tidy kit concept for cleaner setups."},
+{id:"AX004",name:"Cable Management Kit",cat:"Organisation",price:499,emoji:"🔌",tag:"Organisation",desc:"Reusable clips and ties concept for a cleaner cable setup."},
 {id:"AX005",name:"Stackable Storage Bins",cat:"Home",price:699,emoji:"🧺",tag:"Home",desc:"Stackable storage concept for shelves and utility spaces."},
 {id:"AX006",name:"Drawer Divider Set",cat:"Home",price:549,emoji:"▤",tag:"Home",desc:"Flexible dividers concept for everyday home organisation."},
-{id:"AX007",name:"Everyday Travel Pouch",cat:"Travel",price:799,emoji:"🎒",tag:"Travel",desc:"A compact travel pouch concept for small essentials."},
-{id:"AX008",name:"Packing Cube Set",cat:"Travel",price:999,emoji:"🧳",tag:"Travel",desc:"A packing cube concept for more organised travel."}
+{id:"AX007",name:"Everyday Travel Pouch",cat:"Travel",price:799,emoji:"🎒",tag:"Travel",desc:"Compact pouch concept for small travel essentials."},
+{id:"AX008",name:"Packing Cube Set",cat:"Travel",price:999,emoji:"🧳",tag:"Travel",desc:"Packing cube concept for more organised travel."},
+{id:"AX009",name:"Ergonomic Wireless Mouse",cat:"Workspace",price:1299,emoji:"🖱️",tag:"Workspace",desc:"Wireless mouse concept for everyday computer work."},
+{id:"AX010",name:"Foldable Laptop Riser",cat:"Workspace",price:1599,emoji:"💻",tag:"Workspace",desc:"Portable riser concept for flexible workstations."},
+{id:"AX011",name:"USB-C Desk Hub",cat:"Workspace",price:1899,emoji:"🔗",tag:"Workspace",desc:"Multi-port desk hub concept; compatibility must be verified."},
+{id:"AX012",name:"Reusable Notebook",cat:"Workspace",price:499,emoji:"📓",tag:"Workspace",desc:"Reusable note-taking book concept for planning and study."},
+{id:"AX013",name:"Minimal LED Desk Lamp",cat:"Workspace",price:1499,emoji:"💡",tag:"Workspace",desc:"Compact task-light concept for reading and focused work."},
+{id:"AX014",name:"Monitor Riser Shelf",cat:"Workspace",price:1799,emoji:"🖥️",tag:"Workspace",desc:"Desk shelf concept with space beneath for accessories."},
+{id:"AX015",name:"Cotton Cushion Cover Set",cat:"Home",price:799,emoji:"🛋️",tag:"Home",desc:"Decorative cushion-cover concept; fabric and dimensions to verify."},
+{id:"AX016",name:"Insulated Water Bottle",cat:"Travel",price:699,emoji:"🥤",tag:"Travel",desc:"Reusable bottle concept; material and capacity to verify."},
+{id:"AX017",name:"Compact Toiletry Kit",cat:"Travel",price:599,emoji:"🧴",tag:"Travel",desc:"Travel wash-bag concept for personal essentials."},
+{id:"AX018",name:"Weekend Duffle Bag",cat:"Travel",price:1899,emoji:"🧳",tag:"Travel",desc:"Overnight bag concept; dimensions and materials to verify."},
+{id:"AX019",name:"Under-bed Storage Bag",cat:"Home",price:899,emoji:"📦",tag:"Home",desc:"Soft storage bag concept for seasonal household items."},
+{id:"AX020",name:"Kitchen Drawer Organiser",cat:"Home",price:649,emoji:"🍴",tag:"Home",desc:"Compartment organiser concept for kitchen utensils."},
+{id:"AX021",name:"Label & Storage Set",cat:"Organisation",price:399,emoji:"🏷️",tag:"Organisation",desc:"Home labelling and storage accessory concept."},
+{id:"AX022",name:"Desktop File Sorter",cat:"Organisation",price:749,emoji:"🗃️",tag:"Organisation",desc:"Vertical file sorter concept for documents and notebooks."},
+{id:"AX023",name:"Travel Tech Organiser",cat:"Travel",price:899,emoji:"🎧",tag:"Travel",desc:"Padded pouch concept for chargers and small tech accessories."},
+{id:"AX024",name:"Foldable Shopping Tote",cat:"Travel",price:299,emoji:"🛍️",tag:"Travel",desc:"Reusable foldable carry-bag concept for everyday errands."}
 ];
 const rates={INR:1,USD:0.012,EUR:0.011,GBP:0.0095},symbols={INR:"₹",USD:"$",EUR:"€",GBP:"£"};
 let cat="All",cart=JSON.parse(localStorage.getItem("ax_cart")||"{}"),wishes=JSON.parse(localStorage.getItem("ax_wishes")||"[]"),currency="INR";
@@ -91,7 +107,9 @@ function runAutoPrompt(){
  const matches=rules.filter(r=>r.words.some(w=>q.includes(w)));
  cat=matches.length===1?matches[0].cat:"All";
  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
- const terms=q.split(/\\s+/).filter(w=>w.length>2&&!["with","for","need","want","from","that","this","the","and","make","looking","please"].includes(w));\n const hit=terms.find(w=>catalog.some(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(w.replace(/s$/,""))));\n $("search").value=hit||"";
+ const terms=q.split(/\s+/).filter(w=>w.length>2&&!["with","for","need","want","from","that","this","the","and","make","looking","please"].includes(w));
+ const hit=terms.find(w=>catalog.some(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(w.replace(/s$/,""))));
+ $("search").value=hit||"";
  render();
  if(!$("products").children.length || $("products").textContent.includes("No matching")){
    $("search").value="";
