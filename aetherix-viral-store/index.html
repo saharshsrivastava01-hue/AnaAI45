@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14251c">
+<meta name="description" content="AETHERIX Market — considered home and kitchen finds. Explore the preview catalogue, save favourites and prepare a product enquiry.">
+<meta property="og:title" content="AETHERIX Market — Make room for better living">
+<meta property="og:description" content="Thoughtful home and kitchen finds, curated for everyday living. Explore the catalogue and build an order enquiry.">
+<meta property="og:type" content="website">
+<title>AETHERIX Market — Make room for better living</title>
+<style>
+:root{--forest:#14251c;--forest2:#20392a;--ink:#17231a;--muted:#69756b;--paper:#f7f8f3;--line:#e3e8df;--lime:#d9f27a;--white:#fff;--clay:#e9ded0;--sage:#e3ecdf;--blue:#e2ebeb;--shadow:0 18px 48px #15291c12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #adc95e;outline-offset:3px}
+.shell{width:min(1220px,calc(100% - 48px));margin:auto}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px;z-index:100}
+.skip:focus{left:8px}
+.announce{background:var(--forest);color:#e8efdf;text-align:center;padding:8px 14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.announce b{color:var(--lime);font-weight:800}
+.header{position:sticky;top:0;z-index:30;background:#f7f8f3ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{font-size:19px;font-weight:950;letter-spacing:.17em;white-space:nowrap}
+.logo span{color:#91ae58}
+.logo small{display:block;font-size:8px;letter-spacing:.3em;color:var(--muted);font-weight:750;margin-top:-3px}
+.navlinks{display:flex;gap:26px;color:#647065;font-size:12px}
+.navlinks a:hover{color:var(--forest)}
+.navactions{display:flex;align-items:center;gap:9px}
+.iconbtn{min-height:42px;border:1px solid var(--line);background:#fff;color:var(--forest);padding:0 13px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.iconbtn:hover{border-color:#aab99b;background:#f4f7ee}
+.count{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:50%;padding:0 5px;background:var(--lime);font-size:10px;color:var(--forest)}
+.hero{margin:26px auto 70px;background:var(--forest);color:white;display:grid;grid-template-columns:1.04fr .96fr;min-height:520px;overflow:hidden;position:relative}
+.hero-copy{padding:66px 8%;align-self:center;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:.21em;text-transform:uppercase;font-weight:850;color:#9fba72}
+.hero h1{font-size:clamp(48px,6.5vw,82px);line-height:.98;letter-spacing:-.075em;font-weight:560;margin:20px 0}
+.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+.hero-copy p{max-width:460px;color:#c9d4c8;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.btn{border:1px solid var(--forest);background:var(--forest);color:#fff;padding:12px 17px;font-size:11px;font-weight:850;letter-spacing:.045em;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px);background:#2b4934}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#1b2a1c}
+.btn.lime:hover{background:#e5fa9a}
+.btn.outline{background:transparent;border-color:#829384;color:#fff}
+.btn.outline:hover{background:#ffffff12}
+.hero-art{position:relative;min-height:480px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#58734d 0,#2c4433 38%,#17281e 72%)}
+.hero-orbit{width:min(350px,68%);aspect-ratio:1;border:1px solid #d9f27a66;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 0 26px #d9f27a0b,0 0 0 58px #d9f27a08}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:12%;border:1px solid #d9f27a50;border-radius:50%}
+.hero-orbit:after{inset:25%;background:radial-gradient(circle at 33% 25%,#f7f9dd 0,#c2d88e 27%,#60794c 62%,#263c2c 82%);border:0;box-shadow:inset -25px -28px 42px #14221899,0 34px 65px #0007}
+.hero-orbit span{z-index:2;font-size:52px;font-weight:950;letter-spacing:.12em;color:#f7f8e9}
+.floating-card{position:absolute;background:#f7f7ed;color:var(--forest);padding:12px 15px;box-shadow:0 15px 38px #0003;min-width:140px}
+.floating-card.one{top:20%;left:5%;transform:rotate(-5deg)}
+.floating-card.two{right:5%;bottom:18%;transform:rotate(5deg)}
+.floating-card small{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#75816e}
+.floating-card b{font-size:12px}
+.floating-card .mini{font-size:20px;margin-right:7px;vertical-align:middle}
+.hero-note{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#cfdbca;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+.promise{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#687467;font-size:11px;margin:-39px auto 65px}
+.promise span:before{content:"✓";color:#738b4f;font-weight:900;margin-right:7px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.label{font-size:10px;text-transform:uppercase;letter-spacing:.2em;font-weight:850;color:#77886a}
+.sectionhead h2,.editorial h2{font-size:clamp(32px,4.5vw,50px);letter-spacing:-.065em;line-height:1.03;font-weight:570;margin:8px 0}
+.sectionhead p{font-size:12px;color:var(--muted);margin:7px 0 0;max-width:550px}
+.shop{padding:12px 0 80px}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 190px 170px auto;gap:9px;margin:24px 0 15px}
+.control{width:100%;background:#fff;border:1px solid var(--line);border-radius:2px;padding:12px 13px;color:var(--ink);font-size:12px;min-height:43px}
+.control:focus{border-color:#94aa72;box-shadow:0 0 0 3px #d9f27a44;outline:0}
+.toolbar .searchwrap{position:relative}
+.searchwrap input{padding-left:39px}
+.searchicon{position:absolute;left:13px;top:10px;color:#768174;font-size:17px;pointer-events:none}
+.category-tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 17px;scrollbar-width:thin}
+.tab{border:1px solid var(--line);background:#fff;color:#59665b;padding:9px 13px;font-size:10px;font-weight:800;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.resultline{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#778175;font-size:10px;margin:0 0 14px}
+.productgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product{background:#fff;border:1px solid var(--line);min-width:0;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cad5c3}
+.productart{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#edf1e9,#dce5d7)}
+.product:nth-child(4n+2) .productart{background:linear-gradient(145deg,#f1eee8,#e3d9ca)}
+.product:nth-child(4n+3) .productart{background:linear-gradient(145deg,#eaf0f1,#d5e1e2)}
+.product:nth-child(4n+4) .productart{background:linear-gradient(145deg,#f1f0e7,#e0e5d3)}
+.productemoji{font-size:66px;filter:drop-shadow(0 15px 12px #283a2922);transform:translateY(-2px)}
+.productshape{position:absolute;width:112px;height:112px;border-radius:30px;background:#ffffff38;transform:rotate(32deg);border:1px solid #ffffff85}
+.productart .productemoji{z-index:1}
+.producttag{position:absolute;top:12px;left:12px;background:#ffffffdf;color:#56644f;padding:5px 8px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:900}
+.heart{position:absolute;right:11px;top:10px;width:32px;height:32px;border:1px solid #ffffffb8;border-radius:50%;background:#ffffffde;color:#53614f;font-size:16px;z-index:2}
+.heart.active{color:#b34d51;background:#fff}
+.productbody{padding:15px}
+.productcat{color:#7b8b6e;font-size:8px;letter-spacing:.16em;text-transform:uppercase;font-weight:900}
+.product h3{font-size:15px;line-height:1.28;letter-spacing:-.025em;margin:7px 0 5px}
+.productdesc{color:var(--muted);font-size:10px;line-height:1.65;min-height:34px;margin:0 0 12px}
+.productmeta{border-top:1px solid #edf0e9;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#768173;font-size:9px}
+.productprice{font-size:13px;color:var(--forest);font-weight:900}
+.productprice small{display:block;font-size:8px;color:#82907b;font-weight:600}
+.productactions{display:flex;gap:7px;margin-top:13px}
+.productactions button{flex:1;border:1px solid var(--forest);padding:9px 7px;font-size:9px;font-weight:850;background:#fff;color:var(--forest)}
+.productactions button:last-child{background:var(--forest);color:#fff}
+.productactions button:hover{opacity:.8}
+.empty{grid-column:1/-1;padding:45px;background:#fff;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.editorial{background:#e9eee5;padding:64px 0}
+.editorialgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.editorial p{color:#657165;font-size:12px;line-height:1.9;max-width:490px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d5ddd1;border:1px solid #d5ddd1;margin-top:27px}
+.step{background:#e9eee5;padding:22px;min-height:150px}
+.stepno{font:30px Georgia,serif;color:#8a9d6c;margin-bottom:12px}
+.step b{font-size:12px}
+.step p{font-size:10px;color:#687568;line-height:1.8;margin:7px 0 0}
+.shareband{padding:70px 0}
+.sharebox{background:var(--forest);color:#fff;padding:42px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.sharebox h2{font-size:clamp(26px,4vw,42px);line-height:1.05;letter-spacing:-.06em;margin:0}
+.sharebox p{font-size:11px;color:#c3d0c0;margin:9px 0 0}
+.footer{background:#101b14;color:#f0f3eb;padding:45px 0 24px}
+.footertop{display:flex;justify-content:space-between;gap:30px;padding-bottom:30px}
+.footer p{color:#aeb9aa;font-size:11px;max-width:450px;line-height:1.85}
+.footerlinks{display:flex;gap:19px;flex-wrap:wrap;color:#d4ddd0;font-size:10px}
+.legal{border-top:1px solid #ffffff22;padding-top:16px;color:#8d9a8d;font-size:9px;line-height:1.8}
+.overlay{position:fixed;inset:0;z-index:60;background:#08130dbb;display:none;justify-content:flex-end}
+.overlay.open{display:flex}
+.drawer{width:min(470px,100%);height:100%;background:#fafbf7;padding:22px;overflow:auto;box-shadow:-20px 0 70px #0003}
+.drawerhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.drawerhead h2{font-size:24px;letter-spacing:-.05em;margin:0}
+.close{width:35px;height:35px;border:1px solid var(--line);background:#fff;font-size:19px;color:var(--forest)}
+.cartitem{display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.carticon{width:55px;height:55px;background:#e8eee3;display:grid;place-items:center;font-size:25px}
+.cartitem b{font-size:11px}
+.cartitem small{display:block;color:var(--muted);font-size:9px}
+.quantity{display:flex;align-items:center;gap:7px;margin-top:5px}
+.quantity button{width:22px;height:22px;border:1px solid var(--line);background:#fff}
+.remove{border:0;background:transparent;color:#985c54;font-size:9px;margin-top:5px}
+.cartprice{font-size:11px;font-weight:900}
+.drawerbottom{position:sticky;bottom:-22px;background:#fafbf7;padding:18px 0 10px;border-top:1px solid var(--line);margin-top:18px}
+.subtotal{display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:5px}
+.note{font-size:9px;color:var(--muted);line-height:1.7;margin:7px 0 13px}
+.drawerbuttons{display:flex;gap:8px}
+.drawerbuttons button{flex:1}
+.modal{position:fixed;inset:0;z-index:70;background:#08130dbb;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modalcard{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;padding:24px}
+.modaltop{display:flex;justify-content:space-between;align-items:center}
+.modalbody{display:grid;grid-template-columns: .85fr 1.15fr;gap:22px;margin-top:14px}
+.modalart{min-height:240px;background:linear-gradient(145deg,#edf1e9,#dce5d7);display:grid;place-items:center;font-size:86px}
+.modalcard h2{font-size:29px;letter-spacing:-.05em;line-height:1.1;margin:7px 0}
+.modalcard p{font-size:11px;color:var(--muted);line-height:1.8}
+.modalcard .modalprice{font-size:20px;color:var(--forest);font-weight:950}
+.formsection{padding:78px 0}
+.formlayout{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.formcopy h2{font-size:clamp(34px,4.5vw,51px);line-height:1.03;letter-spacing:-.065em;margin:12px 0}
+.formcopy p{font-size:12px;color:var(--muted);line-height:1.9}
+.formbox{background:#fff;border:1px solid var(--line);padding:23px;box-shadow:var(--shadow)}
+.basketbrief{background:#eff3e9;padding:12px 14px;color:#5e6c5a;font-size:10px;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:850;color:#4e5c4f}
+.field input,.field textarea,.field select{width:100%;margin-top:5px;border:1px solid #dfe5dc;background:#fff;padding:11px;font-size:11px;color:var(--ink)}
+.field textarea{resize:vertical;min-height:78px}
+.wide{grid-column:1/-1}
+.disclosure{background:#f4f6f1;padding:11px 12px;color:#748071;font-size:9px;line-height:1.7;margin:10px 0 14px}
+.output{width:100%;margin-top:12px;min-height:150px;border:1px solid var(--line);padding:12px;font:10px/1.7 ui-monospace,monospace;display:none}
+.formstatus{font-size:10px;color:#71806d;margin-top:8px;min-height:16px}
+.toast{position:fixed;z-index:90;bottom:18px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:12px 18px;box-shadow:var(--shadow);font-size:10px;display:none;max-width:calc(100% - 25px);text-align:center}
+.toast.show{display:block}
+@media(max-width:950px){.productgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 170px 155px}.toolbar .allfilter{display:none}.editorialgrid{grid-template-columns:1fr;gap:8px}.formlayout{grid-template-columns:1fr;gap:20px}}
+@media(max-width:700px){.shell{width:calc(100% - 30px)}.nav{height:65px}.navlinks{display:none}.logo{font-size:17px}.logo small{display:none}.iconbtn{padding:0 9px;min-height:38px;font-size:10px}.hero{grid-template-columns:1fr;margin-top:15px;min-height:unset}.hero-copy{padding:43px 7% 18px}.hero h1{font-size:56px}.hero-art{min-height:300px}.hero-orbit{width:220px}.floating-card.one{left:5%;top:15%}.floating-card.two{right:4%;bottom:12%}.promise{gap:9px 17px;margin:-35px auto 48px}.sectionhead{display:block}.sectionhead .btn{margin-top:13px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .searchwrap{grid-column:1/-1}.toolbar .allfilter{display:block}.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.productart{height:145px}.productemoji{font-size:51px}.productbody{padding:11px}.product h3{font-size:13px}.productdesc{font-size:9px;min-height:43px}.productactions{gap:5px}.productactions button{font-size:8px;padding:9px 4px}.editorial{padding:48px 0}.steps{grid-template-columns:1fr}.step{min-height:unset}.sharebox{display:block;padding:30px 7%}.sharebox .btn{margin-top:18px}.footertop{display:block}.footerlinks{margin-top:18px}.modalbody{grid-template-columns:1fr}.modalart{min-height:170px}.formsection{padding:55px 0}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.formbox{padding:15px}}
+@media(max-width:390px){.productgrid{grid-template-columns:1fr 1fr}.productart{height:125px}.hero h1{font-size:49px}.floating-card{min-width:122px;padding:9px 11px}.floating-card b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to products</a>
+<div class="announce"><b>AETHERIX MARKET</b> &nbsp; • &nbsp; Thoughtful home finds, made simple</div>
+<header class="header">
+  <div class="shell nav">
+    <a class="logo" href="#" aria-label="AETHERIX Market home">AETHERIX<span>.</span><small>MARKET / EVERYDAY FINDS</small></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#shop">Shop the edit</a><a href="#approach">Our approach</a><a href="#order">Order enquiry</a></nav>
+    <div class="navactions">
+      <button class="iconbtn" id="wishlistJump" type="button" aria-label="Show saved favourites">♡ <span class="wishcount">0</span></button>
+      <button class="iconbtn" id="openCart" type="button">Bag <span class="count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="shell hero">
+  <div class="hero-copy">
+    <div class="eyebrow">The everyday edit / 001</div>
+    <h1>Make room<br>for <em>better living.</em></h1>
+    <p>Discover thoughtful home and kitchen essentials for calmer counters, smarter storage and easier everyday routines. Browse the preview collection and build an order request in a few clicks.</p>
+    <div class="hero-actions"><a class="btn lime" href="#shop">Explore the collection ↘</a><button class="btn outline" id="shareStore" type="button">Share AETHERIX ↗</button></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract AETHERIX brand artwork">
+    <div class="hero-orbit"><span>A.</span></div>
+    <div class="floating-card one"><span class="mini">⌂</span><small>Made for everyday</small><b>Space, simplified</b></div>
+    <div class="floating-card two"><span class="mini">◌</span><small>Curated collection</small><b>Less clutter. More life.</b></div>
+    <div class="hero-note">A considered edit for everyday spaces</div>
+  </div>
+</section>
+<div class="shell promise"><span>Simple product discovery</span><span>Transparent preview pricing</span><span>Request before you commit</span></div>
+
+<section class="shell shop" id="shop">
+  <div class="sectionhead">
+    <div><div class="label">Discover / AETHERIX edit</div><h2>Find your everyday better.</h2><p>Explore illustrative home and kitchen product concepts. Add your favourites to the bag and prepare one consolidated enquiry.</p></div>
+    <a class="btn" href="#order">Build an order request ↗</a>
+  </div>
+  <div class="toolbar">
+    <div class="searchwrap"><span class="searchicon">⌕</span><input class="control" id="search" type="search" placeholder="Search organisers, storage, kitchen…" aria-label="Search products"></div>
+    <select class="control" id="sort" aria-label="Sort products"><option value="featured">Sort: curated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select>
+    <select class="control" id="priceFilter" aria-label="Filter by price"><option value="all">Any preview price</option><option value="under500">Under ₹500</option><option value="500to1000">₹500–₹1,000</option><option value="over1000">Over ₹1,000</option></select>
+    <select class="control allfilter" id="materialFilter" aria-label="Filter product material"><option value="all">All material notes</option><option value="steel">Steel / metal</option><option value="plastic">Polymer / plastic</option><option value="fabric">Fabric / textile</option><option value="mixed">Mixed / to confirm</option></select>
+  </div>
+  <div class="category-tabs" id="categoryTabs" aria-label="Product categories">
+    <button class="tab" data-category="All" aria-pressed="true">All finds</button>
+    <button class="tab" data-category="Kitchen" aria-pressed="false">Kitchen & pantry</button>
+    <button class="tab" data-category="Storage" aria-pressed="false">Home storage</button>
+    <button class="tab" data-category="Bathroom" aria-pressed="false">Bathroom</button>
+    <button class="tab" data-category="Closet" aria-pressed="false">Closet & wardrobe</button>
+  </div>
+  <div class="resultline"><span id="resultCount">10 curated concepts</span><span>Preview catalogue · indicative prices only</span></div>
+  <div class="productgrid" id="productGrid" aria-live="polite"></div>
+</section>
+
+<section class="editorial" id="approach">
+  <div class="shell editorialgrid">
+    <div><div class="label">The AETHERIX point of view</div><h2>Good organisation should feel effortless.</h2><p>Useful objects earn their place. Our approach starts with clear product information, practical everyday use and supplier checks before any purchase commitment. We would rather be transparent than promise stock, delivery or pricing we have not verified.</p></div>
+    <div class="steps">
+      <article class="step"><div class="stepno">01</div><b>Explore</b><p>Discover product concepts and shortlist the pieces that fit your space.</p></article>
+      <article class="step"><div class="stepno">02</div><b>Enquire</b><p>Build a request with quantities and delivery details for review.</p></article>
+      <article class="step"><div class="stepno">03</div><b>Confirm</b><p>Verify stock, final price, shipping and payment terms before proceeding.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="shell formsection" id="order">
+  <div class="formlayout">
+    <div class="formcopy"><div class="label">Your shortlist / order desk</div><h2>One clear request. A better starting point.</h2><p>Add products to your bag, review quantities and prepare an enquiry with your contact details. The request is generated in your browser so you can review it before sharing it with the store.</p><p><b>Current launch status:</b> order requests are prepared locally. This preview does not collect payments, reserve inventory or send an order to a supplier.</p></div>
+    <div class="formbox">
+      <div class="basketbrief" id="basketBrief">Your bag is empty. Add a few products above to begin.</div>
+      <form id="orderForm">
+        <div class="fields">
+          <div class="field"><label for="buyerName">Your name</label><input id="buyerName" name="buyerName" maxlength="100" autocomplete="name" required placeholder="Full name"></div>
+          <div class="field"><label for="buyerEmail">Email address</label><input id="buyerEmail" name="buyerEmail" type="email" maxlength="160" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="buyerPhone">Phone / WhatsApp</label><input id="buyerPhone" name="buyerPhone" maxlength="35" autocomplete="tel" required placeholder="+91 …"></div>
+          <div class="field"><label for="buyerCity">City</label><input id="buyerCity" name="buyerCity" maxlength="80" autocomplete="address-level2" required placeholder="Your city"></div>
+          <div class="field"><label for="buyerCountry">Country</label><input id="buyerCountry" name="buyerCountry" maxlength="80" autocomplete="country-name" value="India" required></div>
+          <div class="field"><label for="buyerType">I am enquiring as</label><select id="buyerType" name="buyerType"><option>Home customer</option><option>Retailer / reseller</option><option>Wholesale buyer</option><option>Business / institution</option></select></div>
+          <div class="field wide"><label for="buyerNotes">Anything we should know? (optional)</label><textarea id="buyerNotes" name="buyerNotes" maxlength="1200" placeholder="Quantity, preferred material, delivery area or product questions…"></textarea></div>
+        </div>
+        <div class="disclosure">Please do not enter card numbers, passwords or sensitive information. This prototype prepares a text enquiry only; it does not submit your details to a server.</div>
+        <button class="btn" style="width:100%" type="submit">Prepare my order enquiry ↗</button>
+      </form>
+      <textarea id="orderOutput" class="output" readonly aria-label="Prepared order enquiry"></textarea>
+      <div class="drawerbuttons" id="outputActions" style="display:none;margin-top:9px"><button class="btn" type="button" id="copyOrder">Copy enquiry</button><button class="btn" type="button" id="downloadOrder">Download .txt</button></div>
+      <div class="formstatus" id="formStatus" aria-live="polite">Generated on this device only. Nothing is sent automatically.</div>
+    </div>
+  </div>
+</section>
+<section class="shareband">
+  <div class="shell sharebox">
+    <div><h2>Something good is better shared.</h2><p>Send a favourite find to someone who might love it too.</p></div>
+    <button class="btn lime" id="shareCollection" type="button">Share the collection ↗</button>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="shell">
+    <div class="footertop">
+      <div><a class="logo" href="#">AETHERIX<span>.</span><small style="color:#aeb9aa">MARKET / EVERYDAY FINDS</small></a><p>Less clutter. More possibility. A considered approach to everyday home and kitchen organisation.</p></div>
+      <div class="footerlinks"><a href="#shop">Shop the edit</a><a href="#approach">Our approach</a><a href="#order">Order enquiry</a><a href="https://github.com/saharshsrivastava01-hue/AnaAI45" target="_blank" rel="noopener">Source repository ↗</a></div>
+    </div>
+    <div class="legal"><b>Important launch notice:</b> This is a storefront prototype with illustrative product concepts and preview prices. Product availability, live inventory, supplier identity, final pricing, taxes, delivery, returns and payment terms have not been verified or activated. No payment is collected and no purchase is placed through this site. An enquiry is not an order confirmation. The store owner must verify product details and connect a compliant payment and fulfilment process before accepting transactions.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="cartOverlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawerhead"><h2 id="cartTitle">Your bag <span class="count" id="drawerCount">0</span></h2><button class="close" id="closeCart" type="button" aria-label="Close bag">×</button></div>
+    <div id="cartItems"></div>
+    <div class="drawerbottom">
+      <div class="subtotal"><span>Indicative subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="note">Preview prices only. Final product price, stock, taxes and delivery charges must be confirmed before purchase.</div>
+      <div class="drawerbuttons"><button class="btn" id="continueShopping" type="button">Keep browsing</button><a class="btn lime" href="#order" id="checkoutLink">Prepare enquiry ↗</a></div>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modalcard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modaltop"><span class="label">Product details / preview</span><button class="close" id="closeModal" type="button" aria-label="Close details">×</button></div>
+    <div class="modalbody" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const SETTINGS={storeName:"AETHERIX Market",currency:"INR",whatsapp:"",contactEmail:""};
+const PRODUCTS=[
+{id:"pantry-stack",name:"Stackable Pantry Canisters",category:"Kitchen",material:"plastic",price:399,icon:"▤",tag:"Space saver",desc:"A modular concept for dry ingredients, snacks and everyday pantry essentials.",detail:"Designed as a stackable storage concept for pantry shelves. Confirm dimensions, food-contact suitability, lid seal and material grade with the supplier before purchase.",use:"Pantry organisation",color:"sage"},
+{id:"sink-caddy",name:"Countertop Sink Caddy",category:"Kitchen",material:"steel",price:329,icon:"♧",tag:"Everyday pick",desc:"A compact home for dish soap, brushes and sink-side essentials.",detail:"A sink-side organiser concept to keep frequently used cleaning tools together. Confirm drainage design, corrosion resistance and actual finish before ordering.",use:"Kitchen counter",color:"blue"},
+{id:"spice-organiser",name:"Rotating Spice Organiser",category:"Kitchen",material:"mixed",price:549,icon:"◉",tag:"Curated pick",desc:"A rotating shelf concept for quick access to everyday seasonings.",detail:"A rotating organiser concept for frequently used spice jars. Confirm diameter, height, load capacity and whether jars are included.",use:"Pantry shelf",color:"clay"},
+{id:"drawer-tray",name:"Modular Drawer Dividers",category:"Storage",material:"plastic",price:299,icon:"▥",tag:"Flexible fit",desc:"A simple modular system for utensils, stationery and small essentials.",detail:"Interlocking tray concepts for drawers and utility shelves. Verify the exact set size, internal dimensions and material before purchase.",use:"Drawer organisation",color:"sage"},
+{id:"fold-basket",name:"Fold-flat Storage Basket",category:"Storage",material:"fabric",price:449,icon:"▱",tag:"Multi-purpose",desc:"A flexible storage concept for toys, laundry and everyday items.",detail:"A collapsible fabric basket concept for flexible storage. Confirm fabric composition, stitching, frame structure and folded dimensions.",use:"Living spaces",color:"clay"},
+{id:"shelf-riser",name:"Expandable Shelf Riser",category:"Storage",material:"steel",price:699,icon:"⌑",tag:"Space saver",desc:"An elevated shelf concept that makes vertical space easier to use.",detail:"An expandable shelf concept for cupboards and counters. Verify adjustment range, weight capacity, finish and assembly requirements.",use:"Cabinets & counters",color:"blue"},
+{id:"bath-shelf",name:"No-drill Bathroom Shelf",category:"Bathroom",material:"mixed",price:599,icon:"▱",tag:"Small-space idea",desc:"A compact shelf concept for daily bathroom essentials.",detail:"A bathroom storage concept intended for compact spaces. Confirm mounting mechanism, compatible wall surfaces, load rating and moisture resistance.",use:"Bathroom storage",color:"sage"},
+{id:"shower-caddy",name:"Shower Essentials Caddy",category:"Bathroom",material:"plastic",price:379,icon:"⌂",tag:"Daily routine",desc:"A tidy place for bottles, soaps and small bath accessories.",detail:"A shower caddy concept for frequently used bath products. Confirm drainage openings, mounting type, load rating and actual dimensions.",use:"Shower area",color:"blue"},
+{id:"closet-organiser",name:"Closet Organiser Set",category:"Closet",material:"fabric",price:799,icon:"▦",tag:"Wardrobe edit",desc:"A set concept for keeping folded clothes and accessories in order.",detail:"A modular textile organiser concept for wardrobe shelves. Confirm the number of pieces, fabric weight, dimensions and care instructions.",use:"Wardrobe shelves",color:"clay"},
+{id:"accessory-tray",name:"Accessory & Jewellery Tray",category:"Closet",material:"mixed",price:499,icon:"◇",tag:"Little details",desc:"A divided tray concept for accessories and small personal items.",detail:"A divided organiser concept for jewellery and accessories. Confirm lining, divider layout, dimensions and materials before purchase.",use:"Dresser & wardrobe",color:"sage"}
+];
+const CART_KEY="aetherix_market_cart_v1",WISH_KEY="aetherix_market_wishlist_v1";
+let cart=readStore(CART_KEY,{}),wish=readStore(WISH_KEY,[]),category="All",lastFocus=null;
+const $=id=>document.getElementById(id);
+function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
+function saveStore(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));localStorage.setItem(WISH_KEY,JSON.stringify(wish))}catch(e){}}
+function money(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2300)}
+function productById(id){return PRODUCTS.find(p=>p.id===id)}
+function totalItems(){return Object.values(cart).reduce((a,n)=>a+n,0)}
+function cartTotal(){return Object.entries(cart).reduce((a,[id,n])=>a+(productById(id)?.price||0)*n,0)}
+function updateCounts(){
+$("cartCount").textContent=totalItems();$("drawerCount").textContent=totalItems();$("wishCount")&&($("wishCount").textContent=wish.length);
+document.querySelectorAll(".wishcount").forEach(x=>x.textContent=wish.length);
+$("basketBrief").textContent=totalItems()?totalItems()+" item(s) selected · indicative subtotal "+money(cartTotal())+". Final prices are confirmed separately.":"Your bag is empty. Add a few products above to begin.";
+}
+function visibleProducts(){
+const q=$("search").value.trim().toLowerCase(),price=$("priceFilter").value,material=$("materialFilter").value,sort=$("sort").value;
+let items=PRODUCTS.filter(p=>(category==="All"||p.category===category)&&(!q||[p.name,p.category,p.desc,p.material,p.use].join(" ").toLowerCase().includes(q))&&(material==="all"||p.material===material)&&(price==="all"||(price==="under500"&&p.price<500)||(price==="500to1000"&&p.price>=500&&p.price<=1000)||(price==="over1000"&&p.price>1000)));
+if(sort==="low")items.sort((a,b)=>a.price-b.price);if(sort==="high")items.sort((a,b)=>b.price-a.price);if(sort==="az")items.sort((a,b)=>a.name.localeCompare(b.name));return items;
+}
+function renderProducts(){
+const items=visibleProducts();$("resultCount").textContent=items.length+" product concept"+(items.length===1?"":"s")+" shown";
+$("productGrid").innerHTML=items.length?items.map(p=>'<article class="product" id="product-'+p.id+'"><div class="productart"><div class="productshape"></div><span class="producttag">'+escapeHtml(p.tag)+'</span><button class="heart '+(wish.includes(p.id)?"active":"")+'" data-action="wish" data-id="'+p.id+'" aria-label="'+(wish.includes(p.id)?"Remove from":"Save to")+' favourites">'+(wish.includes(p.id)?"♥":"♡")+'</button><div class="productemoji" aria-hidden="true">'+p.icon+'</div></div><div class="productbody"><div class="productcat">'+escapeHtml(p.category)+" / "+escapeHtml(p.use)+'</div><h3>'+escapeHtml(p.name)+'</h3><p class="productdesc">'+escapeHtml(p.desc)+'</p><div class="productmeta"><div class="productprice">'+money(p.price)+'<small>illustrative price</small></div><span>Preview item</span></div><div class="productactions"><button data-action="view" data-id="'+p.id+'">Quick view</button><button data-action="add" data-id="'+p.id+'">Add to bag +</button></div></div></article>').join(""):'<div class="empty"><b>No matching finds yet.</b><p>Try another search or clear one of the filters.</p><button class="btn" id="clearFilters" type="button">Clear filters</button></div>';
+}
+function renderCart(){
+const entries=Object.entries(cart).filter(([id,n])=>productById(id)&&n>0);
+$("cartItems").innerHTML=entries.length?entries.map(([id,n])=>{const p=productById(id);return '<div class="cartitem"><div class="carticon">'+p.icon+'</div><div><b>'+escapeHtml(p.name)+'</b><small>'+money(p.price)+' · illustrative price</small><div class="quantity"><button data-action="qtyminus" data-id="'+id+'" aria-label="Decrease quantity">−</button><span>'+n+'</span><button data-action="qtyplus" data-id="'+id+'" aria-label="Increase quantity">+</button></div></div><div class="cartprice">'+money(p.price*n)+'<button class="remove" data-action="remove" data-id="'+id+'">Remove</button></div></div>'}).join(""):'<div class="empty"><p>Your bag is ready for a few thoughtful finds.</p><button class="btn" id="emptyBrowse" type="button">Explore the collection</button></div>';
+$("cartSubtotal").textContent=money(cartTotal());updateCounts();
+}
+function addToCart(id){if(!productById(id))return;cart[id]=(cart[id]||0)+1;saveStore();renderCart();toast("Added to your bag.");}
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):wish.concat(id);saveStore();renderProducts();updateCounts();toast(wish.includes(id)?"Saved to favourites.":"Removed from favourites.");}
+function setCategory(value){category=value;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===value)));renderProducts();}
+function openCart(){lastFocus=document.activeElement;$("cartOverlay").classList.add("open");$("cartOverlay").setAttribute("aria-hidden","false");document.body.classList.add("lock");$("closeCart").focus();renderCart()}
+function closeCart(){ $("cartOverlay").classList.remove("open");$("cartOverlay").setAttribute("aria-hidden","true");document.body.classList.remove("lock");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function openModal(id){const p=productById(id);if(!p)return;lastFocus=document.activeElement;$("modalBody").innerHTML='<div class="modalart">'+p.icon+'</div><div><div class="productcat">'+escapeHtml(p.category)+' / '+escapeHtml(p.use)+'</div><h2 id="modalTitle">'+escapeHtml(p.name)+'</h2><div class="modalprice">'+money(p.price)+' <small style="font-size:9px;color:#81907b;font-weight:600">illustrative price</small></div><p>'+escapeHtml(p.desc)+'</p><p>'+escapeHtml(p.detail)+'</p><p><b>Material note:</b> '+escapeHtml(p.material)+' (to be confirmed).<br><b>Status:</b> concept listing; stock is not verified.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-action="add" data-id="'+p.id+'">Add to bag +</button><button class="btn" data-action="share" data-id="'+p.id+'">Share product ↗</button></div></div>';
+$("productModal").classList.add("open");$("productModal").setAttribute("aria-hidden","false");document.body.classList.add("lock");$("closeModal").focus()}
+function closeModal(){$("productModal").classList.remove("open");$("productModal").setAttribute("aria-hidden","true");document.body.classList.remove("lock");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast("Copied to clipboard.");return true}catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(err){}ta.remove();toast(ok?"Copied to clipboard.":"Copy failed — select and copy the text.");return ok}}
+async function shareUrl(title,url){const data={title:title,text:"Take a look at "+title,url:url};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e.name==="AbortError")return}}await copyText(url)}
+function productUrl(id){const u=new URL(location.href);u.hash="product-"+id;return u.toString()}
+function requestText(form){
+const lines=Object.entries(cart).filter(([id,n])=>productById(id)&&n>0).map(([id,n])=>{const p=productById(id);return "- "+p.name+" × "+n+" — "+money(p.price)+" each (illustrative)"});
+const data=new FormData(form);
+return SETTINGS.storeName+" — PRODUCT ENQUIRY\n\nCustomer: "+data.get("buyerName")+"\nEmail: "+data.get("buyerEmail")+"\nPhone / WhatsApp: "+data.get("buyerPhone")+"\nCity: "+data.get("buyerCity")+"\nCountry: "+data.get("buyerCountry")+"\nEnquiry type: "+data.get("buyerType")+"\n\nSELECTED ITEMS\n"+(lines.length?lines.join("\n"):"No products selected")+"\n\nIndicative subtotal: "+money(cartTotal())+"\n\nNotes: "+(data.get("buyerNotes")||"None")+"\n\nPlease confirm actual availability, specifications, final price, shipping, taxes, payment terms and returns before any purchase. This enquiry is not an order confirmation.";
+}
+$("productGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const id=b.dataset.id,action=b.dataset.action;if(action==="add")addToCart(id);if(action==="wish")toggleWish(id);if(action==="view")openModal(id);if(action==="share")shareUrl("AETHERIX — "+productById(id).name,productUrl(id));});
+$("cartItems").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const id=b.dataset.id;if(b.dataset.action==="qtyplus")cart[id]=(cart[id]||0)+1;if(b.dataset.action==="qtyminus")cart[id]=Math.max(0,(cart[id]||0)-1);if(b.dataset.action==="remove")cart[id]=0;if(!cart[id])delete cart[id];saveStore();renderCart();});
+$("modalBody").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;if(b.dataset.action==="add"){addToCart(b.dataset.id);closeModal()}if(b.dataset.action==="share")shareUrl("AETHERIX — "+productById(b.dataset.id).name,productUrl(b.dataset.id));});
+$("categoryTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(b)setCategory(b.dataset.category)});
+["search","sort","priceFilter","materialFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderProducts));
+$("productGrid").addEventListener("click",e=>{if(e.target.id==="clearFilters"){$("search").value="";$("sort").value="featured";$("priceFilter").value="all";$("materialFilter").value="all";setCategory("All")}});
+$("openCart").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);$("continueShopping").addEventListener("click",closeCart);$("cartOverlay").addEventListener("click",e=>{if(e.target===$("cartOverlay"))closeCart()});
+$("closeModal").addEventListener("click",closeModal);$("productModal").addEventListener("click",e=>{if(e.target===$("productModal"))closeModal()});
+$("checkoutLink").addEventListener("click",()=>{closeCart();setTimeout(()=>$("buyerName").focus(),80)});
+$("wishlistJump").addEventListener("click",()=>{setCategory("All");$("search").value="";$("sort").value="featured";$("priceFilter").value="all";$("materialFilter").value="all";renderProducts();const first=wish[0];if(first){$("search").value=productById(first)?.name||"";renderProducts();$("shop").scrollIntoView()}else toast("Tap the heart on a product to save it.")});
+$("shareStore").addEventListener("click",()=>shareUrl("AETHERIX Market",location.href.split("#")[0]));
+$("shareCollection").addEventListener("click",()=>shareUrl("AETHERIX Market — everyday finds",location.href.split("#")[0]));
+$("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!totalItems()){toast("Add at least one product to your bag first.");$("shop").scrollIntoView();return}
+const text=requestText(e.currentTarget);$("orderOutput").value=text;$("orderOutput").style.display="block";$("outputActions").style.display="flex";$("formStatus").textContent="Enquiry prepared locally. Copy or download it to share with the store owner.";});
+$("copyOrder").addEventListener("click",()=>$("orderOutput").value&&copyText($("orderOutput").value));
+$("downloadOrder").addEventListener("click",()=>{const blob=new Blob([$("orderOutput").value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aetherix-order-enquiry.txt";a.click();URL.revokeObjectURL(url);toast("Enquiry file downloaded.")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("productModal").classList.contains("open"))closeModal();if($("cartOverlay").classList.contains("open"))closeCart()}});
+$("cartItems").addEventListener("click",e=>{if(e.target.id==="emptyBrowse"){closeCart();$("shop").scrollIntoView()}});
+if(location.hash.startsWith("#product-")){const id=location.hash.slice(9);if(productById(id))setTimeout(()=>openModal(id),250)}
+renderProducts();renderCart();updateCounts();
+})();
+</script>
+</body>
+</html>
