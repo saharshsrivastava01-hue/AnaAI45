@@ -43,8 +43,8 @@
 </style>
 <button id="aetherix-ai-launch" type="button" aria-label="Open AETHERIX AI shopping assistant">✦ Ask AETHERIX AI</button>
 <section id="aetherix-ai-panel" aria-label="AETHERIX AI shopping assistant">
-  <div id="aetherix-ai-head"><div><b>AETHERIX AI</b><div style="font-size:11px;opacity:.8">Shopping assistant · OpenAI</div></div><button id="aetherix-ai-close" type="button" style="background:transparent;color:white;border:0;font-size:20px">×</button></div>
-  <div id="aetherix-ai-log" aria-live="polite"><div class="aetherix-ai-msg bot">Hi! I'm the AETHERIX shopping assistant. Ask me about the sample collection. Real inventory and checkout are not enabled yet.</div></div>
+  <div id="aetherix-ai-head"><div><b>AETHERIX AI</b><div style="font-size:11px;opacity:.8">Shopping assistant · setup pending</div></div><button id="aetherix-ai-close" type="button" style="background:transparent;color:white;border:0;font-size:20px">×</button></div>
+  <div id="aetherix-ai-log" aria-live="polite"><div class="aetherix-ai-msg bot">Welcome to AETHERIX. The AI assistant is not configured yet. You can still browse the sample collection; live inventory and checkout are not enabled.</div></div>
   <div id="aetherix-ai-note">AI responses may be imperfect. Do not share sensitive personal or payment information.</div>
   <form id="aetherix-ai-form"><input id="aetherix-ai-input" maxlength="2000" placeholder="Ask about the collection…" autocomplete="off" required><button id="aetherix-ai-send" type="submit">Send</button></form>
 </section>
@@ -60,7 +60,7 @@ form.addEventListener("submit",async e=>{
 e.preventDefault();const message=input.value.trim();if(!message)return;
 add(message,"user");history.push({role:"user",content:message});input.value="";send.disabled=true;send.textContent="…";
 try{const r=await fetch(API+"/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-8,-1)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Assistant unavailable.");add(data.answer,"assistant");history.push({role:"assistant",content:data.answer});}
-catch(err){add(err.message||"Could not reach the assistant. Please try again.","assistant");}
+catch(err){add("The AETHERIX AI assistant is not configured yet. The owner must connect the private API key before AI replies are available. You can still browse sample products; live stock, checkout and orders are disabled.","assistant");}
 finally{send.disabled=false;send.textContent="Send";input.focus();}
 });
 })();
