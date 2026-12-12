@@ -35,8 +35,8 @@ $("generate").addEventListener("click",async()=>{
  const prompt="Create a concise business content pack for a "+business+". Goal: "+goal+". Provide: 1) homepage headline and subheadline, 2) a polite customer enquiry reply, 3) a social media caption with a clear call to action. Avoid invented claims, prices or guarantees.";
  if(worker){
   try{const base=new URL(worker);if(base.protocol!=="https:")throw new Error("Use an HTTPS Worker URL.");out.textContent="Generating with your configured AI endpoint…";
-   const res=await fetch(base.toString().replace(/\/$/,"")+"/api/v1/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt})});
-   const data=await res.json();if(!res.ok)throw new Error(data.error||data.message||"AI request failed.");out.textContent=typeof data==="string"?data:JSON.stringify(data,null,2);return;
+   const res=await fetch(base.toString().replace(/\/$/,"")+"/api/ai/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"campaign",prompt})});
+   const data=await res.json();if(!res.ok)throw new Error(data.error||"AI request failed.");out.textContent=data.answer||JSON.stringify(data,null,2);return;
   }catch(e){out.textContent="AI endpoint unavailable: "+e.message+"\n\nLocal sample:\n"+sample(business,goal);return;}
  }
  out.textContent=sample(business,goal);
