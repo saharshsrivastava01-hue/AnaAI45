@@ -1,0 +1,43 @@
+# AETHERIX bounded agent API
+
+This backend adds a three-stage, human-supervised workflow powered by Anthropic's Messages API:
+
+1. Principal Planner — creates a scoped plan and flags assumptions.
+2. Critical Reviewer — challenges feasibility, evidence, risks, and approval gaps.
+3. Synthesis Lead — produces a practical final response.
+
+This is a bounded agent workflow, not AGI. It has no external tools, browser access, code execution, payment capability, publishing permissions, or customer-contact capability.
+
+## Runtime configuration
+
+Set these variables in the backend service's private environment settings:
+
+- `ANTHROPIC_API_KEY` — required; keep secret and never put it in browser code or Git.
+- `ANTHROPIC_MODEL` — optional; defaults to `claude-opus-5-5`.
+- `ANTHROPIC_API_VERSION` — optional; defaults to `2026-10-21`.
+
+The workflow makes three sequential model requests per task. Each request is capped at 650 output tokens, and the HTTP request times out after 45 seconds. Input is limited to 2,500 characters and the existing API rate limiter applies. This does not guarantee a fixed monetary cost; inspect Anthropic usage and billing before enabling the endpoint.
+
+## Endpoint
+
+`POST /api/agents/run`
+
+Request:
+
+```json
+{ "task": "Draft a research workflow for evaluating a small language model." }
+```
+
+The response contains the final answer, the three stage outputs, and aggregate input/output token counts. The API returns HTTP 503 until an Anthropic API key is configured.
+
+## Deployment notes
+
+The existing Render service referenced in the project history is a static-site service. It cannot run this Node.js API. Deploy `aetherix-ai-backend` as a separate Node web service with:
+
+- Root directory: `aetherix-ai-backend`
+- Build command: `npm install`
+- Start command: `npm start`
+- Health check: `/health`
+- Environment: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (optional), and `STORE_ORIGIN` set to the approved frontend origin.
+
+Do not enable paid API usage or expose the endpoint publicly until the owner has reviewed the Anthropic budget, CORS origin, rate limits, and abuse protections. Add authentication before production use.
