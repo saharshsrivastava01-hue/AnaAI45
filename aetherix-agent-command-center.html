@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>AETHERIX | Agent Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111a2d;--line:#263653;--muted:#91a2bf;--text:#eef4ff;--cyan:#65e6ed;--violet:#a58cff;--good:#7de2ae;--bad:#ff9eaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1c2851 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}.brand{font-weight:800;letter-spacing:.18em}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{max-width:760px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.02;letter-spacing:-.045em;margin:12px 0}.hero p{color:var(--muted);font-size:17px;max-width:650px}.grid{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr);gap:18px}.panel{background:linear-gradient(145deg,#121d33,#0e1628);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 70px #0003}.panel h2{margin:0 0 16px;font-size:18px}.field{display:grid;gap:7px;margin:14px 0}.field label{color:#c5d3e9;font-size:13px}.field input,.field textarea{width:100%;background:#091223;border:1px solid #30425f;border-radius:11px;padding:12px 13px;color:var(--text);font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #65e6ed18}.field textarea{min-height:150px;resize:vertical}.hint{font-size:12px;color:var(--muted)}button{border:0;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--cyan),#9d9aff);color:#07101f}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status{font-size:13px;color:var(--muted);min-height:22px}.status.error{color:var(--bad)}.status.ok{color:var(--good)}.agents{display:grid;gap:10px}.agent{border:1px solid var(--line);background:#0b1425;border-radius:13px;padding:13px}.agent strong{display:block;font-size:14px}.agent small{color:var(--muted)}.output{margin-top:18px;display:none}.output pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#dce8fa;background:#091222;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:460px;overflow:auto}.foot{margin-top:22px;color:var(--muted);font-size:12px}.usage{color:var(--cyan);font-size:12px;margin-top:10px}@media(max-width:780px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand">AETHERIX<span> / FRONTIER</span></div><div class="pill">HUMAN-SUPERVISED AGENT WORKFLOW · PREVIEW</div></header>
+  <section class="hero"><div class="eyebrow">Research & reasoning workspace</div><h1>Turn complex tasks into reviewed plans.</h1><p>Three specialist Claude stages plan, challenge, and synthesize a response. Every action stays inside this request—no external tools, publishing, purchases, or real-world execution.</p></section>
+  <div class="grid">
+    <section class="panel">
+      <h2>Configure a run</h2>
+      <div class="field"><label for="endpoint">Backend endpoint URL</label><input id="endpoint" type="url" placeholder="https://your-api.onrender.com" autocomplete="url"><div class="hint">Enter the separately deployed AETHERIX Node API base URL.</div></div>
+      <div class="field"><label for="token">Agent API bearer token</label><input id="token" type="password" placeholder="Paste AGENT_API_TOKEN" autocomplete="off"><div class="hint">Held only in this page's memory; never saved to local storage or Git.</div></div>
+      <div class="field"><label for="task">What should the agents work on?</label><textarea id="task" maxlength="2500" placeholder="Example: Design a 4-week evaluation plan for a small language model, including metrics, datasets, risks, and acceptance criteria."></textarea><div class="hint">Maximum 2,500 characters. Do not include passwords, payment details, or sensitive personal data.</div></div>
+      <div class="actions"><button id="run">Run 3-agent workflow</button><span id="status" class="status" role="status" aria-live="polite"></span></div>
+      <div id="output" class="output"><h2>Final synthesis</h2><pre id="answer"></pre><div id="usage" class="usage"></div><details style="margin-top:14px"><summary>View specialist reviews</summary><div id="traces" class="agents" style="margin-top:12px"></div></details></div>
+    </section>
+    <aside class="panel"><h2>Workflow architecture</h2><div class="agents">
+      <div class="agent"><strong>01 · Principal Planner</strong><small>Scopes the task, assumptions, dependencies, and approval gates.</small></div>
+      <div class="agent"><strong>02 · Critical Reviewer</strong><small>Challenges feasibility, missing evidence, safety, and cost surprises.</small></div>
+      <div class="agent"><strong>03 · Synthesis Lead</strong><small>Combines the work into an actionable, qualified response.</small></div>
+    </div><p class="foot">Model: configured Anthropic Claude model. Three sequential API calls per run; output is capped per stage. API usage may incur charges. This is a bounded agent prototype, not AGI, and its outputs require human verification.</p></aside>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const runButton = $("run");
+function setStatus(message, kind=""){ $("status").textContent=message; $("status").className="status "+kind; }
+function safeText(value){ return typeof value === "string" ? value : ""; }
+runButton.addEventListener("click", async () => {
+  const endpoint = $("endpoint").value.trim().replace(/\/+$/, "");
+  const token = $("token").value;
+  const task = $("task").value.trim();
+  if (!/^https:\/\//i.test(endpoint)) return setStatus("Enter a valid HTTPS backend URL.", "error");
+  if (!token) return setStatus("Enter the bearer token configured on the backend.", "error");
+  if (!task) return setStatus("Describe the task first.", "error");
+  runButton.disabled = true; runButton.textContent = "Agents working…"; setStatus("Calling the protected backend. This may take up to a few minutes.");
+  $("output").style.display="none";
+  try {
+    const response = await fetch(endpoint + "/api/agents/run", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify({task})
+    });
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || "Request failed with HTTP " + response.status);
+    $("answer").textContent = safeText(data.answer) || "No final answer returned.";
+    $("usage").textContent = "Model: " + safeText(data.model) + " · Input tokens: " + (data.usage?.input_tokens ?? "—") + " · Output tokens: " + (data.usage?.output_tokens ?? "—");
+    const traces = $("traces"); traces.replaceChildren();
+    for (const stage of (Array.isArray(data.stages) ? data.stages : [])) {
+      const card = document.createElement("div"); card.className="agent";
+      const heading = document.createElement("strong"); heading.textContent=safeText(stage.agent);
+      const body = document.createElement("p"); body.style.whiteSpace="pre-wrap"; body.textContent=safeText(stage.output);
+      card.append(heading,body); traces.append(card);
+    }
+    $("output").style.display="block"; setStatus("Workflow completed. Review the output before relying on it.", "ok");
+  } catch (error) {
+    setStatus(error?.message || "Unable to reach the agent backend.", "error");
+  } finally {
+    runButton.disabled=false; runButton.textContent="Run 3-agent workflow";
+  }
+});
+</script>
+</body>
+</html>
