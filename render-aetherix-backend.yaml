@@ -15,3 +15,5 @@ services:
         value: https://aetherix-market-dev.onrender.com
       - key: ANTHROPIC_MODEL
         value: claude-fable-5-2
+      - key: AGENT_API_TOKEN
+        generateValue: true
