@@ -16,7 +16,7 @@
 <div class="field"><label for="endpoint">Agent backend HTTPS URL</label><input id="endpoint" type="url" value="https://aetherix-frontier-agent-api-cikc.onrender.com" placeholder="https://your-agent-api.onrender.com"><div class="hint">The separate Node API service URL—not the static website URL.</div></div>
 <div class="field"><label for="token">Private bearer token</label><input id="token" type="password" autocomplete="off" placeholder="AGENT_API_TOKEN"><div class="hint">Kept in page memory only. Never paste an Anthropic API key here.</div></div>
 <div class="field"><label for="mission">Mission / research problem</label><textarea id="mission" maxlength="2500" placeholder="Describe a concrete task, desired outcome, constraints and how success should be evaluated."></textarea><div class="hint">Up to 2,500 characters. Avoid secrets, payment information or sensitive personal data.</div></div>
-<div class="actions"><button id="run">Initialize agent workflow</button><button id="clear" class="secondary" type="button">Clear mission</button></div><div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="actions"><button id="check" class="secondary" type="button">Check system connection</button><button id="run">Initialize agent workflow</button><button id="clear" class="secondary" type="button">Clear mission</button></div><div id="health" class="status" role="status" aria-live="polite">System status not checked yet.</div><div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="output" class="output"><h2>Mission synthesis</h2><pre id="answer"></pre><div id="metrics" class="metrics"></div><details style="margin-top:14px"><summary>Inspect agent reasoning deliverables</summary><div id="traces" class="trace"></div></details></div>
 </section>
 <aside class="panel"><h2>Frontier specialist network</h2><div class="roster">
@@ -38,6 +38,22 @@
 </main>
 <script>
 const el=id=>document.getElementById(id);
+async function checkSystem(){
+ const endpoint=el("endpoint").value.trim().replace(/\\/+$/,"");
+ if(!/^https:\\/\\//i.test(endpoint)){el("health").textContent="Enter a valid HTTPS backend URL first.";el("health").className="status error";return;}
+ el("check").disabled=true;el("health").textContent="Checking backend health…";el("health").className="status";
+ try{
+  const r=await fetch(endpoint+"/health",{headers:{"Accept":"application/json"}});
+  if(!r.ok)throw new Error("Health endpoint returned HTTP "+r.status);
+  const d=await r.json();
+  const claude=d.agentConfigured===true?"Claude credentials configured":"Claude API key/token not fully configured";
+  const openai=d.storefrontConfigured===true?"Store assistant configured":"Store assistant API key not configured";
+  el("health").textContent=(d.ok?"Backend reachable. ":"Backend responded. ")+claude+". "+openai+".";
+  el("health").className="status "+(d.ok&&d.agentConfigured?"ok":"error");
+ }catch(e){el("health").textContent="Backend check failed: "+(e.message||"network error")+". The free service may be waking up; retry in a minute.";el("health").className="status error";}
+ finally{el("check").disabled=false;}
+}
+el("check").addEventListener("click",checkSystem);
 el("clear").addEventListener("click",()=>{el("mission").value="";el("status").textContent="Mission cleared.";el("output").style.display="none";});
 el("run").addEventListener("click",async()=>{
  const endpoint=el("endpoint").value.trim().replace(/\/+$/,""),token=el("token").value,task=el("mission").value.trim();
