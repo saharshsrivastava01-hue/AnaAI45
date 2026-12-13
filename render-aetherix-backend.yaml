@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aetherix-frontier-agent-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: aetherix-commerce-engine-dev
+    rootDir: aetherix-ai-backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: STORE_ORIGIN
+        value: https://aetherix-market-dev.onrender.com
+      - key: ANTHROPIC_MODEL
+        value: claude-fable-5-2
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AGENT_API_TOKEN
+        sync: false
