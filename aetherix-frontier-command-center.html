@@ -39,8 +39,9 @@
 <script>
 const el=id=>document.getElementById(id);
 async function checkSystem(){
- const endpoint=el("endpoint").value.trim().replace(/\\/+$/,"");
- if(!/^https:\\/\\//i.test(endpoint)){el("health").textContent="Enter a valid HTTPS backend URL first.";el("health").className="status error";return;}
+ let endpoint=el("endpoint").value.trim();
+ while(endpoint.endsWith("/")) endpoint=endpoint.slice(0,-1);
+ if(!endpoint.startsWith("https://")){el("health").textContent="Enter a valid HTTPS backend URL first.";el("health").className="status error";return;}
  el("check").disabled=true;el("health").textContent="Checking backend health…";el("health").className="status";
  try{
   const r=await fetch(endpoint+"/health",{headers:{"Accept":"application/json"}});
