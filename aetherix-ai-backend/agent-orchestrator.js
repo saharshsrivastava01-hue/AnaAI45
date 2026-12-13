@@ -17,7 +17,7 @@ async function askClaude(system, prompt) {
     headers: {
       "content-type": "application/json",
       "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": process.env.ANTHROPIC_API_VERSION || "2026-10-21"
+      "anthropic-version": process.env.ANTHROPIC_API_VERSION || "2023-06-01"
     },
     body: JSON.stringify({
       model: MODEL,
