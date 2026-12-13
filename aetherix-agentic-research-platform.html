@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHERIX | Agentic Research Platform</title>
+<style>
+:root{color-scheme:dark;--bg:#07101d;--panel:#101d30;--panel2:#14243a;--line:#263b56;--ink:#e9f2ff;--muted:#9db0c8;--cyan:#62e4e8;--violet:#a99bff;--green:#82e0b0;--amber:#ffd18a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142b48 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
+a{color:var(--cyan)}.wrap{max-width:1180px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{font-weight:850;letter-spacing:.18em}.brand span{color:var(--cyan)}.tag{border:1px solid #38606c;color:var(--cyan);border-radius:99px;padding:5px 11px;font-size:12px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;max-width:850px;margin:42px 0 14px;letter-spacing:-.04em}h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);max-width:780px;font-size:17px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:28px}.panel{background:linear-gradient(145deg,#12223a,#0c1829);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0003}.panel h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}input,textarea,select{width:100%;background:#081525;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:104px;resize:vertical}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:750;cursor:pointer;background:linear-gradient(90deg,var(--cyan),#9cf0d2);color:#06202a}.btn.secondary{background:#1b304a;color:var(--ink);border:1px solid var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.agent{padding:13px;border-radius:12px;background:#0a1728;border:1px solid var(--line)}.agent b{display:block;font-size:13px}.agent small{color:var(--muted)}.status{font-size:11px;color:var(--amber);margin-top:5px}.output{white-space:pre-wrap;background:#081525;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:180px;color:#dceaff}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:11px;margin:3px 4px 3px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.metric{background:#0a1728;border:1px solid var(--line);padding:13px;border-radius:12px}.metric strong{display:block;color:var(--cyan);font-size:21px}.metric small{color:var(--muted)}.notice{border-left:3px solid var(--amber);background:#241d13;color:#f5d9ad;padding:12px 14px;border-radius:7px;margin-top:18px;font-size:13px}.foot{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}.agents{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}@media(max-width:460px){.agents,.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">AETHERIX<span> / RESEARCH</span></div><div class="tag">MVP DEMONSTRATION · SIMULATION MODE</div></header>
+<h1>Research intelligence, <em>orchestrated.</em></h1>
+<p class="lead">A human-supervised agentic research workspace for turning a research question into a structured plan, evidence checklist, experiment design and reviewable report.</p>
+<div><span class="pill">Multi-agent workflow concept</span><span class="pill">Human approval gates</span><span class="pill">Evidence-first outputs</span><span class="pill">Local demo, no API required</span></div>
+<section class="grid">
+<div class="panel"><h2>Start a research run</h2><p class="muted">Enter a research brief. The demo produces a deterministic example workflow locally in your browser; it does not call an AI model or access external papers.</p>
+<label for="topic">Research question / problem</label><textarea id="topic" placeholder="Example: Compare retrieval-augmented generation strategies for small-domain scientific assistants."></textarea>
+<label for="domain">Research domain</label><select id="domain"><option>AI / machine learning</option><option>Robotics and autonomous systems</option><option>Computer vision</option><option>Natural language processing</option><option>VR / simulation</option><option>Other</option></select>
+<label for="constraints">Constraints, datasets or evaluation criteria (optional)</label><input id="constraints" placeholder="e.g. open-source models, low compute, reproducibility">
+<div class="actions"><button class="btn" id="run">Run demo workflow</button><button class="btn secondary" id="clear">Clear</button></div>
+<div class="notice">Prototype boundary: generated content is a planning template, not verified scientific evidence, autonomous discovery, or a validated research conclusion. A connected model, retrieval index, evaluation harness and audit storage are future integration work.</div></div>
+<div class="panel"><h2>Agent workbench</h2><div class="agents">
+<div class="agent"><b>01 · Scoping agent</b><small>Clarifies objective and assumptions</small><div class="status">● DEMO READY</div></div>
+<div class="agent"><b>02 · Literature agent</b><small>Plans evidence collection</small><div class="status">● DEMO READY</div></div>
+<div class="agent"><b>03 · Methods agent</b><small>Drafts experiment design</small><div class="status">● DEMO READY</div></div>
+<div class="agent"><b>04 · Evaluation agent</b><small>Defines metrics and baselines</small><div class="status">● DEMO READY</div></div>
+<div class="agent"><b>05 · Risk reviewer</b><small>Flags limitations and safety issues</small><div class="status">● DEMO READY</div></div>
+<div class="agent"><b>06 · Synthesis agent</b><small>Structures the research brief</small><div class="status">● DEMO READY</div></div>
+</div><div class="metrics"><div class="metric"><strong id="runs">0</strong><small>Local demo runs</small></div><div class="metric"><strong>6</strong><small>Workflow roles</small></div><div class="metric"><strong>0</strong><small>External API calls</small></div></div></div>
+</section>
+<section class="panel" style="margin-top:18px"><h2>Research run output</h2><p class="muted">Your generated planning artifact appears here. Review it before using it in any real research process.</p><div id="output" class="output">No run yet. Add a research question and select “Run demo workflow”.</div><div class="actions"><button class="btn secondary" id="copy">Copy output</button><button class="btn secondary" id="download">Download research brief</button></div></section>
+<div class="foot">AETHERIX Research Platform · Prototype v0.1 · Built for evaluation and research-partner feedback. No AGI claim. No external data retrieval. No model inference. No user data is sent to a server by this static demo.</div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let count=0,last='';function make(){const topic=$('topic').value.trim();if(!topic){$('topic').focus();$('output').textContent='Please enter a research question first.';return}const domain=$('domain').value,cons=$('constraints').value.trim()||'Not specified';last=[
+'AETHERIX RESEARCH BRIEF — DEMO ARTIFACT','======================================',
+'Question: '+topic,'Domain: '+domain,'Constraints: '+cons,'',
+'1. SCOPE & HYPOTHESES','• Define the target user, task and measurable outcome.','• Write one primary hypothesis and at least two competing explanations.','• Specify what would count as evidence against the hypothesis.','',
+'2. EVIDENCE COLLECTION PLAN','• Search peer-reviewed papers, technical reports and benchmark documentation.','• Record title, authors, publication date, URL/DOI, method, dataset and limitations.','• Separate primary sources from commentary; verify every citation manually.','• Do not treat this demo output as retrieved or verified literature.','',
+'3. EXPERIMENT DESIGN','• Establish a simple baseline before testing advanced methods.','• Keep train/validation/test data separated where applicable.','• Document model versions, prompts, hyperparameters, compute and random seeds.','• Run controlled ablations and repeat key experiments.','',
+'4. EVALUATION','• Select task-specific quality metrics before running experiments.','• Include latency, cost, robustness and failure analysis where relevant.','• Compare against a baseline and report uncertainty, not only best-case results.','',
+'5. RISKS & LIMITATIONS','• Check dataset licensing, privacy, consent and potential leakage.','• Assess bias, reproducibility, security and misuse risks.','• A human researcher must validate claims and approve external publication.','',
+'6. NEXT ACTIONS','[ ] Assign a researcher to verify and collect sources.','[ ] Approve datasets and compute budget.','[ ] Freeze baseline and evaluation protocol.','[ ] Run pilot experiment and record raw results.','[ ] Independent review before publication.','',
+'STATUS: Planning template only. No model was called; no papers were retrieved; no experiment was run.'
+].join('\n');$('output').textContent=last;count++;$('runs').textContent=count}
+$('run').addEventListener('click',make);$('clear').addEventListener('click',()=>{$('topic').value='';$('constraints').value='';$('output').textContent='No run yet.';last=''});$('copy').addEventListener('click',async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy output',1400)}catch(e){$('copy').textContent='Clipboard unavailable'}});$('download').addEventListener('click',()=>{if(!last)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([last],{type:'text/plain'}));a.href=u;a.download='aetherix-research-brief.txt';a.click();URL.revokeObjectURL(u)})})();
+</script></body></html>
