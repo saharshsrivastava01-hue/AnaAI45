@@ -8,7 +8,7 @@ import { timingSafeEqual } from "node:crypto";
 
 const app = express();
 const PORT = process.env.PORT || 10000;
-const STORE_ORIGIN = process.env.STORE_ORIGIN || "https://aetherix-storefront.onrender.com";
+const STORE_ORIGIN = process.env.STORE_ORIGIN || "https://aetherix-market-dev.onrender.com";
 const MODEL = process.env.OPENAI_MODEL || "gpt-4.1-mini";
 
 app.disable("x-powered-by");
