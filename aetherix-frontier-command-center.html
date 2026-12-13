@@ -32,7 +32,7 @@
 <div class="agent"><span class="num">AGENT 10</span><b>Human Gatekeeper</b><small>Approval before consequential action</small></div>
 </div>
 <div class="vr"><h3>Spatial / VR command room · roadmap</h3><p>Interface concept is designed to extend to WebXR. Headset rendering, spatial input, live 3D agents and immersive collaboration are not yet implemented; a compatible headset and browser are required.</p></div>
-<p class="foot">Current backend performs three Claude API stages (planner, critical reviewer, synthesis). The ten specialist tiles are the target architecture, not ten independently running agents yet. No live web retrieval, external tools, code execution, publishing, purchases or customer outreach are enabled.</p>
+<p class="foot">Backend now runs ten Claude API stages: one principal architect, seven specialist agents, one independent integration reviewer, and one synthesis editor. Each stage is a bounded model call; outputs are not independently verified facts. No live web retrieval, external tools, code execution, publishing, purchases or customer outreach are enabled.</p>
 </aside></div>
 <p class="foot">Prototype status: model-powered only after a separate backend is deployed, Anthropic credentials and an API budget are configured, and the bearer token is set. AI outputs may be wrong; verify evidence and approve all consequential decisions.</p>
 </main>
