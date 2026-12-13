@@ -41,3 +41,13 @@ The existing Render service referenced in the project history is a static-site s
 - Environment: `ANTHROPIC_API_KEY`, `AGENT_API_TOKEN`, `ANTHROPIC_MODEL` (optional), and `STORE_ORIGIN` set to the approved frontend origin.
 
 Do not enable paid API usage or expose the endpoint publicly until the owner has reviewed the Anthropic budget, CORS origin, rate limits, and abuse protections. Add authentication before production use.
+
+
+## Frontend command console
+
+The static command console is at:
+`https://aetherix-market-dev.onrender.com/aetherix-frontier-agent-nexus.html`
+
+It accepts the backend base URL and an owner-generated `AGENT_API_TOKEN` in the browser tab's session storage. It never asks for the Anthropic API key. The frontend sends the bearer token to the backend over HTTPS. Configure `STORE_ORIGIN=https://aetherix-market-dev.onrender.com` on the backend.
+
+The backend service is a separate Render web service named `aetherix-frontier-agent-api`. It must have both `ANTHROPIC_API_KEY` and `AGENT_API_TOKEN` configured privately before any workflow can run. Do not add either secret to Git or the static site. The free Render service can sleep when idle; the first request may be slow. Anthropic API usage is separately billable and remains disabled until the owner supplies an API key.
