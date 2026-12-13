@@ -12,7 +12,7 @@ This is a bounded agent workflow, not AGI. It has no external tools, browser acc
 
 Set these variables in the backend service's private environment settings:
 
-- `ANTHROPIC_API_KEY` — required; keep secret and never put it in browser code or Git.
+- `ANTHROPIC_API_KEY` — required; keep secret and never put it in browser code or Git.\n- `AGENT_API_TOKEN` — required bearer token for the `/api/agents/run` endpoint; generate a long random value and store it only in private server/client configuration.
 - `ANTHROPIC_MODEL` — optional; defaults to `claude-opus-5-5`.
 - `ANTHROPIC_API_VERSION` — optional; defaults to `2026-10-21`.
 
@@ -38,6 +38,6 @@ The existing Render service referenced in the project history is a static-site s
 - Build command: `npm install`
 - Start command: `npm start`
 - Health check: `/health`
-- Environment: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (optional), and `STORE_ORIGIN` set to the approved frontend origin.
+- Environment: `ANTHROPIC_API_KEY`, `AGENT_API_TOKEN`, `ANTHROPIC_MODEL` (optional), and `STORE_ORIGIN` set to the approved frontend origin.
 
 Do not enable paid API usage or expose the endpoint publicly until the owner has reviewed the Anthropic budget, CORS origin, rate limits, and abuse protections. Add authentication before production use.
