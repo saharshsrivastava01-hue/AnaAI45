@@ -38,7 +38,7 @@ app.get("/health", (_req, res) => {
 
 app.post("/api/agents/run", limiter, async (req, res) => {
   const expectedToken = process.env.AGENT_API_TOKEN || "";
-  const suppliedToken = (req.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const suppliedToken = (req.get("authorization") || "").replace(/^Bearer\s+/i, "");
   const expected = Buffer.from(expectedToken);
   const supplied = Buffer.from(suppliedToken);
   if (!expectedToken || expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) {
