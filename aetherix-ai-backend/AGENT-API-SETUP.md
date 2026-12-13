@@ -13,8 +13,8 @@ This is a bounded agent workflow, not AGI. It has no external tools, browser acc
 Set these variables in the backend service's private environment settings:
 
 - `ANTHROPIC_API_KEY` — required; keep secret and never put it in browser code or Git.\n- `AGENT_API_TOKEN` — required bearer token for the `/api/agents/run` endpoint; generate a long random value and store it only in private server/client configuration.
-- `ANTHROPIC_MODEL` — optional; defaults to `claude-opus-5-5`.
-- `ANTHROPIC_API_VERSION` — optional; defaults to `2026-10-21`.
+- `ANTHROPIC_MODEL` — optional; defaults to `claude-sonnet-4-5-20250929`.
+- `ANTHROPIC_API_VERSION` — optional; defaults to `2023-06-01`.
 
 The workflow makes three sequential model requests per task. Each request is capped at 650 output tokens, and the HTTP request times out after 45 seconds. Input is limited to 2,500 characters and the existing API rate limiter applies. This does not guarantee a fixed monetary cost; inspect Anthropic usage and billing before enabling the endpoint.
 
