@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import OpenAI from "openai";
 import { runAgentWorkflow } from "./agent-orchestrator.js";
+import { timingSafeEqual } from "node:crypto";
 
 const app = express();
 const PORT = process.env.PORT || 10000;
@@ -36,6 +37,13 @@ app.get("/health", (_req, res) => {
 
 
 app.post("/api/agents/run", limiter, async (req, res) => {
+  const expectedToken = process.env.AGENT_API_TOKEN || "";
+  const suppliedToken = (req.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const expected = Buffer.from(expectedToken);
+  const supplied = Buffer.from(suppliedToken);
+  if (!expectedToken || expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) {
+    return res.status(401).json({ error: "Unauthorized." });
+  }
   const task = typeof req.body?.task === "string" ? req.body.task.trim() : "";
   if (!task || task.length > 2500) {
     return res.status(400).json({ error: "Please provide a task up to 2,500 characters." });
