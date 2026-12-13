@@ -153,3 +153,7 @@ These headers protect the JSON API surface; they do not replace the separate Con
 
 
 The `ULTRA security tests` workflow can also be run manually from the repository's Actions tab using the `Run workflow` control. This rechecks the current selected branch without deploying the Worker or changing Cloudflare resources.
+
+## Moderator identity roadmap
+
+The current `ADMIN_TOKEN` is a prototype shared credential, not individual moderator authentication or MFA. See [`MODERATOR-AUTH-DESIGN.md`](./MODERATOR-AUTH-DESIGN.md) for the proposed security requirements, deployment choices, migration plan, and explicit blockers. Do not put provider secrets or moderator tokens in the static frontend. The design is not implemented; select and provision the identity provider and protected moderation origin before enabling individual sessions.
