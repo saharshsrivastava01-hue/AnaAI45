@@ -1,7 +1,8 @@
 services:
-  - type: static_site
+  - type: web
+    runtime: static
     name: aetherix-market-dev
     repo: https://github.com/saharshsrivastava01-hue/AnaAI45
     branch: aetherix-commerce-engine-dev
     buildCommand: echo 'Publishing AETHERIX Frontier interfaces'
-    publishPath: .
+    staticPublishPath: .
