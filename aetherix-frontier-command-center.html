@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b17">
+<title>AETHERIX Frontier Intelligence | Agent Command</title>
+<style>
+:root{color-scheme:dark;--bg:#070b17;--panel:#101a30;--line:#26395a;--muted:#92a5c5;--text:#edf4ff;--cyan:#6de9ee;--violet:#a995ff;--green:#84e5b2;--red:#ff9eae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#344b82 0,transparent 50%),radial-gradient(ellipse at 100% 40%,#30245c55,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font-weight:900;letter-spacing:.2em}.logo span{color:var(--cyan)}.chip{font-size:11px;color:var(--cyan);border:1px solid #477080;border-radius:30px;padding:7px 11px;letter-spacing:.12em}.hero{padding:55px 0 30px;max-width:820px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.24em;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,78px);line-height:.99;letter-spacing:-.055em;margin:12px 0 18px}.hero p{font-size:17px;color:var(--muted);max-width:680px}.glow{color:var(--cyan);text-shadow:0 0 25px #6de9ee55}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);gap:18px}.panel{background:linear-gradient(145deg,#14213aee,#0c1427ee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 70px #0005}.panel h2{font-size:18px;margin:0 0 16px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;color:#d0ddf1}.field input,.field textarea,.field select{width:100%;background:#080f20;border:1px solid #304466;border-radius:11px;padding:12px;color:var(--text);font:inherit}.field textarea{min-height:145px;resize:vertical}.hint,.muted{font-size:12px;color:var(--muted)}button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(100deg,var(--cyan),#b4a1ff);color:#06101d;font-weight:800;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#192846;color:#dbe8ff;border:1px solid #3a5279}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{font-size:13px;color:var(--muted);min-height:24px}.status.error{color:var(--red)}.status.ok{color:var(--green)}.roster{display:grid;grid-template-columns:1fr 1fr;gap:9px}.agent{padding:12px;border:1px solid var(--line);background:#091326;border-radius:13px;min-height:80px}.agent b{display:block;font-size:13px}.agent small{color:var(--muted);font-size:11px}.agent .num{color:var(--cyan);font-size:10px;letter-spacing:.1em}.output{display:none;margin-top:20px}.output pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f20;border:1px solid var(--line);padding:16px;border-radius:12px;max-height:460px;overflow:auto;font:14px/1.65 ui-monospace,Consolas,monospace}.trace{display:grid;gap:10px;margin-top:12px}.trace article{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0a1428}.trace p{white-space:pre-wrap;color:#cbd9ef}.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.metric{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--muted)}.metric b{color:var(--cyan)}.foot{color:var(--muted);font-size:12px;margin-top:22px}.vr{border:1px solid #355276;background:linear-gradient(120deg,#18294a,#15152f);padding:15px;border-radius:15px;margin-top:14px}.vr h3{margin:0 0 5px;font-size:14px}.vr p{margin:0;color:var(--muted);font-size:12px}.hidden{display:none}@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{padding-top:38px}.roster{grid-template-columns:1fr 1fr}}@media(max-width:440px){.roster{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main>
+<header class="top"><div class="logo">AETHERIX<span> / FRONTIER</span></div><div class="chip">HUMAN-APPROVED INTELLIGENCE SYSTEM</div></header>
+<section class="hero"><div class="eyebrow">Frontier agentic research · 2050 interface concept</div><h1>Intelligence, <span class="glow">orchestrated.</span></h1><p>A Claude-powered multi-agent workspace for planning, research design, evaluation, critical review and synthesis. Specialist roles collaborate through a bounded workflow, with a human responsible for decisions.</p></section>
+<div class="grid">
+<section class="panel"><h2>Mission control</h2>
+<div class="field"><label for="endpoint">Agent backend HTTPS URL</label><input id="endpoint" type="url" placeholder="https://your-agent-api.onrender.com"><div class="hint">The separate Node API service URL—not the static website URL.</div></div>
+<div class="field"><label for="token">Private bearer token</label><input id="token" type="password" autocomplete="off" placeholder="AGENT_API_TOKEN"><div class="hint">Kept in page memory only. Never paste an Anthropic API key here.</div></div>
+<div class="field"><label for="mission">Mission / research problem</label><textarea id="mission" maxlength="2500" placeholder="Describe a concrete task, desired outcome, constraints and how success should be evaluated."></textarea><div class="hint">Up to 2,500 characters. Avoid secrets, payment information or sensitive personal data.</div></div>
+<div class="actions"><button id="run">Initialize agent workflow</button><button id="clear" class="secondary" type="button">Clear mission</button></div><div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="output" class="output"><h2>Mission synthesis</h2><pre id="answer"></pre><div id="metrics" class="metrics"></div><details style="margin-top:14px"><summary>Inspect agent reasoning deliverables</summary><div id="traces" class="trace"></div></details></div>
+</section>
+<aside class="panel"><h2>Frontier specialist network</h2><div class="roster">
+<div class="agent"><span class="num">AGENT 01</span><b>Principal Architect</b><small>Task decomposition and objectives</small></div>
+<div class="agent"><span class="num">AGENT 02</span><b>Research Scout</b><small>Evidence needs and search strategy</small></div>
+<div class="agent"><span class="num">AGENT 03</span><b>Method Designer</b><small>Methods and experiment plans</small></div>
+<div class="agent"><span class="num">AGENT 04</span><b>Data Steward</b><small>Data quality and privacy checks</small></div>
+<div class="agent"><span class="num">AGENT 05</span><b>Evaluation Lead</b><small>Metrics and acceptance criteria</small></div>
+<div class="agent"><span class="num">AGENT 06</span><b>Red-Team Critic</b><small>Failure modes and risk review</small></div>
+<div class="agent"><span class="num">AGENT 07</span><b>Reproducibility Lead</b><small>Repeatability and auditability</small></div>
+<div class="agent"><span class="num">AGENT 08</span><b>Cost Controller</b><small>Resource and API budget review</small></div>
+<div class="agent"><span class="num">AGENT 09</span><b>Synthesis Editor</b><small>Integrated recommendations</small></div>
+<div class="agent"><span class="num">AGENT 10</span><b>Human Gatekeeper</b><small>Approval before consequential action</small></div>
+</div>
+<div class="vr"><h3>Spatial / VR command room · roadmap</h3><p>Interface concept is designed to extend to WebXR. Headset rendering, spatial input, live 3D agents and immersive collaboration are not yet implemented; a compatible headset and browser are required.</p></div>
+<p class="foot">Current backend performs three Claude API stages (planner, critical reviewer, synthesis). The ten specialist tiles are the target architecture, not ten independently running agents yet. No live web retrieval, external tools, code execution, publishing, purchases or customer outreach are enabled.</p>
+</aside></div>
+<p class="foot">Prototype status: model-powered only after a separate backend is deployed, Anthropic credentials and an API budget are configured, and the bearer token is set. AI outputs may be wrong; verify evidence and approve all consequential decisions.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+el("clear").addEventListener("click",()=>{el("mission").value="";el("status").textContent="Mission cleared.";el("output").style.display="none";});
+el("run").addEventListener("click",async()=>{
+ const endpoint=el("endpoint").value.trim().replace(/\/+$/,""),token=el("token").value,task=el("mission").value.trim();
+ if(!/^https:\/\//i.test(endpoint)){el("status").textContent="Enter a valid HTTPS backend URL.";el("status").className="status error";return;}
+ if(!token||!task){el("status").textContent="Enter the bearer token and a mission.";el("status").className="status error";return;}
+ const btn=el("run");btn.disabled=true;btn.textContent="Orchestrating…";el("status").textContent="Sending task to protected Claude agent backend…";el("status").className="status";
+ el("output").style.display="none";
+ try{
+  const r=await fetch(endpoint+"/api/agents/run",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({task})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"Backend returned HTTP "+r.status);
+  el("answer").textContent=typeof d.answer==="string"?d.answer:"No synthesis returned.";
+  el("metrics").replaceChildren();
+  for(const [label,value] of [["Model",d.model],["Input tokens",d.usage?.input_tokens],["Output tokens",d.usage?.output_tokens]]){
+   const m=document.createElement("div");m.className="metric";const b=document.createElement("b");b.textContent=String(value??"—");m.textContent=label+": ";m.append(b);el("metrics").append(m);
+  }
+  el("traces").replaceChildren();
+  for(const stage of (Array.isArray(d.stages)?d.stages:[])){const a=document.createElement("article"),h=document.createElement("b"),p=document.createElement("p");h.textContent=stage.agent||"Agent";p.textContent=stage.output||"";a.append(h,p);el("traces").append(a);}
+  el("output").style.display="block";el("status").textContent="Run completed. Review and verify before acting.";el("status").className="status ok";
+ }catch(e){el("status").textContent=e.message||"Could not connect to backend.";el("status").className="status error";}
+ finally{btn.disabled=false;btn.textContent="Initialize agent workflow";}
+});
+</script></body></html>
