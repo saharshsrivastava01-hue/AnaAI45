@@ -1,5 +1,5 @@
 const API_URL = "https://api.anthropic.com/v1/messages";
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5-20250929";
 const MAX_OUTPUT_TOKENS = 650;
 
 function extractText(payload) {
@@ -16,7 +16,7 @@ async function askClaude(system, prompt) {
     headers: {
       "content-type": "application/json",
       "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": process.env.ANTHROPIC_API_VERSION || "2026-10-21"
+      "anthropic-version": process.env.ANTHROPIC_API_VERSION || "2023-06-01"
     },
     body: JSON.stringify({
       model: MODEL,
