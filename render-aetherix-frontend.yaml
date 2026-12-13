@@ -1,5 +1,5 @@
 services:
-  - type: static
+  - type: static_site
     name: aetherix-market-dev
     repo: https://github.com/saharshsrivastava01-hue/AnaAI45
     branch: aetherix-commerce-engine-dev
