@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import OpenAI from "openai";
+import { runAgentWorkflow } from "./agent-orchestrator.js";
 
 const app = express();
 const PORT = process.env.PORT || 10000;
@@ -31,6 +32,34 @@ const limiter = rateLimit({
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "AETHERIX AI", provider: "OpenAI", configured: Boolean(process.env.OPENAI_API_KEY) });
+});
+
+
+app.post("/api/agents/run", limiter, async (req, res) => {
+  const task = typeof req.body?.task === "string" ? req.body.task.trim() : "";
+  if (!task || task.length > 2500) {
+    return res.status(400).json({ error: "Please provide a task up to 2,500 characters." });
+  }
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return res.status(503).json({
+      error: "Anthropic is not configured. Add ANTHROPIC_API_KEY in the backend's private environment settings after approving API billing."
+    });
+  }
+
+  try {
+    const result = await runAgentWorkflow(task);
+    return res.json(result);
+  } catch (error) {
+    console.error("AETHERIX agent workflow failed:", error?.status || error?.name || "unknown");
+    const status = error?.status === 429 ? 429 : error?.status === 503 ? 503 : 502;
+    return res.status(status).json({
+      error: status === 429
+        ? "Anthropic rate limit reached. Please try again later."
+        : status === 503
+          ? "Anthropic API is not configured."
+          : "The agent workflow could not complete. Please try again later."
+    });
+  }
 });
 
 app.post("/api/ai/chat", limiter, async (req, res) => {
